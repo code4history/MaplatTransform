@@ -675,6 +675,20 @@ export declare interface Viewpoint {
     rotation: number;
 }
 
+/**
+ * 回転偏差の閾値（度）（§5.2）。これ以内かつ縮尺偏差以内なら "constant" を推奨。
+ * 2026-11-28 実測で確定。根拠 docs/measurements/2026-11-28-viewpoint-field.md・設計書 §10.2。
+ * 1° 未満の向きの差は画面でほぼ見分けられない。
+ */
+export declare const VIEWPOINT_ROTATION_THRESHOLD_DEG = 1;
+
+/**
+ * 相対縮尺偏差の閾値（比率）（§5.2）。3%。
+ * 2026-11-28 実測で確定。根拠 docs/measurements/2026-11-28-viewpoint-field.md・設計書 §10.2。
+ * 3% は約 0.043 ズーム段で見分けられない。2% では測量の正確な fushimijo 系が grid になるため 3% とする。
+ */
+export declare const VIEWPOINT_SCALE_RATIO_THRESHOLD = 0.03;
+
 /** 視点係数（局所相似）。s は [EPSG:3857 単位 / 地図画素]、theta は地図の局所回転角（ラジアン） */
 export declare interface ViewpointCoefficients {
     s: number;
