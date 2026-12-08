@@ -39,6 +39,12 @@ export {
 } from "./viewpoint.ts";
 export { xy2SysCoord, sysCoord2Xy } from "./coord-utils.ts";
 export { MapTransform } from "./map-transform.ts";
+export { recommendViewpointMode } from "./recommend-viewpoint.ts";
+/** 推奨の判定の基準（設計書 §10.2）。Editor が推奨の根拠を表示するときに使う。 */
+export {
+  ROTATION_THRESHOLD_DEG as VIEWPOINT_ROTATION_THRESHOLD_DEG,
+  SCALE_RATIO_THRESHOLD as VIEWPOINT_SCALE_RATIO_THRESHOLD
+} from "./viewpoint-constants.ts";
 export type {
   Viewpoint,
   SubMapData,
@@ -50,5 +56,9 @@ export type {
   TinSurfaceData,
   WorldFileSurfaceData,
   LayerSurfaceData,
-  LayeredMapData
+  LayeredMapData,
+  ViewpointMode,
+  ViewpointCoefficients,
+  RecommendViewpointModeResult,
+  RecommendViewpointModeOptions
 } from "./types.ts";
