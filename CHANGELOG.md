@@ -14,6 +14,12 @@
 - Restored the original required fields on `Compiled` and added `CompiledWorldFileOuter` for world-file-backed TIN boundaries. Hardened CRS normalization, finite output checks, bounds handling, and indexed outer-boundary lookup.
 - `Compiled` の従来の必須フィールドを復元し、world file 外周を使う三角網用に `CompiledWorldFileOuter` を追加。CRS 正規化、非有限出力、bounds 判定、外周探索を修正。
 
+## [1.1.1] - 2026-12-07
+
+1.1.1-rc.1 と同じ内容の正式版です（版番号のみ変更）。変更点は 1.1.1-rc.1 までの各項を参照してください。
+
+## [1.1.1-rc.1] - 2026-11-26
+
 ### Fixed
 - 細工された変換データで索引づくりが 2 乗になるのを上限で止めた (#25)
 - 索引が無いときに変換が例外になる不具合を直した (#25)
