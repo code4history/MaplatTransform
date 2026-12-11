@@ -230,7 +230,7 @@ pnpm test
 > Derived from the `engines` field in `package.json` (release-dependent).
 
 - Node.js: `>=20` or later
-- pnpm: `>=9` or later (recommended; npm also works)
+- pnpm: 12.x (recommended; npm also works. CI is pinned to 12.x)
 
 <!-- SECTION 7: Peer Dependencies -->
 <!-- Omitted: MaplatTransform has no OpenLayers peer dependency. -->
