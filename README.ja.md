@@ -217,7 +217,7 @@ pnpm test
 > `package.json` の `engines` フィールドから自動抽出（特定のリリースに紐づく値）。
 
 - Node.js: `>=20` 以上
-- pnpm: `>=9` 以上（推奨・npm も可）
+- pnpm: 12 系（推奨・npm も可。CI も 12 系に固定している）
 
 <!-- SECTION 7: Peer Dependencies -->
 <!-- 省略: MaplatTransform は OpenLayers の peer dependency を持ちません。 -->
