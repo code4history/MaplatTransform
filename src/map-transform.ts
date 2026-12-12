@@ -135,20 +135,20 @@ export class MapTransform {
    * @param mapData - メイン TIN と sub_maps の情報
    */
   setMapData(mapData: MapData): void {
-    // 既定 API は従来の構築順と例外順を保つ。途中で例外が出ても古い格子を残さない。
-    this._fields = [];
-    this._layerMetas = [];
+    // 既定 API は従来の構築順と例外順を保つ。
+    // 新しい値はすべて局所変数に作り、最後に一括で差し替える。途中で例外が出たときは
+    // 変換面・層の情報・格子のどれも読み込み前のまま残る（半端な組み合わせを作らない）。
     const mainTin = new Transform();
     mainTin.setCompiled(mapData.compiled);
-    this.mainTin = mainTin;
+    let maxxy = this._maxxy;
     if (mapData.maxZoom !== undefined) {
-      this._maxxy = Math.pow(2, mapData.maxZoom) * TILE_SIZE;
+      maxxy = Math.pow(2, mapData.maxZoom) * TILE_SIZE;
     } else if (mapData.compiled.wh) {
       const maxDim = Math.max(mapData.compiled.wh[0], mapData.compiled.wh[1]);
       const maxZoom = Math.ceil(Math.log2(maxDim / TILE_SIZE));
-      this._maxxy = Math.pow(2, maxZoom) * TILE_SIZE;
+      maxxy = Math.pow(2, maxZoom) * TILE_SIZE;
     }
-    this.subTins = [];
+    const subTins: SubTinEntry[] = [];
     const layerMetas: LayerFieldMeta[] = [
       { strictness: classifyStrictness(mainTin, deriveStrictStatus(mapData.compiled)) }
     ];
@@ -165,7 +165,7 @@ export class MapTransform {
           return merc;
         });
         const xyBounds = polygon([xyBoundsCoords]) as Feature<Polygon>;
-        this.subTins.push({
+        subTins.push({
           tin,
           priority: subMapData.priority,
           importance: subMapData.importance,
@@ -179,6 +179,9 @@ export class MapTransform {
         });
       }
     }
+    this.mainTin = mainTin;
+    this.subTins = subTins;
+    this._maxxy = maxxy;
     this._layerMetas = layerMetas;
     this._viewpointMode = mapData.viewpointMode ?? "grid";
     this._fields = [];
@@ -186,9 +189,8 @@ export class MapTransform {
 
   /** TIN と world file の変換面を混在させて読み込む */
   setLayeredMapData(mapData: LayeredMapData): void {
-    // 途中で例外が出ても古い格子を残さない（setMapData と同じ）
-    this._fields = [];
-    this._layerMetas = [];
+    // 新しい値はすべて局所変数に作り、最後に一括で差し替える（setMapData と同じ）。
+    // 途中で例外が出たときは読み込み前の状態がそのまま残る。
     const mainTin = createLayerSurface(mapData.main);
     if (mapData.main.priority !== undefined) mainTin.priority = mapData.main.priority;
     if (mapData.main.importance !== undefined) mainTin.importance = mapData.main.importance;
