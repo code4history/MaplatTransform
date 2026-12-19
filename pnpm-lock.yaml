@@ -16,6 +16,8 @@ overrides:
   '@microsoft/api-extractor>minimatch': ^11.0.7
   eslint>cross-spawn: ^7.1.0
   cross-env>cross-spawn: ^7.1.0
+  '@microsoft/api-extractor>semver': ^7.8.6
+  '@rushstack/node-core-library>semver': ^7.8.6
 
 importers:
 
@@ -1705,13 +1707,8 @@ packages:
     resolution: {integrity: sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA==}
     engines: {node: '>=v12.22.7'}
 
-  semver@7.7.4:
-    resolution: {integrity: sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==}
-    engines: {node: '>=10'}
-    hasBin: true
-
-  semver@7.8.5:
-    resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -2284,7 +2281,7 @@ snapshots:
       diff: 8.0.4
       minimatch: 11.0.10
       resolve: 1.22.13
-      semver: 7.7.4
+      semver: 7.8.6
       source-map: 0.6.1
       typescript: 5.9.3
     transitivePeerDependencies:
@@ -2394,7 +2391,7 @@ snapshots:
       import-lazy: 4.0.0
       jju: 1.4.0
       resolve: 1.22.13
-      semver: 7.7.4
+      semver: 7.8.6
     optionalDependencies:
       '@types/node': 26.6.5
 
@@ -3652,7 +3649,7 @@ snapshots:
       '@typescript-eslint/visitor-keys': 8.71.1
       debug: 4.4.3(supports-color@8.1.1)
       minimatch: 11.0.10
-      semver: 7.8.5
+      semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
@@ -4363,9 +4360,7 @@ snapshots:
     dependencies:
       xmlchars: 2.2.0
 
-  semver@7.7.4: {}
-
-  semver@7.8.5: {}
+  semver@7.8.6: {}
 
   shebang-command@2.0.0:
     dependencies:
