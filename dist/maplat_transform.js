@@ -963,6 +963,7 @@ function Sn(e) {
     centroid: Xn(e),
     edges: bn(e.edges || []),
     edgeNodes: e.edgeNodes || [],
+    supplementPairs: e.supplementPairs,
     tins: Pn(e),
     kinks: An(e.kinks_points),
     yaxisMode: e.yaxisMode ?? "invert",

@@ -30,6 +30,7 @@ export declare interface Compiled {
     strict_status?: StrictStatus;
     centroid_point: Position[];
     edgeNodes?: PointSet[];
+    supplementPairs?: PointSet[];
     kinks_points?: Position[];
     yaxisMode?: YaxisMode;
     vertexMode?: VertexMode;

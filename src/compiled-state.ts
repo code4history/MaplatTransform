@@ -43,6 +43,7 @@ export function restoreModernState(compiled: Compiled): ModernStatePayload {
     centroid: buildCentroid(compiled),
     edges: normalizeEdges(compiled.edges || []),
     edgeNodes: compiled.edgeNodes || [],
+    supplementPairs: compiled.supplementPairs,
     tins: buildTins(compiled),
     kinks: buildKinks(compiled.kinks_points),
     yaxisMode: compiled.yaxisMode ?? "invert",
