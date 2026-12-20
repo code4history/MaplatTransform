@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { Transform } from "../src/transform.ts";
 import { restoreModernState } from "../src/compiled-state.ts";
-import type { Compiled, PointSet } from "../src/types.ts";
+import type { Compiled, SupplementPairRecord } from "../src/types.ts";
 
-function createMinimalCompiled(supplementPairs?: PointSet[]): Compiled {
+function createMinimalCompiled(supplementPairs?: SupplementPairRecord[]): Compiled {
   const base: Compiled = {
     version: 2.00704,
     points: [
@@ -58,11 +58,8 @@ function createMinimalCompiled(supplementPairs?: PointSet[]): Compiled {
 
 describe("Compiled supplementPairs", () => {
   it("restores supplementPairs when present on compiled payload", () => {
-    const supplementPairs: PointSet[] = [
-      [
-        [50, 50],
-        [150, 150]
-      ]
+    const supplementPairs: SupplementPairRecord[] = [
+      { node: 0, kind: "hullEdge", edge: [0, "e3"], anchor: 1 }
     ];
     const compiled = createMinimalCompiled(supplementPairs);
     const state = restoreModernState(compiled);
@@ -78,11 +75,8 @@ describe("Compiled supplementPairs", () => {
   });
 
   it("loads compiled payload with supplementPairs into Transform and transforms points", () => {
-    const supplementPairs: PointSet[] = [
-      [
-        [50, 50],
-        [150, 150]
-      ]
+    const supplementPairs: SupplementPairRecord[] = [
+      { node: 0, kind: "hullEdge", edge: [0, "e3"], anchor: 1 }
     ];
     const compiled = createMinimalCompiled(supplementPairs);
     const t = new Transform();

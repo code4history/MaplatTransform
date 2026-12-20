@@ -15,7 +15,8 @@ export type {
   CompiledLegacy,
   CompiledWorldFileOuter,
   CompiledExtrapolate,
-  CompiledTransformData
+  CompiledTransformData,
+  SupplementPairRecord,
 } from "./types.ts";
 export type { Tins, Tri, PropertyTriKey } from "./geometry.ts";
 export { transformArr } from "./geometry.ts";
