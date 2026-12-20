@@ -30,6 +30,8 @@ export declare interface Compiled {
     strict_status?: StrictStatus;
     centroid_point: Position[];
     edgeNodes?: PointSet[];
+    /** 補完点の理由の一覧。座標は `edgeNodes` の末尾にあり、変換はそちらだけを読む */
+    supplementPairs?: SupplementPairRecord[];
     kinks_points?: Position[];
     yaxisMode?: YaxisMode;
     vertexMode?: VertexMode;
@@ -491,6 +493,21 @@ export declare interface SubMapData {
     importance: number;
     /** Bounds vertices in pixel (XY) space. Falls back to compiled.bounds if omitted. */
     bounds?: number[][];
+}
+
+/**
+ * compiled に書く補完点 1 件（`supplementPairs`）。座標は `edgeNodes` の末尾に 1 か所だけ持つ。
+ * 補完点は MaplatTin が strict のために制約から外した凸包の辺に足す対応点で、この記録はその理由の一覧。
+ */
+export declare interface SupplementPairRecord {
+    /** `edgeNodes` の中の位置。三角形の頂点からは `"e{node}"` で指す */
+    node: number;
+    /** 補完点を足した理由。今は凸包の辺だけ */
+    kind: "hullEdge";
+    /** 足した凸包の辺の両端（対応点は数、中継点・補完点は `"e12"`） */
+    edge: [number | string, number | string];
+    /** いちばん凹んだ所の点の添字（弦の範囲に外へ出る点が無いときは省く） */
+    anchor?: number | string;
 }
 
 /** MapTransform が扱う変換面の共通口 */

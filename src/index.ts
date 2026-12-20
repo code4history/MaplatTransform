@@ -11,6 +11,7 @@ export type {
   KinksBD,
   VerticesParamsBD,
   IndexedTinsBD,
+  SupplementPairRecord,
   Compiled,
   CompiledLegacy,
   CompiledWorldFileOuter,
