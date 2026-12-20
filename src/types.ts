@@ -64,6 +64,7 @@ export interface Compiled {
   strict_status?: StrictStatus;
   centroid_point: Position[];
   edgeNodes?: PointSet[];
+  supplementPairs?: PointSet[];
   kinks_points?: Position[];
   yaxisMode?: YaxisMode;
   vertexMode?: VertexMode;
@@ -186,6 +187,7 @@ export interface ModernStatePayload {
   centroid: CentroidBD;
   edges: EdgeSet[];
   edgeNodes?: PointSet[];
+  supplementPairs?: PointSet[];
   tins: TinsBD;
   kinks?: KinksBD;
   yaxisMode: YaxisMode;
