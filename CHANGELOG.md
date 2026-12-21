@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Changed
+- `SupplementPairRecord` の `kind` に `"collapsedTriangle"` を足した（MaplatTin が、片方の面でつぶれた三角形を消すために足す補完点の種類）。変換の動作は変わらない
+  - Added `"collapsedTriangle"` to `SupplementPairRecord.kind` (the kind of supplementary point MaplatTin adds to remove a triangle that collapses on one side). Transformation behaviour is unchanged
+
 ### Added
 - Added optional `supplementPairs?: PointSet[]` to `Compiled` and `ModernStatePayload` so compiled TIN payloads containing supplement pairs can be typed and restored. `Compiled` と `ModernStatePayload` に省略可能な `supplementPairs?: PointSet[]` を追加し、補完点を含む compiled データを型付きで読み込めるようにした。
 - Added round-trip viewpoint conversion: per-layer lazily built `ViewpointField` (mode 2 grid / mode 1 constant via `viewpointMode`), an optional `layerIndex` on `viewpoint2Mercs` / `mercs2Viewpoint`, `MapTransform.getViewpointCoefficients()`, and `recommendViewpointMode()` (judged on the p95 statistic: p95 rotation deviation ≤ 1.0° and p95 scale ratio deviation ≤ 3% recommend `"constant"`). ラウンドトリップ対応の視点変換（層ごとの `ViewpointField` 遅延構築・`viewpointMode`・省略可能な `layerIndex`・`getViewpointCoefficients`・`recommendViewpointMode`〔統計量は p95。p95 回転偏差 1.0° 以内かつ p95 縮尺比偏差 3% 以内で `"constant"` を推奨〕）を追加。
