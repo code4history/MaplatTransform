@@ -6,6 +6,11 @@
  * tests/compiled/ に保存する。
  *
  * 注意: author フィールドは小学生受賞者のプライバシー保護のため空文字列にする。
+ *
+ * 注意: tests/compiled/18th_mapcontest_gp_sub1_v3.json（と tests/mapdata の同じ sub_map）は、
+ * MaplatTin 1.1.2 で組み直したものに差し替えてある。devDependencies の MaplatTin 0.14.0 の
+ * ままこのスクリプトを流すと、地理面でつぶれた三角形・裏返った三角形を含む差し替え前の網に
+ * 戻り、tests/weight-buffer-removal.test.ts が落ちる。流すときは MaplatTin 1.1.2 以降で。
  */
 
 import { Tin } from "@maplat/tin";
