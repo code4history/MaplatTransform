@@ -8,6 +8,26 @@
 // 件数はディレクトリから動的に取り、増減したら失敗させる（31・mapdata 6）。
 // 除外表（RT_EXCLUDE / EDGE_BACK_EXCLUDE）は compiled の同一性 cid
 //   = sha256(JSON.stringify([points, tins_points, version ?? null])) の先頭 16 桁で引く。
+//
+// 残る 2 件の除外を恒久化する理由（issue #12 の実測）:
+//   両方とも対応点（GCP）自体には重複・取り違えはなく（重複対 0、必須エッジの中継点の
+//   紙面・地理面の累積長比の不一致は実測で最大 1.5e-11 ≈ 0）、原因は旧 MaplatTin が組んだ
+//   三角網に地理面の重なりがあること（逆変換の辺の中点が、その辺を含まない三角形に拾われる）。
+//   - 32d35aab06e0dd16 = compiled/naramachi_yasui_bunko.json（旧形式・対応点 1002、
+//     旧形式の回帰用に固定した実データ）。逆辺検査 361 箇所が線形補間に 3.0e-6 相対まで外れる
+//     （例: 三角形 e156|e158|e157 の辺の中点 [15122290.631, 4121302.094] が
+//     期待 [10736.552, 8195.585] に対し [10782.560, 8174.585]）。
+//   - 2545c2802d462624 = compiled/naramachi_yasui_revised_v3.json（対応点 972、v3 生成時の
+//     固定データ）。逆辺検査 280 箇所、最大 3.0e-6 相対（例: 三角形 e260|e259|410 の
+//     辺の中点 [15121190.380, 4121398.720] が期待 [7046.161, 7952.656] に対し [7051.740, 7946.958]）。
+//   現行の MaplatTin（master と、縁の点の判定と凸判定の修正を先に取り込んだ版の
+//   どちらも）で同じ対応点から組み直すと、逆辺検査は 5 箇所まで減る。
+//   18th_mapcontest_gp_sub1_v3 も同様の組み直しで 0 になり、その分の除外は外した。
+//   残る 5 箇所は GCP 953 付近の地理面の退化した三角形（中継点 e907・GCP 953・
+//   中継点 e908 の地理面座標がほぼ一直線・面積 0.01 m²）が重心座標の求解で
+//   不安定になるためで、MaplatTin の strict 判定が地理面の退化を見逃すこと、
+//   および Transform の求解が退化三角形で辺の線形補間に落ちないことの
+//   どちらか（あるいは両方）の修正で外せる見込み。
 import { describe, expect, it } from "vitest";
 import { Transform, format_version } from "../src";
 import type { Compiled, Tri } from "../src";
@@ -53,15 +73,14 @@ const ALL: Entry[] = [...compiledEntries, ...mapdataEntries];
 // ─── 除外表（実装者が書き換えない。食い違えば失敗させる） ──────────
 
 // [cid, 格子, 1e-5超の上限点数, 最大誤差(px)の上限]
+// 残る 1 件は 32d35aab06e0dd16（旧形式 naramachi_yasui_bunko）の I 格子のみ。理由はファイル先頭の注記。
 const RT_EXCLUDE: [string, "P" | "I", number, number][] = [
-  ["5171103d6bb47f71", "P", 9, 31.17193],
-  ["5171103d6bb47f71", "I", 21, 48.719157],
   ["32d35aab06e0dd16", "I", 1, 1.3385231],
 ];
 
 // cid → [1e-12超の上限点数, 最大相対誤差の上限]
+// 理由はファイル先頭の注記（旧 MaplatTin の三角網の地理面の重なり。組み直しで 5 箇所に減るが残る）。
 const EDGE_BACK_EXCLUDE: Record<string, [number, number]> = {
-  "5171103d6bb47f71": [13, 4.8309273e-6],
   "32d35aab06e0dd16": [361, 3.3436872e-6],
   "2545c2802d462624": [281, 3.3437723e-6],
 };
@@ -251,8 +270,8 @@ describe("weight_buffer 廃止", () => {
   });
 
   it("除外表の cid が ALL 内に存在し、表の行数が固定どおり", () => {
-    expect(RT_EXCLUDE.length).toBe(3);
-    expect(Object.keys(EDGE_BACK_EXCLUDE).length).toBe(3);
+    expect(RT_EXCLUDE.length).toBe(1);
+    expect(Object.keys(EDGE_BACK_EXCLUDE).length).toBe(2);
     const allCids = new Set(ALL.map((e) => cidOf(e.compiled)));
     for (const [cid] of RT_EXCLUDE) expect(allCids.has(cid)).toBe(true);
     for (const cid of Object.keys(EDGE_BACK_EXCLUDE)) expect(allCids.has(cid)).toBe(true);
