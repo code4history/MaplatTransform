@@ -497,8 +497,12 @@ export declare interface SubMapData {
 /** 三角網に足された補完点の記録（MaplatTin が compiled に書く）。`node` は `edgeNodes` の中の位置。 */
 export declare interface SupplementPairRecord {
     node: number;
-    kind: "hullEdge";
-    /** 足した凸包の辺の両端（対応点は数、中継点・補完点は "e12" の形）。 */
+    /**
+     * `"hullEdge"`: 凸包の辺に足した補完点。`"collapsedTriangle"`: 片方の面でつぶれた三角形を消すために、
+     * その三角形と隣の三角形の共有の辺の上に足した補完点。
+     */
+    kind: "hullEdge" | "collapsedTriangle";
+    /** 足した辺の両端（対応点は数、中継点・補完点は "e12" の形）。 */
     edge: [number | string, number | string];
     anchor?: number | string;
 }
