@@ -92,7 +92,7 @@ describe("AT-4 loose モードの連続性・外周クランプ・±π 跨ぎ", 
 
 // ─── AT-5: パン時の滑らかさ（バタつき解消）────────────────────────────────────
 
-/** 旧 V2 5 点都度計算のリファレンス（比較用の試験内複製。） */
+/** 旧 V2 5 点都度計算のリファレンス（比較用の試験内複製） */
 function legacyViewpoint2Mercs(
   mt: MapTransform,
   viewpoint: Viewpoint,
