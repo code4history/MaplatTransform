@@ -167,7 +167,7 @@ export type WorldFileSurfaceData = WorldFileSurfaceDimensions & {
 export type LayerSurfaceData = TinSurfaceData | WorldFileSurfaceData;
 
 /**
- * 視点変換モード（地図全体＝本図＋全副層で共通の 1 組、設計書 §3.2）。
+ * 視点変換モード（地図全体＝本図＋全副層で共通の 1 組）。
  * 未指定（省略）は "grid"（モード 2）として動作する。
  */
 export type ViewpointMode = "constant" | "grid";
@@ -273,7 +273,7 @@ export interface ViewpointCoefficients {
   theta: number;
 }
 
-/** recommendViewpointMode の結果（設計書 §5.3 1.） */
+/** recommendViewpointMode の結果 */
 export interface RecommendViewpointModeResult {
   /** 推奨モード（判定統計が閾値内なら "constant"、超過なら "grid"） */
   recommended: ViewpointMode;

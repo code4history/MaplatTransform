@@ -24,11 +24,11 @@ function boundsPolygonOf(bounds?: number[][]): Feature<Polygon> | undefined {
 }
 
 /**
- * 1 層分の視点変換モード推奨（設計書 §5.3 1.）。
+ * 1 層分の視点変換モード推奨。
  *
  * 紙面上の均等標本を GCP 凸包内側（`gcps` 優先、無ければ `compiled.points`。
  * どちらも無ければ層の範囲）へ絞り、(s0, θ0) からの最大・95% 分位の回転偏差と
- * 相対縮尺偏差を算出して、閾値（§5.2。p95 回転 1.0°・p95 縮尺 3%）内なら "constant"、
+ * 相対縮尺偏差を算出して、閾値（p95 回転 1.0°・p95 縮尺 3%）内なら "constant"、
  * 超過なら "grid" を返す。
  *
  * @param layerSurfaceData - A（WorldFileSurface）/ B / C のいずれの層データでもよい
@@ -46,7 +46,7 @@ export function recommendViewpointMode(
     layerSurfaceData.kind === "tin"
       ? classifyStrictness(surface, deriveStrictStatus(layerSurfaceData.compiled))
       : classifyStrictness(surface);
-  // 層の範囲は MapTransform の副層と同じく bounds ?? compiled.bounds（§5.1 2.）
+  // 層の範囲は MapTransform の副層と同じく bounds ?? compiled.bounds
   const rawBounds =
     layerSurfaceData.bounds ??
     (layerSurfaceData.kind === "tin" ? layerSurfaceData.compiled.bounds : undefined);
