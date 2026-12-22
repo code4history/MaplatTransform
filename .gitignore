@@ -74,3 +74,4 @@ yalc.lock
 #Claude recommendation
 *_shouldChange.md
 dist-demo/
+.claude/settings.local.json
