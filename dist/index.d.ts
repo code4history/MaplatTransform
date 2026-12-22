@@ -173,7 +173,7 @@ export declare class MapTransform {
     private _maxxy;
     /** 視点変換モード（地図全体で共通。未指定は "grid"） */
     private _viewpointMode;
-    /** 層ごとの ViewpointField 遅延構築スロット（§2.3。読み込み時には作らない） */
+    /** 層ごとの ViewpointField 遅延構築スロット（読み込み時には作らない） */
     private _fields;
     private _layerMetas;
     /**
@@ -251,7 +251,7 @@ export declare class MapTransform {
      * ビューポート → TIN 適用後メルカトル5点
      * histmap_tin.ts viewpoint2MercsAsync() の同期版
      *
-     * 中心と ViewpointField から理想相似 5 点をエンコードする（§7.1）。
+     * 中心と ViewpointField から理想相似 5 点をエンコードする。
      * 周囲 4 点の幾何は中心と同じ層の格子からだけ決める。
      *
      * @param viewpoint - ビューポート（center, zoom, rotation）
@@ -264,7 +264,7 @@ export declare class MapTransform {
      * TIN 適用後メルカトル5点 → ビューポート
      * histmap_tin.ts mercs2ViewpointAsync() の同期版
      *
-     * 5 点を理想相似としてデコードし、中心と ViewpointField から復元する（§7.1）。
+     * 5 点を理想相似としてデコードし、中心と ViewpointField から復元する。
      *
      * @param mercs - TIN 適用後メルカトル5点
      * @param size - 画面サイズ [width, height]
@@ -273,7 +273,7 @@ export declare class MapTransform {
      */
     mercs2Viewpoint(mercs: number[][], size: [number, number], layerIndex?: number): Viewpoint;
     /**
-     * 層番号を指定して、その層の視点係数 (s, θ) を引く公開 API（§7.1 補助メソッド・M-5）。
+     * 層番号を指定して、その層の視点係数 (s, θ) を引く公開 API。
      * デバッグ・単体試験・`setupMapParameter` 等から、層を 1 つに固定して
      * 中心 1 点の縮尺・向きを問い合わせるために使う。
      *
@@ -284,9 +284,9 @@ export declare class MapTransform {
      */
     getViewpointCoefficients(layerIndex: number, coord: number[], direction?: "xy2Merc" | "merc2Xy"): ViewpointCoefficients;
     /**
-     * Core の既定ズーム（mercZoom が無い地図）のための口（§7.2 OQ-3）。
+     * Core の既定ズーム（mercZoom が無い地図）のための口。
      * モード 2 では格子を作らずに紙の中心で測る: その層の面で紙の xy の十字 4 点
-     * （半径 radiusPx、ignoreBounds = true）を測り、§1.2 の式で (s, theta) を返すだけ。
+     * （半径 radiusPx、ignoreBounds = true）を測り、 の式で (s, theta) を返すだけ。
      * 視点グリッド（ViewpointField）は作らない（既存の probeCoefficients を使う）。
      *
      * @param layerIndex - 0 = 本図、1 以上 = sub_maps[layerIndex - 1]。範囲外番号・非整数は例外
@@ -310,9 +310,9 @@ export declare class MapTransform {
     static sysCoord2Xy(sysCoord: number[], maxxy: number): number[];
     private _assertMapData;
     private _assertMaxxy;
-    /** 層番号の明示指定の検査（範囲外番号・負数・非整数は例外、§4.2 2.） */
+    /** 層番号の明示指定の検査（範囲外番号・負数・非整数は例外） */
     private _assertLayerIndex;
-    /** 層の ViewpointField を遅延構築して返す（§2.3。読み込み時には作らない） */
+    /** 層の ViewpointField を遅延構築して返す（読み込み時には作らない） */
     private _fieldFor;
     /** 中心 1 点の視点係数を層の ViewpointField から引く */
     private _evalViewpointCoefficients;
@@ -414,11 +414,11 @@ declare type PropertyTri = {
 export declare type PropertyTriKey = "a" | "b" | "c";
 
 /**
- * 1 層分の視点変換モード推奨（設計書 §5.3 1.）。
+ * 1 層分の視点変換モード推奨。
  *
  * 紙面上の均等標本を GCP 凸包内側（`gcps` 優先、無ければ `compiled.points`。
  * どちらも無ければ層の範囲）へ絞り、(s0, θ0) からの最大・95% 分位の回転偏差と
- * 相対縮尺偏差を算出して、閾値（§5.2。p95 回転 1.0°・p95 縮尺 3%）内なら "constant"、
+ * 相対縮尺偏差を算出して、閾値（p95 回転 1.0°・p95 縮尺 3%）内なら "constant"、
  * 超過なら "grid" を返す。
  *
  * @param layerSurfaceData - A（WorldFileSurface）/ B / C のいずれの層データでもよい
@@ -434,7 +434,7 @@ export declare interface RecommendViewpointModeOptions {
     gcps?: PointSet[];
 }
 
-/** recommendViewpointMode の結果（設計書 §5.3 1.） */
+/** recommendViewpointMode の結果 */
 export declare interface RecommendViewpointModeResult {
     /** 推奨モード（判定統計が閾値内なら "constant"、超過なら "grid"） */
     recommended: ViewpointMode;
@@ -690,15 +690,15 @@ export declare interface Viewpoint {
 }
 
 /**
- * 回転偏差の閾値（度）（§5.2）。これ以内かつ縮尺偏差以内なら "constant" を推奨。
- * 2026-11-28 実測で確定。根拠 docs/measurements/2026-11-28-viewpoint-field.md・設計書 §10.2。
+ * 回転偏差の閾値（度）。これ以内かつ縮尺偏差以内なら "constant" を推奨。
+ * 2026-11-28 実測で確定。根拠 docs/measurements/2026-11-28-viewpoint-field.md・。
  * 1° 未満の向きの差は画面でほぼ見分けられない。
  */
 export declare const VIEWPOINT_ROTATION_THRESHOLD_DEG = 1;
 
 /**
- * 相対縮尺偏差の閾値（比率）（§5.2）。3%。
- * 2026-11-28 実測で確定。根拠 docs/measurements/2026-11-28-viewpoint-field.md・設計書 §10.2。
+ * 相対縮尺偏差の閾値（比率）。3%。
+ * 2026-11-28 実測で確定。根拠 docs/measurements/2026-11-28-viewpoint-field.md・。
  * 3% は約 0.043 ズーム段で見分けられない。2% では測量の正確な fushimijo 系が grid になるため 3% とする。
  */
 export declare const VIEWPOINT_SCALE_RATIO_THRESHOLD = 0.03;
@@ -710,7 +710,7 @@ export declare interface ViewpointCoefficients {
 }
 
 /**
- * 視点変換モード（地図全体＝本図＋全副層で共通の 1 組、設計書 §3.2）。
+ * 視点変換モード（地図全体＝本図＋全副層で共通の 1 組）。
  * 未指定（省略）は "grid"（モード 2）として動作する。
  */
 export declare type ViewpointMode = "constant" | "grid";

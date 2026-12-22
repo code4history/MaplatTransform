@@ -3,11 +3,11 @@
  *
  * 使い方（リポジトリルートで）:
  *   sh bench/viewpoint-field/run.sh 0      # 環境と地図一覧
- *   sh bench/viewpoint-field/run.sh 1      # 局所差（§2.2 4.）
+ *   sh bench/viewpoint-field/run.sh 1      # 局所差
  *   sh bench/viewpoint-field/run.sh 2      # 滑らかさ
  *   sh bench/viewpoint-field/run.sh 3      # 往復誤差
- *   sh bench/viewpoint-field/run.sh 4      # 速度（§2.3）
- *   sh bench/viewpoint-field/run.sh 5      # 判定（§5.2）
+ *   sh bench/viewpoint-field/run.sh 4      # 速度
+ *   sh bench/viewpoint-field/run.sh 5      # 判定
  *
  * 結果は docs/measurements/2026-11-28-viewpoint-field.md の
  * `<!-- bench:… -->` 領域へ書き込む。vitest の通常実行には入らない。
@@ -125,7 +125,7 @@ function mapTransformOf(target: Target): MapTransform {
 }
 
 /**
- * §7.1 のエンコード／デコードを ViewpointField 直結で行う。
+ * 中心と視点係数のエンコード／デコードを ViewpointField 直結で行う。
  * 分割数・プローブ半径を変える実測は ViewpointField.build を直接組み立てる
  * （公開 API に実測用の口は持たせない）。
  */
@@ -209,7 +209,7 @@ function writeMaps(targets: Target[]): void {
   writeRegion(ROOT, DOC, "maps", body);
 }
 
-// ─── 1. 局所差（§2.2 4.） ────────────────────────────────────────────────────
+// ─── 1. 局所差 ────────────────────────────────────────────────────
 
 function writeSection1(targets: Target[]): void {
   console.log("[1] 局所差: 参照（局所 r=1px・旧 5 点）を算出…");
@@ -311,7 +311,7 @@ function writeSection1(targets: Target[]): void {
 
   const body = [
     `標本: 各図 GCP 凸包（GCP が無い AT Plan A は紙基準矩形）の内側 ${SAMPLE_COUNT} 点（種 ${SEED}）。`,
-    "差の基準: その点の局所値（半径 1 px の十字プローブ、§1.2 と同じ算出式）。セルは `最大/p95`。",
+    "差の基準: その点の局所値（半径 1 px の十字プローブの算出式）。セルは `最大/p95`。",
     "",
     "#### 表 2a 回転差（度・格子 vs 局所 r=1px）",
     mdTable(header, rotRows),
@@ -456,7 +456,7 @@ function writeSection3(targets: Target[]): void {
   console.log("[3] 書き込み完了");
 }
 
-// ─── 4. 速度（§2.3） ─────────────────────────────────────────────────────────
+// ─── 4. 速度 ─────────────────────────────────────────────────────────
 
 function timeRuns(fn: () => void, runs: number): { median: number; max: number } {
   const times: number[] = [];
@@ -576,7 +576,7 @@ function writeSection4(targets: Target[]): void {
   console.log("[4] 書き込み完了");
 }
 
-// ─── 5. 判定（§5.2） ─────────────────────────────────────────────────────────
+// ─── 5. 判定 ─────────────────────────────────────────────────────────
 
 function writeSection5(targets: Target[]): void {
   console.log("[5] 判定（recommendViewpointMode）…");
@@ -618,11 +618,11 @@ function writeSection5(targets: Target[]): void {
 
   const body = [
     "既定定数（N16 r1）の `recommendViewpointMode` の出力。閾値は回転 1.0°・縮尺 2.0%。",
-    "「max 判定」は最大値で、「p95 判定」は 95% 分位で閾値を当てたときの推奨（§5.2 の max vs p95 選定材料）。",
+    "「max 判定」は最大値で、「p95 判定」は 95% 分位で閾値を当てたときの推奨。",
     "「gcps あり」は紙座標つき GCP を明示渡ししたとき（TIN は compiled.points と同じ。AT 合成歪み TIN のみ中央 5×5）。",
     "",
     "#### 表 6 判定（recommendViewpointMode・閾値 1.0° / 2.0%）",
-    "※ 仮の閾値（2%・max）での値。確定後は fushimijo 系が constant（§7）。",
+    "※ 仮の閾値（2%・max）での値。確定後は fushimijo 系が constant。",
     mdTable(
       ["地図", "GCP", "回転max(°)", "回転p95(°)", "縮尺max(%)", "縮尺p95(%)", "標本数", "max判定", "p95判定", "備考"],
       rows
