@@ -349,6 +349,13 @@ export declare class MapTransform {
     private xy2SysCoordInternal;
 }
 
+/**
+ * compiled.outerTransform が "worldFile" のときの vertices_points の頂点数の上限。
+ * 実データの外周の補助頂点（4 隅＋辺の上の点）は数十程度なので、十分な余裕を取っている。
+ * 読み込む側（Editor など）も同じ値で事前に確かめられるように公開する。
+ */
+export declare const MAX_OUTER_VERTICES = 1024;
+
 export declare const MERC_CROSSMATRIX: number[][];
 
 export declare const MERC_MAX = 20037508.342789244;

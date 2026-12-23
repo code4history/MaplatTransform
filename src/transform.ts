@@ -7,6 +7,7 @@ import {
   transformArr,
   unitCalc
 } from "./geometry.ts";
+import { MAX_OUTER_VERTICES } from "./constants.ts";
 import type { Tri } from "./geometry.ts";
 import {
   FORMAT_VERSION,
@@ -205,7 +206,13 @@ export class Transform {
       validateWorldFile(nextWorldFile);
       const vertices = (compiled as CompiledWorldFileOuter).vertices_points;
       // vertices_points は四辺形の上の補助頂点すべて（4 隅＋辺の上の点）を輪の順に並べたもの。4 点に決め打ちしない
-      if (!Array.isArray(vertices) || vertices.length < 4 || vertices.some(pair => !Array.isArray(pair) || pair.length < 2 || pair.some(coord => !Array.isArray(coord) || coord.length < 2 || !coord.slice(0, 2).every(Number.isFinite)))) {
+      if (!Array.isArray(vertices) || vertices.length < 4) {
+        throw new Error('compiled.outerTransform が "worldFile" のとき vertices_points は有限な 4 頂点以上の輪が必要です');
+      }
+      if (vertices.length > MAX_OUTER_VERTICES) {
+        throw new Error(`compiled.outerTransform が "worldFile" のとき vertices_points の頂点数は ${MAX_OUTER_VERTICES} 以下にしてください（${vertices.length} 点）`);
+      }
+      if (vertices.some(pair => !Array.isArray(pair) || pair.length < 2 || pair.some(coord => !Array.isArray(coord) || coord.length < 2 || !coord.slice(0, 2).every(Number.isFinite)))) {
         throw new Error('compiled.outerTransform が "worldFile" のとき vertices_points は有限な 4 頂点以上の輪が必要です');
       }
       const mapWinding = ringWinding(vertices.map(pair => pair[0]));

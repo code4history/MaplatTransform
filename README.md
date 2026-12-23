@@ -165,7 +165,7 @@ const surface = map.getSurfaceTransform(0);
 
 The named helpers `worldFileToCrs(worldFile, xy)` and `crsToWorldFilePixel(worldFile, crs)` implement the forward and inverse affine equations. `validateWorldFile(worldFile)` rejects non-finite, singular, and mirrored transforms.
 
-For compiled TIN data, `outerTransform` is an optional camelCase compiled key. It defaults to `"extrapolate"`, preserving existing behavior. `"worldFile"` applies its sibling `worldFile` coefficients outside the quadrilateral formed by the `vertices_points` ring; this mode requires `worldFile` and can omit `vertices_params` and `centroid_point`.
+For compiled TIN data, `outerTransform` is an optional camelCase compiled key. It defaults to `"extrapolate"`, preserving existing behavior. `"worldFile"` applies its sibling `worldFile` coefficients outside the quadrilateral formed by the `vertices_points` ring; this mode requires `worldFile` and can omit `vertices_params` and `centroid_point`. The `vertices_points` ring must have at least 4 and at most `MAX_OUTER_VERTICES` (1024) vertices; otherwise `setCompiled` throws.
 
 ### CRS definitions and proj4js
 
