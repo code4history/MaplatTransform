@@ -22,12 +22,13 @@ const MAPS = [
 const MODES: ViewpointMode[] = ["constant", "grid"];
 const SIZE: [number, number] = [800, 600];
 const SAMPLES = 14;
-const SCALE_RANGE = 0.10;
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const mapSelect = $<HTMLSelectElement>("map-select");
 const exagSelect = $<HTMLSelectElement>("exag");
 const statusEl = $<HTMLSpanElement>("status");
+const rangeSelect = $<HTMLSelectElement>("range");
+let loadGeneration = 0;
 
 interface Loaded {
   compiled: Compiled;
@@ -35,6 +36,7 @@ interface Loaded {
   transforms: Record<ViewpointMode, MapTransform>;
   base: ViewpointCoefficients;
   probes: Pos[];
+  hull: Pos[];
 }
 let state: Loaded | null = null;
 
@@ -50,7 +52,7 @@ function deg(rad: number): number { return (rad * 180) / Math.PI; }
 function wrapDeg(d: number): number { return ((d + 540) % 360) - 180; }
 
 function scaleColor(ratio: number): string {
-  const t = Math.max(-1, Math.min(1, (ratio - 1) / SCALE_RANGE));
+  const t = Math.max(-1, Math.min(1, (ratio - 1) / Number(rangeSelect.value)));
   const lerp = (a: number, b: number, u: number) => Math.round(a + (b - a) * u);
   const [r, g, b] = t < 0
     ? [lerp(244, 43, -t), lerp(244, 108, -t), lerp(244, 214, -t)]
@@ -58,12 +60,32 @@ function scaleColor(ratio: number): string {
   return `rgb(${r},${g},${b})`;
 }
 
+/** Convex hull (monotone chain) of the GCP paper coordinates */
+function convexHull(points: Pos[]): Pos[] {
+  const pts = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (pts.length < 3) return pts;
+  const cross = (o: Pos, a: Pos, b: Pos) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower: Pos[] = [];
+  for (const p of pts) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+    lower.push(p);
+  }
+  const upper: Pos[] = [];
+  for (const p of pts.reverse()) {
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+    upper.push(p);
+  }
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+
 async function load(key: string): Promise<void> {
+  const generation = ++loadGeneration;
   statusEl.textContent = "読み込み中…";
   const compiled: Compiled = await fetch(`../tests/compiled/${key}.json`).then(r => {
     if (!r.ok) throw new Error(`${r.status} ${key}`);
     return r.json();
   });
+  if (generation !== loadGeneration) return;
   const wh = compiled.wh as Pos;
   const surface: TinSurfaceData = { kind: "tin", compiled };
 
@@ -77,7 +99,9 @@ async function load(key: string): Promise<void> {
   const center: Pos = [wh[0] / 2, wh[1] / 2];
   const base = transforms.constant.getViewpointCoefficients(0, center);
   const probes: Pos[] = [center, [wh[0] * 0.2, wh[1] * 0.2], [wh[0] * 0.8, wh[1] * 0.2], [wh[0] * 0.2, wh[1] * 0.8], [wh[0] * 0.8, wh[1] * 0.8]];
-  state = { compiled, wh, transforms, base, probes };
+  const hull = convexHull(compiled.points.map(p => p[0] as Pos));
+  if (generation !== loadGeneration) return;
+  state = { compiled, wh, transforms, base, probes, hull };
 
   const cls = rec.recommended === "constant" ? "const" : "grid";
   $("recommend").innerHTML = `推奨: <span class="${cls}">"${rec.recommended}"</span>`;
@@ -122,11 +146,6 @@ function drawPaper(mode: ViewpointMode): void {
   ctx.fillRect(x0, y0, s.wh[0] * f.k, s.wh[1] * f.k);
   ctx.strokeRect(x0, y0, s.wh[0] * f.k, s.wh[1] * f.k);
 
-  ctx.fillStyle = "rgba(60,60,60,0.35)";
-  for (const p of s.compiled.points) {
-    const [cx, cy] = f.toCanvas(p[0] as Pos);
-    ctx.fillRect(cx - 1, cy - 1, 2, 2);
-  }
 
   const cell = Math.max(s.wh[0], s.wh[1]) / SAMPLES;
   const r = cell * f.k * 0.42;
@@ -138,7 +157,7 @@ function drawPaper(mode: ViewpointMode): void {
       const [cx, cy] = f.toCanvas([x, y]);
       ctx.fillStyle = scaleColor(c.s / s.base.s);
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-      const a = ((c.theta - s.base.theta) * exag);
+      const a = s.base.theta + (c.theta - s.base.theta) * exag;
       const dx = Math.sin(a) * r * 0.9, dy = -Math.cos(a) * r * 0.9;
       ctx.strokeStyle = "#1a2744"; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(cx - dx, cy - dy); ctx.lineTo(cx + dx, cy + dy); ctx.stroke();
@@ -151,12 +170,26 @@ function drawPaper(mode: ViewpointMode): void {
     }
   }
 
+  ctx.fillStyle = "rgba(40,40,40,0.8)";
+  for (const p of s.compiled.points) {
+    const [cx, cy] = f.toCanvas(p[0] as Pos);
+    ctx.fillRect(cx - 1.5, cy - 1.5, 3, 3);
+  }
+  if (s.hull.length >= 3) {
+    ctx.strokeStyle = "#1d9a4a"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    s.hull.forEach((p, i) => { const [cx, cy] = f.toCanvas(p); if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy); });
+    ctx.closePath(); ctx.stroke();
+  }
+
   s.probes.forEach((p, i) => {
     const [cx, cy] = f.toCanvas(p);
     ctx.strokeStyle = "#e0a000"; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.stroke();
     ctx.fillStyle = "#7a5600"; ctx.font = "bold 12px sans-serif";
-    ctx.fillText(String(i + 1), cx + 10, cy - 8);
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 3;
+    ctx.strokeText(String(i + 1), cx + 12, cy - 12);
+    ctx.fillText(String(i + 1), cx + 12, cy - 12);
   });
 }
 
@@ -219,4 +252,10 @@ for (const mode of MODES) {
 }
 mapSelect.addEventListener("change", () => { load(mapSelect.value).catch(e => { statusEl.textContent = String(e); }); });
 exagSelect.addEventListener("change", render);
+rangeSelect.addEventListener("change", () => {
+  const pct = Math.round(Number(rangeSelect.value) * 100);
+  $("range-lo").textContent = `−${pct}%`;
+  $("range-hi").textContent = `+${pct}%`;
+  render();
+});
 load(mapSelect.value).catch(e => { statusEl.textContent = String(e); });

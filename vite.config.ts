@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import dts from 'vite-plugin-dts';
 import { resolve } from 'path';
-import { readFileSync } from 'fs';
+import { readFileSync, readdirSync, mkdirSync, copyFileSync } from 'fs';
 
 const packageJson = JSON.parse(readFileSync('./package.json', 'utf-8'));
 const isPackageBuild = process.env.BUILD_MODE === 'package';
@@ -19,6 +19,28 @@ const removeTsExtensions = () => {
         );
       }
       return code;
+    }
+  };
+};
+
+// Copy the map data that the demo pages fetch at run time into dist-demo
+const copyDemoData = () => {
+  return {
+    name: 'copy-demo-data',
+    apply: 'build' as const,
+    closeBundle() {
+      if (isPackageBuild) return;
+      const sets: [string, RegExp][] = [
+        ['tests/compiled', /_v[23]\.json$/],
+        ['tests/mapdata', /\.json$/],
+      ];
+      for (const [dir, pattern] of sets) {
+        const outDir = resolve(__dirname, 'dist-demo', dir);
+        mkdirSync(outDir, { recursive: true });
+        for (const name of readdirSync(resolve(__dirname, dir))) {
+          if (pattern.test(name)) copyFileSync(resolve(__dirname, dir, name), resolve(outDir, name));
+        }
+      }
     }
   };
 };
@@ -62,6 +84,7 @@ export default defineConfig({
   },
   plugins: [
     removeTsExtensions(),
+    copyDemoData(),
     dts({
       outDir: 'dist',
       exclude: ['tests', 'demo', 'node_modules'],

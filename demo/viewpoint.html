@@ -39,6 +39,10 @@
       <option value="5" selected>×5</option>
       <option value="10">×10</option>
     </select></label>
+    <label>色の幅: <select id="range">
+      <option value="0.1" selected>±10%</option>
+      <option value="0.3">±30%</option>
+    </select></label>
     <span id="status"></span>
     <a href="../index.html">← デモ一覧</a>
   </header>
@@ -59,13 +63,14 @@
       </div>
     </div>
     <div class="panel">
-      <div class="legend">矢印 = その場所の地図上の北の向き（全体平均からのずれを上の倍率で誇張）／色 = 縮尺の全体平均との比 s / s0：
-        <span>−10%</span><span class="bar"></span><span>+10%</span>　● = GCP（紙の上）　◎ = 往復を試す点（紙をクリックで追加）</div>
+      <div class="legend">矢印 = その場所の地図上の北の向き（紙の上向きからの角度。θ0 からのずれだけを上の倍率で誇張し、×1 なら実際の北）／色 = 縮尺の全体平均との比 s / s0：
+        <span id="range-lo">−10%</span><span class="bar"></span><span id="range-hi">+10%</span>（幅を超える値は両端の色に飽和）</div>
+      <div class="legend">● = GCP（紙の上）　緑の線 = GCP の凸包（線の内側が推奨の統計の範囲。外側は格子の外挿）　◎ = 往復を試す点（紙をクリックで追加）</div>
     </div>
     <div class="panel">
       <h2>往復: 紙の上の点を中心にした視点 → viewpoint2Mercs → mercs2Viewpoint</h2>
       <p>同じ紙の中心・ズーム・回転 0 の視点を、両モードで地理側（メルカトル）の 5 点に変換し、そこから求めた地理側のズームと回転、さらに戻した視点との差を示します。
-        constant では地理側の回転・ズームの差が場所によらず一定、grid では場所ごとの歪みに沿って変わります。</p>
+        constant では地理側の回転・ズームが場所によらず一定、grid では場所ごとの歪みに沿って変わります。<br>往復の誤差が浮動小数の水準になるのは strict の層だけです。loose の層は順方向と逆方向で別の格子を使います。</p>
       <table id="rt-table"></table>
     </div>
   </main>
