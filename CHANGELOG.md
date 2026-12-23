@@ -30,6 +30,7 @@
 - `mercs2MercViewpoint` の acos を atan2 にした。
 
 ### Fixed
+- Limited the number of `vertices_points` accepted when `outerTransform` is `"worldFile"` to the exported `MAX_OUTER_VERTICES` (1024), so oversized compiled data is rejected before the ring check. `outerTransform: "worldFile"` の `vertices_points` の頂点数に上限 `MAX_OUTER_VERTICES`（1024・公開）を設け、大きすぎる compiled データを輪の検査の前に拒否するようにした。
 - 視点変換のプローブが範囲の外で変換に失敗しても例外にならないようにした（失敗したプローブは無効扱いでフォールバックする）
 
 ## [1.1.1] - 2026-12-07

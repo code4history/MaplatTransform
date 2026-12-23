@@ -31,7 +31,7 @@ export type { WorldFileSurfaceOptions } from "./world-file-surface.ts";
 export { worldFileToCrs, crsToWorldFilePixel, validateWorldFile } from "./world-file.ts";
 
 // New exports: constants, pure functions, MapTransform
-export { MERC_MAX, MERC_CROSSMATRIX } from "./constants.ts";
+export { MERC_MAX, MERC_CROSSMATRIX, MAX_OUTER_VERTICES } from "./constants.ts";
 export {
   zoom2Radius,
   rotateMatrix,
