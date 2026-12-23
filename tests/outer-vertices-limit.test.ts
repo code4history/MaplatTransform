@@ -30,20 +30,16 @@ describe("vertices_points の頂点数の上限", () => {
   });
 
   it("上限を超える輪は、輪の検査の前に拒否する", () => {
-    const compiled = circleCompiled(MAX_OUTER_VERTICES + 1);
+    const compiled = circleCompiled(8000);
     const started = performance.now();
     expect(() => new Transform().setCompiled(compiled)).toThrow(/頂点数は \d+ 以下/);
     expect(performance.now() - started).toBeLessThan(200);
+    expect(() => new Transform().setCompiled(circleCompiled(MAX_OUTER_VERTICES + 1))).toThrow(/頂点数は \d+ 以下/);
   });
 
-  it("上限ちょうどの輪は頂点数で拒否しない", () => {
+  it("上限ちょうどの輪は受け付ける", () => {
     const compiled = circleCompiled(MAX_OUTER_VERTICES);
-    let message = "";
-    try {
-      new Transform().setCompiled(compiled);
-    } catch (error) {
-      message = (error as Error).message;
-    }
-    expect(message).not.toMatch(/頂点数は \d+ 以下/);
+    delete (compiled as { vertices_params?: unknown }).vertices_params;
+    expect(() => new Transform().setCompiled(compiled)).not.toThrow();
   });
 });
