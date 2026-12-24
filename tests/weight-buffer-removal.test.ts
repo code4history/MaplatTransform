@@ -2,10 +2,10 @@
 // weight_buffer を読み込まない Transform が、三角形内・扇形外挿とも純アフィンであることの機械判定。
 //
 // データセット ALL:
-//   - tests/compiled/*.json のうち compiled（visible_layers_synthetic.json を除く 31 件。
+//   - tests/compiled/*.json のうち compiled（visible_layers_synthetic.json を除く 32 件。
 //     legacy 形式 { compiled: … } は .compiled を取る）
 //   - tests/mapdata/*.json の compiled と sub_maps[].compiled（6 ファイル）
-// 件数はディレクトリから動的に取り、増減したら失敗させる（31・mapdata 6）。
+// 件数はディレクトリから動的に取り、増減したら失敗させる（32・mapdata 6）。
 // 除外表（RT_EXCLUDE / EDGE_BACK_EXCLUDE）は compiled の同一性 cid
 //   = sha256(JSON.stringify([points, tins_points, version ?? null])) の先頭 16 桁で引く。
 //
@@ -275,8 +275,8 @@ const TS = [0.25, 0.5, 0.8];
 // ─── 件数と除外表の照合 ──────────────────────────────────────────────────────
 
 describe("weight_buffer 廃止", () => {
-  it("ALL の件数: compiled 31・mapdata 6", () => {
-    expect(compiledEntries.length).toBe(31);
+  it("ALL の件数: compiled 32・mapdata 6", () => {
+    expect(compiledEntries.length).toBe(32);
     expect(mapdataFiles.filter((f) => f.endsWith(".json")).length).toBe(6);
   });
 
