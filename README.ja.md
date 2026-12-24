@@ -105,6 +105,8 @@ const restored = transform.transform(transformed, true);
   p95ScaleRatioDiff, sampleCount }` を返し、GCP 凸包の内側（GCP が無いときは層の範囲）の
   変動が判定基準（統計量は最大値でなく p95。p95 回転偏差 1.0° 以内かつ p95 縮尺比偏差 3% 以内）
   以内なら `"constant"` を推奨します。
+- 判定の基準は `VIEWPOINT_ROTATION_THRESHOLD_DEG`（1.0）と `VIEWPOINT_SCALE_RATIO_THRESHOLD`（0.03）として
+  export しています（推奨の根拠を表示するときに使えます）。
 - 副層が重なる地図で厳密に往復するには `layerIndex` の指定が要ります。
   省略すると従来の層選択で行きと帰りに別の層が選ばれ、係数を別の格子から引くことがあります。
 - 厳密さは層ごとの別です。`strict`（既定）は地理側の格子 1 面で厳密に往復し、
@@ -152,7 +154,9 @@ const surface = map.getSurfaceTransform(0);
 
 公開関数 `worldFileToCrs(worldFile, xy)` と `crsToWorldFilePixel(worldFile, crs)` は、順方向・逆方向のアフィン式を実装します。`validateWorldFile(worldFile)` は有限でない係数、非正則行列、鏡像を拒否します。
 
-TIN の compiled データでは、camelCase の任意キー `outerTransform` を使えます。省略時は既存と同じ `"extrapolate"` です。`"worldFile"` は `vertices_points` が作る四辺形の輪の外を同じ compiled 内の `worldFile` 係数で変換します。このモードでは `worldFile` が必須で、`vertices_params` と `centroid_point` は省略できます。
+TIN の compiled データでは、camelCase の任意キー `outerTransform` を使えます。省略時は既存と同じ `"extrapolate"` です。`"worldFile"` は `vertices_points` が作る四辺形の輪の外を同じ compiled 内の `worldFile` 係数で変換します。このモードでは `worldFile` が必須で、`vertices_params` と `centroid_point` は省略できます。`vertices_points` は 4 点以上 `MAX_OUTER_VERTICES`（1024）点以下で、範囲を外れると `setCompiled` が例外を投げます。
+
+compiled の任意キー `supplementPairs`（型 `SupplementPairRecord[]`、各要素は `{ node, kind: "hullEdge", edge, anchor? }`）は、MaplatTin が足した補完点の記録です。`node` は `edgeNodes` の中の位置です。Transform は値を読み戻して保つだけで、変換には使いません。
 
 ### CRS の定義と proj4js
 
