@@ -43,6 +43,7 @@ export function restoreModernState(compiled: Compiled): ModernStatePayload {
     centroid: buildCentroid(compiled),
     edges: normalizeEdges(compiled.edges || []),
     edgeNodes: compiled.edgeNodes || [],
+    supplementPairs: compiled.supplementPairs,
     tins: buildTins(compiled),
     kinks: buildKinks(compiled.kinks_points),
     yaxisMode: compiled.yaxisMode ?? "invert",
@@ -79,7 +80,7 @@ export function restoreLegacyState(
   };
 }
 
-/** compiled から層の strict_status を決める（§4.1 の ViewpointField 判定でも使う） */
+/** compiled から層の strict_status を決める */
 export function deriveStrictStatus(compiled: Compiled | CompiledTransformData): StrictStatus {
   if (compiled.strict_status) return compiled.strict_status;
   if (compiled.kinks_points) return "strict_error";

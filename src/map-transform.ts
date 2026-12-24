@@ -123,7 +123,7 @@ export class MapTransform {
   private _maxxy = 0;
   /** 視点変換モード（地図全体で共通。未指定は "grid"） */
   private _viewpointMode: ViewpointMode = "grid";
-  /** 層ごとの ViewpointField 遅延構築スロット（§2.3。読み込み時には作らない） */
+  /** 層ごとの ViewpointField 遅延構築スロット（読み込み時には作らない） */
   private _fields: (ViewpointField | undefined)[] = [];
   private _layerMetas: LayerFieldMeta[] = [];
 
@@ -502,7 +502,7 @@ export class MapTransform {
    * ビューポート → TIN 適用後メルカトル5点
    * histmap_tin.ts viewpoint2MercsAsync() の同期版
    *
-   * 中心と ViewpointField から理想相似 5 点をエンコードする（§7.1）。
+   * 中心と ViewpointField から理想相似 5 点をエンコードする。
    * 周囲 4 点の幾何は中心と同じ層の格子からだけ決める。
    *
    * @param viewpoint - ビューポート（center, zoom, rotation）
@@ -544,7 +544,7 @@ export class MapTransform {
    * TIN 適用後メルカトル5点 → ビューポート
    * histmap_tin.ts mercs2ViewpointAsync() の同期版
    *
-   * 5 点を理想相似としてデコードし、中心と ViewpointField から復元する（§7.1）。
+   * 5 点を理想相似としてデコードし、中心と ViewpointField から復元する。
    *
    * @param mercs - TIN 適用後メルカトル5点
    * @param size - 画面サイズ [width, height]
@@ -584,7 +584,7 @@ export class MapTransform {
   }
 
   /**
-   * 層番号を指定して、その層の視点係数 (s, θ) を引く公開 API（§7.1 補助メソッド・M-5）。
+   * 層番号を指定して、その層の視点係数 (s, θ) を引く公開 API。
    * デバッグ・単体試験・`setupMapParameter` 等から、層を 1 つに固定して
    * 中心 1 点の縮尺・向きを問い合わせるために使う。
    *
@@ -612,9 +612,9 @@ export class MapTransform {
   }
 
   /**
-   * Core の既定ズーム（mercZoom が無い地図）のための口（§7.2 OQ-3）。
+   * Core の既定ズーム（mercZoom が無い地図）のための口。
    * モード 2 では格子を作らずに紙の中心で測る: その層の面で紙の xy の十字 4 点
-   * （半径 radiusPx、ignoreBounds = true）を測り、§1.2 の式で (s, theta) を返すだけ。
+   * （半径 radiusPx、ignoreBounds = true）を測り、 の式で (s, theta) を返すだけ。
    * 視点グリッド（ViewpointField）は作らない（既存の probeCoefficients を使う）。
    *
    * @param layerIndex - 0 = 本図、1 以上 = sub_maps[layerIndex - 1]。範囲外番号・非整数は例外
@@ -687,14 +687,14 @@ export class MapTransform {
     }
   }
 
-  /** 層番号の明示指定の検査（範囲外番号・負数・非整数は例外、§4.2 2.） */
+  /** 層番号の明示指定の検査（範囲外番号・負数・非整数は例外） */
   private _assertLayerIndex(layerIndex: number, fnName: string): void {
     if (!Number.isInteger(layerIndex) || layerIndex < 0 || layerIndex >= this.layerCount) {
       throw new Error(`${fnName}: invalid layerIndex ${layerIndex}`);
     }
   }
 
-  /** 層の ViewpointField を遅延構築して返す（§2.3。読み込み時には作らない） */
+  /** 層の ViewpointField を遅延構築して返す（読み込み時には作らない） */
   private _fieldFor(layerIndex: number): ViewpointField {
     const cached = this._fields[layerIndex];
     if (cached) return cached;

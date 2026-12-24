@@ -8,6 +8,37 @@
 // 件数はディレクトリから動的に取り、増減したら失敗させる（32・mapdata 6）。
 // 除外表（RT_EXCLUDE / EDGE_BACK_EXCLUDE）は compiled の同一性 cid
 //   = sha256(JSON.stringify([points, tins_points, version ?? null])) の先頭 16 桁で引く。
+//
+// 残る 2 件を除外表に残す理由（issue #12 の実測）:
+//   両方とも対応点（GCP）自体には重複・取り違えはなく（重複対 0、必須エッジの中継点の
+//   紙面・地理面の累積長比の不一致は実測で最大 1.5e-11 ≈ 0）、原因は旧 MaplatTin が組んだ
+//   三角網にある。紙面では面積を持つのに地理面では 3 点が一直線に並ぶ三角形（地理面で
+//   つぶれた三角形）があり、その線の上では逆変換が 1 つに定まらない（線の両側の三角形が
+//   別の紙面の位置へ写す）。逆変換の辺の上の点が、その辺を含まない三角形に拾われる。
+//   - 32d35aab06e0dd16 = compiled/naramachi_yasui_bunko.json（旧形式・対応点 1002、
+//     旧形式の回帰用に固定した実データ）。地理面でつぶれた三角形 43 個（裏返った
+//     三角形は 0）。逆辺検査 361 箇所が線形補間から 3.0e-6 相対まで外れる
+//     （例: 三角形 e156|e158|e157 の辺の中点 [15122290.631, 4121302.094] が
+//     期待 [10736.552, 8195.585] に対し [10782.560, 8174.585]）。
+//   - 2545c2802d462624 = compiled/naramachi_yasui_revised_v3.json（対応点 972、v3 生成時の
+//     固定データ）。地理面でつぶれた三角形 32 個と、裏返った三角形
+//     10 個。逆辺検査 280 箇所、最大 3.0e-6 相対（例: 三角形 e260|e259|410 の
+//     辺の中点 [15121190.380, 4121398.720] が期待 [7046.161, 7952.656] に対し [7051.740, 7946.958]）。
+//   この 2 件は「旧い MaplatTin の出力を読めること」を守るための固定データなので、差し替えずに
+//   除外表に残す（差し替えると、守っている対象が無くなる）。
+//
+//   18th_mapcontest_gp_sub1_v3 は、同じ対応点 12 件から MaplatTin 1.1.2 以降で組み直すと
+//   つぶれた三角形も裏返った三角形も 0 になり、逆辺検査・往復とも閾値内に収まるので、
+//   差し替えて除外を外した。scripts/generate-submaps-compiled.mjs を devDependencies の
+//   MaplatTin 0.14.0 のまま流すと、差し替え前の網（三角形 60）に戻る。
+//
+//   naramachi の同じ対応点を MaplatTin 1.1.2 以降で組み直しても、つぶれた三角形が 1 個残り、
+//   逆辺検査は 5 箇所残る（972 点の側は三角形 e908|e907|953。地理面で 3 点が一直線・
+//   高さ 3e-10 m、紙面の面積は 201 px²。1002 点の側は同じ場所の 983|e1054|e1053）。
+//   GCP の地理面の座標が、両隣の必須エッジの折れ点を結ぶ線分の上にちょうど載り、紙面では
+//   隣の中継点が GCP と次の折れ点を結ぶ線分の上に載るので、対角線の入れ替えで解消できない。
+//   MaplatTin はこの網を strict と報告する。網そのものが 1 対 1 でないので、Transform の
+//   三角形内の求解を変えても外せない（MaplatTin の側の課題）。
 import { describe, expect, it } from "vitest";
 import { Transform, format_version } from "../src";
 import type { Compiled, Tri } from "../src";
@@ -53,15 +84,14 @@ const ALL: Entry[] = [...compiledEntries, ...mapdataEntries];
 // ─── 除外表（実装者が書き換えない。食い違えば失敗させる） ──────────
 
 // [cid, 格子, 1e-5超の上限点数, 最大誤差(px)の上限]
+// 残る 1 件は 32d35aab06e0dd16（旧形式 naramachi_yasui_bunko）の I 格子のみ。理由はファイル先頭の注記。
 const RT_EXCLUDE: [string, "P" | "I", number, number][] = [
-  ["5171103d6bb47f71", "P", 9, 31.17193],
-  ["5171103d6bb47f71", "I", 21, 48.719157],
   ["32d35aab06e0dd16", "I", 1, 1.3385231],
 ];
 
 // cid → [1e-12超の上限点数, 最大相対誤差の上限]
+// 理由はファイル先頭の注記（旧 MaplatTin の三角網に、地理面でつぶれた三角形・裏返った三角形がある）。
 const EDGE_BACK_EXCLUDE: Record<string, [number, number]> = {
-  "5171103d6bb47f71": [13, 4.8309273e-6],
   "32d35aab06e0dd16": [361, 3.3436872e-6],
   "2545c2802d462624": [281, 3.3437723e-6],
 };
@@ -251,8 +281,8 @@ describe("weight_buffer 廃止", () => {
   });
 
   it("除外表の cid が ALL 内に存在し、表の行数が固定どおり", () => {
-    expect(RT_EXCLUDE.length).toBe(3);
-    expect(Object.keys(EDGE_BACK_EXCLUDE).length).toBe(3);
+    expect(RT_EXCLUDE.length).toBe(1);
+    expect(Object.keys(EDGE_BACK_EXCLUDE).length).toBe(2);
     const allCids = new Set(ALL.map((e) => cidOf(e.compiled)));
     for (const [cid] of RT_EXCLUDE) expect(allCids.has(cid)).toBe(true);
     for (const cid of Object.keys(EDGE_BACK_EXCLUDE)) expect(allCids.has(cid)).toBe(true);

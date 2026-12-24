@@ -12,7 +12,7 @@ import type { SurfaceLike, ViewpointCoefficients } from "../../src/types.ts";
 
 // ─── 乱数（種固定） ────────────────────────────────────────────────────────────
 
-/** 実測標本の乱数種（日付から。§2.2 4.「乱数は種を固定」） */
+/** 実測標本の乱数種（日付から。「乱数は種を固定」） */
 export const SEED = 20261128;
 
 /** mulberry32。種を変えずに再実行すると同じ標本になる */
@@ -72,7 +72,7 @@ export function finite2(coord: number[] | false | undefined): coord is number[] 
 }
 
 /**
- * 旧 V2 5 点方式が「今の画面のズーム」で出す (s, θ)（§6.2 の比較対象）。
+ * 旧 V2 5 点方式が「今の画面のズーム」で出す (s, θ)。
  * 理想 5 点十字を紙へ写して surface で変換し、mercs2MercViewpoint で復元した
  * (z_merc, θ_merc) から s = α_sys / 2^(z_merc − z)、θ = θ_merc として求める。
  */

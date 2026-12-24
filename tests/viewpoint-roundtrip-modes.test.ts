@@ -18,12 +18,12 @@ import { probeCoefficients } from "../src/viewpoint-field.ts";
 const SIZE: [number, number] = [800, 600];
 const SIZE_LARGE: [number, number] = [1920, 1080];
 /**
- * 同サイズ往復の受け入れ基準（§9.1）。
+ * 同サイズ往復の受け入れ基準。
  * center は 1e-6 px（実測最大 1.1e-9 px で余裕あり）。
  * zoom / rotation は 5 点 mercs 中継の浮動小数点限界
  * （z=19・画面 400×300 で実測最大 1.9e-6。絶対値 1e7 級の座標から半径 0.02 級の
  * 差分を引く際の相殺落ち）に達しないため 5e-6。
- * 2026-11-28 実測で確定（根拠 docs/measurements/2026-11-28-viewpoint-field.md・設計書 §10.2）。
+ * 2026-11-28 実測で確定（根拠 docs/measurements/2026-11-28-viewpoint-field.md）。
  */
 const CENTER_TOL_PX = 1e-6;
 const ZOOM_TOL = 5e-6;
@@ -124,8 +124,8 @@ function buildSyntheticMt(): MapTransform {
 //
 // 縮尺が 5 倍以上異なる sub_maps を持つ地図で、layerIndex を指定したときに
 // sub_maps の重なる範囲・B の外周輪・C の補助頂点扇形を含む範囲外周で同サイズ往復が
-// 成立するかを確かめる。外周・外側で落ちた場合は §4.2 の厳密往復保証を
-// 「凸包の内側（副層は bounds との共通部分）」へ狭める（設計書 n-6）。
+// 成立するかを確かめる。外周・外側で落ちた場合は厳密往復の保証を
+// 「凸包の内側（副層は bounds との共通部分）」へ狭める。
 
 describe("AT-6② layerIndex 指定の同サイズ往復（sub_maps 重なり域・範囲外周）", () => {
   it("縮尺差 5 倍以上の sub_maps の重なり域で、層ごとに同サイズ往復する", () => {
@@ -587,7 +587,7 @@ describe("ViewpointField のキャッシュと遅延構築", () => {
 // 角度表が退化した compiled（vertices_params が全て同値）では三角網の外の外挿が
 // 効かず、余白のプローブの surface.transform は「Unable to determine vertex
 // index」の例外になる。プローブの例外は失敗のプローブ（null・無効）として
-// §1.2 3. のフォールバックで扱うが、視点の中心そのものの変換失敗は例外のまま
+// 無効扱いのフォールバックで扱うが、視点の中心そのものの変換失敗は例外のまま
 // （呼び出し元が try/catch で扱う前提）とする。
 
 describe("角度表退化（外挿不可）時のプローブ例外の扱い", () => {

@@ -21,7 +21,7 @@ import type {
   ViewpointMode
 } from "./types.ts";
 
-/** 層の strict / loose / strict_error の別（§4.1） */
+/** 層の strict / loose / strict_error の別 */
 export type LayerStrictness = StrictStatus;
 
 /** 視点グリッド（ln s・cosθ・sinθ の 3 スカラー） */
@@ -40,7 +40,7 @@ export interface CoefficientGrid {
   sn: Float64Array;
 }
 
-/** 紙側基準矩形（§2.1 1.） */
+/** 紙側基準矩形 */
 export interface PaperRect {
   minX: number;
   minY: number;
@@ -63,12 +63,12 @@ export interface ViewpointFieldInput {
   gcps?: PointSet[];
   /**
    * 内側本体の長辺分割数（省略時は viewpoint-constants の N_LONG）。
-   * 実測（§2.2 4.）で分割数を変えて比較するための口。既定値は変えない。
+   * 実測で分割数を変えて比較するための口。既定値は変えない。
    */
   nLong?: number;
   /**
    * 4 点プローブの半径（セル数、省略時は PROBE_RADIUS_CELLS）。
-   * 実測（§2.2 4.）で半径を変えて比較するための口。既定値は変えない。
+   * 実測で半径を変えて比較するための口。既定値は変えない。
    */
   probeRadiusCells?: number;
 }
@@ -90,7 +90,7 @@ interface RawSample {
   theta: number;
 }
 
-/** 判定に使う偏差統計（§5.2） */
+/** 判定に使う偏差統計 */
 export interface DeviationStats {
   maxRotationDiffRad: number;
   p95RotationDiffRad: number;
@@ -106,7 +106,7 @@ function finite2(coord: number[] | false | undefined): coord is number[] {
 /**
  * プローブ用の surface.transform。変換の例外（外挿が効かない角度表の退化などで
  * 三角網の外で投げられる Unable to determine vertex index など）は失敗のプローブ
- * （null）として扱う（§1.2 3.）。視点の中心そのものの変換失敗は例外のまま扱う
+ * （null）として扱う。視点の中心そのものの変換失敗は例外のまま扱う
  * 呼び出し元（map-transform.ts の viewpoint2Mercs / mercs2Viewpoint 等）があるため、
  * ここではプローブ・標本の呼び出しにだけ使う。
  */
@@ -138,7 +138,7 @@ function bboxOf(positions: number[][]): PaperRect {
 }
 
 /**
- * 紙側基準矩形を決める（§2.1 1.）。
+ * 紙側基準矩形を決める。
  * 副層の bounds 相当（overrideBounds）があればそれを外接矩形にし、
  * なければ surface の xy/wh、bounds、GCP 紙座標の順に落としこむ。
  */
@@ -160,7 +160,7 @@ export function paperRectOf(surface: SurfaceLike, overrideBounds?: number[][]): 
 }
 
 /**
- * 層の strict / loose / strict_error を決める（§4.1）。
+ * 層の strict / loose / strict_error を決める。
  * `Transform` 以外（WorldFileSurface 等）は可逆な strict 扱い。
  */
 export function classifyStrictness(surface: SurfaceLike, resolved?: LayerStrictness): LayerStrictness {
@@ -177,7 +177,7 @@ function gridSpec(rect: PaperRect, nLong: number = N_LONG): GridSpec {
   }
   const longSide = Math.max(lx, ly);
   const shortSide = Math.min(lx, ly);
-  // 短辺分割数はアスペクト比比例（下限 N_SHORT_MIN・上限 N_SHORT_MAX、§2.2）
+  // 短辺分割数はアスペクト比比例（下限 N_SHORT_MIN・上限 N_SHORT_MAX）
   const nShort = Math.min(
     N_SHORT_MAX,
     Math.max(N_SHORT_MIN, Math.round((nLong * shortSide) / longSide))
@@ -200,8 +200,8 @@ function gridSpec(rect: PaperRect, nLong: number = N_LONG): GridSpec {
 
 /**
  * 4 点プローブの材料を集める。
- * d は「Y 上向き」の入力変位で、紙側は (Δx, −Δy)、地理側は (ΔX, ΔY)（§1.1）。
- * 中心は 4 点がそろわないフォールバックでしか使わないため変換しない（§1.2 3.）。
+ * d は「Y 上向き」の入力変位で、紙側は (Δx, −Δy)、地理側は (ΔX, ΔY)。
+ * 中心は 4 点がそろわないフォールバックでしか使わないため変換しない。
  */
 function collectProbes(
   surface: SurfaceLike,
@@ -225,7 +225,7 @@ function toYUp(out: number[], backward: boolean): [number, number] {
   return backward ? [out[0], -out[1]] : [out[0], out[1]];
 }
 
-/** 2×2 差分ヤコビ行列から s = sqrt(|det J|)・θ = atan2(J21−J12, J11+J22)（§1.2） */
+/** 2×2 差分ヤコビ行列から s = sqrt(|det J|)・θ = atan2(J21−J12, J11+J22) */
 function coefficientsFromJacobian(
   j11: number,
   j12: number,
@@ -239,7 +239,7 @@ function coefficientsFromJacobian(
   return Number.isFinite(s) && Number.isFinite(theta) ? { s, theta } : null;
 }
 
-/** 同一直線 2 点のみの端ケース用 2D 相似最小二乗（§1.2 3.） */
+/** 同一直線 2 点のみの端ケース用 2D 相似最小二乗 */
 function coefficientsFromSimilarity(
   probes: { d: [number, number]; out: number[] }[],
   centerUp: [number, number],
@@ -272,9 +272,9 @@ function invertCoefficients(coef: ViewpointCoefficients | null): ViewpointCoeffi
 }
 
 /**
- * 1 格子点の係数を 4 点プローブで求める（§1.2）。
+ * 1 格子点の係数を 4 点プローブで求める。
  * 全プローブ失敗・境界外れ・変換の例外（失敗のプローブ）・det ≤ 0 のときは null（無効印）。
- * @internal（実測用。§2.2 4. の局所値の基準にも使う。公開 API ではない）
+ * @internal（実測用。 の局所値の基準にも使う。公開 API ではない）
  */
 export function probeCoefficients(
   surface: SurfaceLike,
@@ -297,7 +297,7 @@ export function probeCoefficients(
     );
     return backward ? invertCoefficients(jac) : jac;
   }
-  // 4 点がそろわないときだけ中心を変換する（§1.2 3.）。中心が失敗したノードは無効印
+  // 4 点がそろわないときだけ中心を変換する。中心が失敗したノードは無効印
   const centerOut = tryTransform(surface, p0, backward, true);
   const centerUp = centerOut ? toYUp(centerOut, backward) : null;
   if (!centerUp) return null;
@@ -306,7 +306,7 @@ export function probeCoefficients(
   const yProbes = valid.filter(p => !isX(p.d));
   const orthogonal = xProbes.length >= 1 && yProbes.length >= 1;
   if (valid.length >= 3 || (valid.length === 2 && orthogonal)) {
-    // 生きている軸は中心差分、片側だけの軸は中心からの片側差分で各列を作る（§1.2 3.）
+    // 生きている軸は中心差分、片側だけの軸は中心からの片側差分で各列を作る
     const column = (plus?: [number, number], minus?: [number, number]): [number, number] | null => {
       if (plus && minus) return [(plus[0] - minus[0]) / (2 * r), (plus[1] - minus[1]) / (2 * r)];
       if (plus) return [(plus[0] - centerUp[0]) / r, (plus[1] - centerUp[1]) / r];
@@ -325,7 +325,7 @@ export function probeCoefficients(
   return null;
 }
 
-/** 双線形補間（ln s・単位ベクトル＋端値クランプ、§1.3）。配列・クロージャを作らず添字で引く */
+/** 双線形補間（ln s・単位ベクトル＋端値クランプ）。配列・クロージャを作らず添字で引く */
 export function interpolateGrid(grid: CoefficientGrid, x: number, y: number): ViewpointCoefficients {
   const xi = Math.min(Math.max((x - grid.x0) / grid.dx, 0), grid.nx - 1);
   const eta = Math.min(Math.max((y - grid.y0) / grid.dy, 0), grid.ny - 1);
@@ -393,7 +393,7 @@ function buildGrid(
       }
     }
   }
-  // 無効ノードは有効な最近傍ノードの値で埋める（§1.2 3.）。全滅時は単位フォールバック。
+  // 無効ノードは有効な最近傍ノードの値で埋める。全滅時は単位フォールバック。
   const validIndices: number[] = [];
   for (let idx = 0; idx < validMask.length; idx++) if (validMask[idx]) validIndices.push(idx);
   if (validIndices.length === 0) {
@@ -426,7 +426,7 @@ function buildGrid(
 }
 
 function mercRectOf(surface: SurfaceLike, rect: PaperRect): PaperRect {
-  // 紙の基準矩形の外周 4 辺（各辺 8 分割・計 32 点）＋内部 3×3 標本点（§2.1 2.）
+  // 紙の基準矩形の外周 4 辺（各辺 8 分割・計 32 点）＋内部 3×3 標本点
   const samples: number[][] = [];
   for (let k = 0; k <= 8; k++) {
     const t = k / 8;
@@ -510,7 +510,7 @@ function evaluateAt(built: BuiltLayer, input: ViewpointFieldInput, paperPos: num
   return interpolateGrid(built.merc, out[0], out[1]);
 }
 
-/** 紙面上の均等標本（内側本体の格子点）を集める（§5.1 1.） */
+/** 紙面上の均等標本（内側本体の格子点）を集める */
 function collectInnerSamples(input: ViewpointFieldInput, built: BuiltLayer): RawSample[] {
   const samples: RawSample[] = [];
   for (let j = 0; j <= built.spec.nyInner; j++) {
@@ -534,7 +534,7 @@ function collectInnerSamples(input: ViewpointFieldInput, built: BuiltLayer): Raw
 }
 
 /**
- * G_in（GCP 凸包内側、副層は ∩ subMap.bounds）の抽出（§5.1 2.・3.）。
+ * G_in（GCP 凸包内側、副層は ∩ subMap.bounds）の抽出。
  * gcps も compiled.points も無い場合は層の範囲（regionPolygon、無ければ紙の基準矩形）。
  * フィルタ後に |G_in| < 9 ならフィルタ領域の外接矩形 9×9 分割標本へ差し替える。
  */
@@ -553,7 +553,7 @@ export function filterInnerSamples(
   const filtered = samples.filter(sample => keep(sample.paper));
   if (filtered.length >= 9) return filtered;
 
-  // 安全網（§5.1 3.）: フィルタ領域の外接矩形 9×9 分割標本
+  // 安全網: フィルタ領域の外接矩形 9×9 分割標本
   const regionBox = hull
     ? bboxOf(hull.geometry.coordinates[0])
     : region
@@ -576,7 +576,7 @@ export function filterInnerSamples(
   return samples;
 }
 
-/** 標本群から (s0, θ0) の均等平均（§5.1 算出式） */
+/** 標本群から (s0, θ0) の均等平均 */
 export function meanCoefficients(samples: RawSample[]): ViewpointCoefficients {
   if (!samples.length) throw new Error("視点係数の標本がありません");
   let l = 0, c = 0, d = 0;
@@ -594,7 +594,7 @@ function percentile95(sorted: number[]): number {
   return sorted[Math.min(sorted.length - 1, Math.max(0, Math.ceil(0.95 * sorted.length) - 1))];
 }
 
-/** (s0, θ0) からの回転・縮尺偏差の統計（§5.2） */
+/** (s0, θ0) からの回転・縮尺偏差の統計 */
 export function deviationStats(samples: RawSample[], base: ViewpointCoefficients): DeviationStats {
   const rotations: number[] = [];
   const scales: number[] = [];
@@ -613,7 +613,7 @@ export function deviationStats(samples: RawSample[], base: ViewpointCoefficients
   };
 }
 
-/** 判定統計（JUDGE_STATISTIC）が閾値内なら "constant"、超過なら "grid"（§5.2） */
+/** 判定統計（JUDGE_STATISTIC）が閾値内なら "constant"、超過なら "grid" */
 export function judgeViewpointMode(stats: DeviationStats): ViewpointMode {
   const rotationDiff =
     JUDGE_STATISTIC === "max" ? stats.maxRotationDiffRad : stats.p95RotationDiffRad;
@@ -633,7 +633,7 @@ export function collectGInSamples(input: ViewpointFieldInput): RawSample[] {
 export type { RawSample as ViewpointSample };
 
 /**
- * 層ごとの視点係数（遅延構築・§2.3）。
+ * 層ごとの視点係数（遅延構築）。
  * モード 2 は紙側／地理側グリッド、モード 1 は G_in 平均の単一値 (s0, θ0) を持つ。
  */
 export class ViewpointField {
@@ -662,7 +662,7 @@ export class ViewpointField {
   }
 
   /**
-   * 中心 1 点の (s, θ) を引く（§7.1）。
+   * 中心 1 点の (s, θ) を引く。
    * - constant: 全体の (s0, θ0)
    * - strict / Plan A: 両方向とも地理側グリッド
    * - loose: 順方向は紙側グリッド、逆方向は地理側グリッド
