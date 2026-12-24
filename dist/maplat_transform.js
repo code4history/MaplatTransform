@@ -1,22 +1,22 @@
-function de(e, t, n = {}) {
-  const r = { type: "Feature" };
-  return (n.id === 0 || n.id) && (r.id = n.id), n.bbox && (r.bbox = n.bbox), r.properties = t || {}, r.geometry = e, r;
+function pe(e, t, r = {}) {
+  const n = { type: "Feature" };
+  return (r.id === 0 || r.id) && (n.id = r.id), r.bbox && (n.bbox = r.bbox), n.properties = t || {}, n.geometry = e, n;
 }
-function nt(e, t, n = {}) {
+function rt(e, t, r = {}) {
   if (!e)
     throw new Error("coordinates is required");
   if (!Array.isArray(e))
     throw new Error("coordinates must be an Array");
   if (e.length < 2)
     throw new Error("coordinates must be at least 2 numbers long");
-  if (!Gt(e[0]) || !Gt(e[1]))
+  if (!Wt(e[0]) || !Wt(e[1]))
     throw new Error("coordinates must contain numbers");
-  return de({
+  return pe({
     type: "Point",
     coordinates: e
-  }, t, n);
+  }, t, r);
 }
-function lt(e, t, n = {}) {
+function lt(e, t, r = {}) {
   for (const o of e) {
     if (o.length < 4)
       throw new Error(
@@ -28,19 +28,19 @@ function lt(e, t, n = {}) {
       if (o[o.length - 1][i] !== o[0][i])
         throw new Error("First and last Position are not equivalent.");
   }
-  return de({
+  return pe({
     type: "Polygon",
     coordinates: e
-  }, t, n);
+  }, t, r);
 }
 function dt(e, t = {}) {
-  const n = { type: "FeatureCollection" };
-  return t.id && (n.id = t.id), t.bbox && (n.bbox = t.bbox), n.features = e, n;
+  const r = { type: "FeatureCollection" };
+  return t.id && (r.id = t.id), t.bbox && (r.bbox = t.bbox), r.features = e, r;
 }
-function Gt(e) {
+function Wt(e) {
   return !isNaN(e) && e !== null && !Array.isArray(e);
 }
-function Ve(e) {
+function $e(e) {
   if (!e)
     throw new Error("coord is required");
   if (!Array.isArray(e)) {
@@ -53,7 +53,7 @@ function Ve(e) {
     return [...e];
   throw new Error("coord must be GeoJSON Point or an Array of numbers");
 }
-function $t(e) {
+function Gt(e) {
   if (Array.isArray(e))
     return e;
   if (e.type === "Feature") {
@@ -68,9 +68,9 @@ function $t(e) {
 function We(e) {
   return e.type === "Feature" ? e.geometry : e;
 }
-function pe(e, t, n) {
+function ge(e, t, r) {
   if (e !== null)
-    for (var r, o, i, s, u, f, l, x = 0, p = 0, g, w = e.type, v = w === "FeatureCollection", b = w === "Feature", E = v ? e.features.length : 1, _ = 0; _ < E; _++) {
+    for (var n, o, i, s, u, f, l, x = 0, p = 0, g, w = e.type, v = w === "FeatureCollection", b = w === "Feature", E = v ? e.features.length : 1, _ = 0; _ < E; _++) {
       l = v ? (
         // @ts-expect-error: Known type conflict
         e.features[_].geometry
@@ -102,11 +102,11 @@ function pe(e, t, n) {
               break;
             case "LineString":
             case "MultiPoint":
-              for (r = 0; r < f.length; r++) {
+              for (n = 0; n < f.length; n++) {
                 if (
                   // @ts-expect-error: Known type conflict
                   t(
-                    f[r],
+                    f[n],
                     p,
                     _,
                     d,
@@ -120,12 +120,12 @@ function pe(e, t, n) {
               break;
             case "Polygon":
             case "MultiLineString":
-              for (r = 0; r < f.length; r++) {
-                for (o = 0; o < f[r].length - x; o++) {
+              for (n = 0; n < f.length; n++) {
+                for (o = 0; o < f[n].length - x; o++) {
                   if (
                     // @ts-expect-error: Known type conflict
                     t(
-                      f[r][o],
+                      f[n][o],
                       p,
                       _,
                       d,
@@ -140,13 +140,13 @@ function pe(e, t, n) {
               h === "Polygon" && d++;
               break;
             case "MultiPolygon":
-              for (r = 0; r < f.length; r++) {
-                for (c = 0, o = 0; o < f[r].length; o++) {
-                  for (i = 0; i < f[r][o].length - x; i++) {
+              for (n = 0; n < f.length; n++) {
+                for (c = 0, o = 0; o < f[n].length; o++) {
+                  for (i = 0; i < f[n][o].length - x; i++) {
                     if (
                       // @ts-expect-error: Known type conflict
                       t(
-                        f[r][o][i],
+                        f[n][o][i],
                         p,
                         _,
                         d,
@@ -162,10 +162,10 @@ function pe(e, t, n) {
               }
               break;
             case "GeometryCollection":
-              for (r = 0; r < s.geometries.length; r++)
+              for (n = 0; n < s.geometries.length; n++)
                 if (
                   // @ts-expect-error: Known type conflict
-                  pe(s.geometries[r], t) === !1
+                  ge(s.geometries[n], t) === !1
                 )
                   return !1;
               break;
@@ -177,59 +177,59 @@ function pe(e, t, n) {
     }
 }
 const ct = 11102230246251565e-32, H = 134217729, Ge = (3 + 8 * ct) * ct;
-function Ot(e, t, n, r, o) {
-  let i, s, u, f, l = t[0], x = r[0], p = 0, g = 0;
-  x > l == x > -l ? (i = l, l = t[++p]) : (i = x, x = r[++g]);
+function Ot(e, t, r, n, o) {
+  let i, s, u, f, l = t[0], x = n[0], p = 0, g = 0;
+  x > l == x > -l ? (i = l, l = t[++p]) : (i = x, x = n[++g]);
   let w = 0;
-  if (p < e && g < n)
-    for (x > l == x > -l ? (s = l + i, u = i - (s - l), l = t[++p]) : (s = x + i, u = i - (s - x), x = r[++g]), i = s, u !== 0 && (o[w++] = u); p < e && g < n; )
-      x > l == x > -l ? (s = i + l, f = s - i, u = i - (s - f) + (l - f), l = t[++p]) : (s = i + x, f = s - i, u = i - (s - f) + (x - f), x = r[++g]), i = s, u !== 0 && (o[w++] = u);
+  if (p < e && g < r)
+    for (x > l == x > -l ? (s = l + i, u = i - (s - l), l = t[++p]) : (s = x + i, u = i - (s - x), x = n[++g]), i = s, u !== 0 && (o[w++] = u); p < e && g < r; )
+      x > l == x > -l ? (s = i + l, f = s - i, u = i - (s - f) + (l - f), l = t[++p]) : (s = i + x, f = s - i, u = i - (s - f) + (x - f), x = n[++g]), i = s, u !== 0 && (o[w++] = u);
   for (; p < e; )
     s = i + l, f = s - i, u = i - (s - f) + (l - f), l = t[++p], i = s, u !== 0 && (o[w++] = u);
-  for (; g < n; )
-    s = i + x, f = s - i, u = i - (s - f) + (x - f), x = r[++g], i = s, u !== 0 && (o[w++] = u);
+  for (; g < r; )
+    s = i + x, f = s - i, u = i - (s - f) + (x - f), x = n[++g], i = s, u !== 0 && (o[w++] = u);
   return (i !== 0 || w === 0) && (o[w++] = i), w;
 }
-function $e(e, t) {
-  let n = t[0];
-  for (let r = 1; r < e; r++) n += t[r];
-  return n;
+function Ue(e, t) {
+  let r = t[0];
+  for (let n = 1; n < e; n++) r += t[n];
+  return r;
 }
 function St(e) {
   return new Float64Array(e);
 }
-const Ue = (3 + 16 * ct) * ct, qe = (2 + 12 * ct) * ct, He = (9 + 64 * ct) * ct * ct, pt = St(4), Ut = St(8), qt = St(12), Ht = St(16), Z = St(4);
-function ze(e, t, n, r, o, i, s) {
+const qe = (3 + 16 * ct) * ct, He = (2 + 12 * ct) * ct, ze = (9 + 64 * ct) * ct * ct, pt = St(4), Ut = St(8), qt = St(12), Ht = St(16), Z = St(4);
+function Ze(e, t, r, n, o, i, s) {
   let u, f, l, x, p, g, w, v, b, E, _, a, d, c, h, m, y, M;
-  const S = e - o, T = n - o, C = t - i, X = r - i;
+  const S = e - o, T = r - o, C = t - i, X = n - i;
   c = S * X, g = H * S, w = g - (g - S), v = S - w, g = H * X, b = g - (g - X), E = X - b, h = v * E - (c - w * b - v * b - w * E), m = C * T, g = H * C, w = g - (g - C), v = C - w, g = H * T, b = g - (g - T), E = T - b, y = v * E - (m - w * b - v * b - w * E), _ = h - y, p = h - _, pt[0] = h - (_ + p) + (p - y), a = c + _, p = a - c, d = c - (a - p) + (_ - p), _ = d - m, p = d - _, pt[1] = d - (_ + p) + (p - m), M = a + _, p = M - a, pt[2] = a - (M - p) + (_ - p), pt[3] = M;
-  let A = $e(4, pt), B = qe * s;
-  if (A >= B || -A >= B || (p = e - S, u = e - (S + p) + (p - o), p = n - T, l = n - (T + p) + (p - o), p = t - C, f = t - (C + p) + (p - i), p = r - X, x = r - (X + p) + (p - i), u === 0 && f === 0 && l === 0 && x === 0) || (B = He * s + Ge * Math.abs(A), A += S * x + X * u - (C * l + T * f), A >= B || -A >= B)) return A;
+  let A = Ue(4, pt), B = He * s;
+  if (A >= B || -A >= B || (p = e - S, u = e - (S + p) + (p - o), p = r - T, l = r - (T + p) + (p - o), p = t - C, f = t - (C + p) + (p - i), p = n - X, x = n - (X + p) + (p - i), u === 0 && f === 0 && l === 0 && x === 0) || (B = ze * s + Ge * Math.abs(A), A += S * x + X * u - (C * l + T * f), A >= B || -A >= B)) return A;
   c = u * X, g = H * u, w = g - (g - u), v = u - w, g = H * X, b = g - (g - X), E = X - b, h = v * E - (c - w * b - v * b - w * E), m = f * T, g = H * f, w = g - (g - f), v = f - w, g = H * T, b = g - (g - T), E = T - b, y = v * E - (m - w * b - v * b - w * E), _ = h - y, p = h - _, Z[0] = h - (_ + p) + (p - y), a = c + _, p = a - c, d = c - (a - p) + (_ - p), _ = d - m, p = d - _, Z[1] = d - (_ + p) + (p - m), M = a + _, p = M - a, Z[2] = a - (M - p) + (_ - p), Z[3] = M;
   const U = Ot(4, pt, 4, Z, Ut);
   c = S * x, g = H * S, w = g - (g - S), v = S - w, g = H * x, b = g - (g - x), E = x - b, h = v * E - (c - w * b - v * b - w * E), m = C * l, g = H * C, w = g - (g - C), v = C - w, g = H * l, b = g - (g - l), E = l - b, y = v * E - (m - w * b - v * b - w * E), _ = h - y, p = h - _, Z[0] = h - (_ + p) + (p - y), a = c + _, p = a - c, d = c - (a - p) + (_ - p), _ = d - m, p = d - _, Z[1] = d - (_ + p) + (p - m), M = a + _, p = M - a, Z[2] = a - (M - p) + (_ - p), Z[3] = M;
   const Y = Ot(U, Ut, 4, Z, qt);
   c = u * x, g = H * u, w = g - (g - u), v = u - w, g = H * x, b = g - (g - x), E = x - b, h = v * E - (c - w * b - v * b - w * E), m = f * l, g = H * f, w = g - (g - f), v = f - w, g = H * l, b = g - (g - l), E = l - b, y = v * E - (m - w * b - v * b - w * E), _ = h - y, p = h - _, Z[0] = h - (_ + p) + (p - y), a = c + _, p = a - c, d = c - (a - p) + (_ - p), _ = d - m, p = d - _, Z[1] = d - (_ + p) + (p - m), M = a + _, p = M - a, Z[2] = a - (M - p) + (_ - p), Z[3] = M;
-  const I = Ot(Y, qt, 4, Z, Ht);
-  return Ht[I - 1];
+  const N = Ot(Y, qt, 4, Z, Ht);
+  return Ht[N - 1];
 }
-function Ze(e, t, n, r, o, i) {
-  const s = (t - i) * (n - o), u = (e - o) * (r - i), f = s - u, l = Math.abs(s + u);
-  return Math.abs(f) >= Ue * l ? f : -ze(e, t, n, r, o, i, l);
+function Je(e, t, r, n, o, i) {
+  const s = (t - i) * (r - o), u = (e - o) * (n - i), f = s - u, l = Math.abs(s + u);
+  return Math.abs(f) >= qe * l ? f : -Ze(e, t, r, n, o, i, l);
 }
-function Je(e, t) {
-  var n, r, o = 0, i, s, u, f, l, x, p, g = e[0], w = e[1], v = t.length;
-  for (n = 0; n < v; n++) {
-    r = 0;
-    var b = t[n], E = b.length - 1;
+function Ke(e, t) {
+  var r, n, o = 0, i, s, u, f, l, x, p, g = e[0], w = e[1], v = t.length;
+  for (r = 0; r < v; r++) {
+    n = 0;
+    var b = t[r], E = b.length - 1;
     if (x = b[0], x[0] !== b[E][0] && x[1] !== b[E][1])
       throw new Error("First and last coordinates in a ring must be the same");
-    for (s = x[0] - g, u = x[1] - w, r; r < E; r++) {
-      if (p = b[r + 1], f = p[0] - g, l = p[1] - w, u === 0 && l === 0) {
+    for (s = x[0] - g, u = x[1] - w, n; n < E; n++) {
+      if (p = b[n + 1], f = p[0] - g, l = p[1] - w, u === 0 && l === 0) {
         if (f <= 0 && s >= 0 || s <= 0 && f >= 0)
           return 0;
       } else if (l >= 0 && u <= 0 || l <= 0 && u >= 0) {
-        if (i = Ze(s, f, u, l, 0, 0), i === 0)
+        if (i = Je(s, f, u, l, 0, 0), i === 0)
           return 0;
         (i > 0 && l > 0 && u <= 0 || i < 0 && l <= 0 && u > 0) && o++;
       }
@@ -238,119 +238,119 @@ function Je(e, t) {
   }
   return o % 2 !== 0;
 }
-function at(e, t, n = {}) {
+function at(e, t, r = {}) {
   if (!e)
     throw new Error("point is required");
   if (!t)
     throw new Error("polygon is required");
-  const r = Ve(e), o = We(t), i = o.type, s = t.bbox;
+  const n = $e(e), o = We(t), i = o.type, s = t.bbox;
   let u = o.coordinates;
-  if (s && Ke(r, s) === !1)
+  if (s && Qe(n, s) === !1)
     return !1;
   i === "Polygon" && (u = [u]);
   for (var f = 0; f < u.length; ++f) {
-    const l = Je(r, u[f]);
-    if (l === 0 && !n.ignoreBoundary) return !0;
+    const l = Ke(n, u[f]);
+    if (l === 0 && !r.ignoreBoundary) return !0;
     if (l) return !0;
   }
   return !1;
 }
-function Ke(e, t) {
+function Qe(e, t) {
   return t[0] <= e[0] && t[1] <= e[1] && t[2] >= e[0] && t[3] >= e[1];
 }
-class Qe {
-  constructor(t = [], n = tn) {
-    if (this.data = t, this.length = this.data.length, this.compare = n, this.length > 0)
-      for (let r = (this.length >> 1) - 1; r >= 0; r--) this._down(r);
+class tr {
+  constructor(t = [], r = er) {
+    if (this.data = t, this.length = this.data.length, this.compare = r, this.length > 0)
+      for (let n = (this.length >> 1) - 1; n >= 0; n--) this._down(n);
   }
   push(t) {
     this.data.push(t), this.length++, this._up(this.length - 1);
   }
   pop() {
     if (this.length === 0) return;
-    const t = this.data[0], n = this.data.pop();
-    return this.length--, this.length > 0 && (this.data[0] = n, this._down(0)), t;
+    const t = this.data[0], r = this.data.pop();
+    return this.length--, this.length > 0 && (this.data[0] = r, this._down(0)), t;
   }
   peek() {
     return this.data[0];
   }
   _up(t) {
-    const { data: n, compare: r } = this, o = n[t];
+    const { data: r, compare: n } = this, o = r[t];
     for (; t > 0; ) {
-      const i = t - 1 >> 1, s = n[i];
-      if (r(o, s) >= 0) break;
-      n[t] = s, t = i;
+      const i = t - 1 >> 1, s = r[i];
+      if (n(o, s) >= 0) break;
+      r[t] = s, t = i;
     }
-    n[t] = o;
+    r[t] = o;
   }
   _down(t) {
-    const { data: n, compare: r } = this, o = this.length >> 1, i = n[t];
+    const { data: r, compare: n } = this, o = this.length >> 1, i = r[t];
     for (; t < o; ) {
-      let s = (t << 1) + 1, u = n[s];
+      let s = (t << 1) + 1, u = r[s];
       const f = s + 1;
-      if (f < this.length && r(n[f], u) < 0 && (s = f, u = n[f]), r(u, i) >= 0) break;
-      n[t] = u, t = s;
+      if (f < this.length && n(r[f], u) < 0 && (s = f, u = r[f]), n(u, i) >= 0) break;
+      r[t] = u, t = s;
     }
-    n[t] = i;
+    r[t] = i;
   }
 }
-function tn(e, t) {
+function er(e, t) {
   return e < t ? -1 : e > t ? 1 : 0;
 }
-const en = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const rr = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: Qe
+  default: tr
 }, Symbol.toStringTag, { value: "Module" }));
-function nn(e) {
+function nr(e) {
   return e && e.__esModule && Object.prototype.hasOwnProperty.call(e, "default") ? e.default : e;
 }
-function rn(e) {
+function ir(e) {
   if (Object.prototype.hasOwnProperty.call(e, "__esModule")) return e;
   var t = e.default;
   if (typeof t == "function") {
-    var n = function r() {
+    var r = function n() {
       var o = !1;
       try {
-        o = this instanceof r;
+        o = this instanceof n;
       } catch {
       }
       return o ? Reflect.construct(t, arguments, this.constructor) : t.apply(this, arguments);
     };
-    n.prototype = t.prototype;
-  } else n = {};
-  return Object.defineProperty(n, "__esModule", { value: !0 }), Object.keys(e).forEach(function(r) {
-    var o = Object.getOwnPropertyDescriptor(e, r);
-    Object.defineProperty(n, r, o.get ? o : {
+    r.prototype = t.prototype;
+  } else r = {};
+  return Object.defineProperty(r, "__esModule", { value: !0 }), Object.keys(e).forEach(function(n) {
+    var o = Object.getOwnPropertyDescriptor(e, n);
+    Object.defineProperty(r, n, o.get ? o : {
       enumerable: !0,
       get: function() {
-        return e[r];
+        return e[n];
       }
     });
-  }), n;
+  }), r;
 }
-var Ct = { exports: {} }, Pt = { exports: {} }, on = Pt.exports, zt;
-function sn() {
+var Ct = { exports: {} }, Pt = { exports: {} }, or = Pt.exports, zt;
+function sr() {
   return zt || (zt = 1, (function(e, t) {
-    (function(n, r) {
-      e.exports = r();
-    })(on, function() {
-      function n(a, d, c, h, m) {
+    (function(r, n) {
+      e.exports = n();
+    })(or, function() {
+      function r(a, d, c, h, m) {
         (function y(M, S, T, C, X) {
           for (; C > T; ) {
             if (C - T > 600) {
-              var A = C - T + 1, B = S - T + 1, U = Math.log(A), Y = 0.5 * Math.exp(2 * U / 3), I = 0.5 * Math.sqrt(U * Y * (A - Y) / A) * (B - A / 2 < 0 ? -1 : 1), L = Math.max(T, Math.floor(S - B * Y / A + I)), D = Math.min(C, Math.floor(S + (A - B) * Y / A + I));
+              var A = C - T + 1, B = S - T + 1, U = Math.log(A), Y = 0.5 * Math.exp(2 * U / 3), N = 0.5 * Math.sqrt(U * Y * (A - Y) / A) * (B - A / 2 < 0 ? -1 : 1), L = Math.max(T, Math.floor(S - B * Y / A + N)), D = Math.min(C, Math.floor(S + (A - B) * Y / A + N));
               y(M, S, L, D, X);
             }
             var P = M[S], R = T, O = C;
-            for (r(M, T, S), X(M[C], P) > 0 && r(M, T, C); R < O; ) {
-              for (r(M, R, O), R++, O--; X(M[R], P) < 0; ) R++;
+            for (n(M, T, S), X(M[C], P) > 0 && n(M, T, C); R < O; ) {
+              for (n(M, R, O), R++, O--; X(M[R], P) < 0; ) R++;
               for (; X(M[O], P) > 0; ) O--;
             }
-            X(M[T], P) === 0 ? r(M, T, O) : r(M, ++O, C), O <= S && (T = O + 1), S <= O && (C = O - 1);
+            X(M[T], P) === 0 ? n(M, T, O) : n(M, ++O, C), O <= S && (T = O + 1), S <= O && (C = O - 1);
           }
         })(a, d, c || 0, h || a.length - 1, m || o);
       }
-      function r(a, d, c) {
+      function n(a, d, c) {
         var h = a[d];
         a[d] = a[c], a[c] = h;
       }
@@ -403,7 +403,7 @@ function sn() {
       function _(a, d, c, h, m) {
         for (var y = [d, c]; y.length; ) if (!((c = y.pop()) - (d = y.pop()) <= h)) {
           var M = d + Math.ceil((c - d) / h / 2) * h;
-          n(a, M, d, c, m), y.push(d, M, M, c);
+          r(a, M, d, c, m), y.push(d, M, M, c);
         }
       }
       return i.prototype.all = function() {
@@ -515,8 +515,8 @@ function sn() {
         this.data = E([a, d]), this.data.height = a.height + 1, this.data.leaf = !1, u(this.data, this.toBBox);
       }, i.prototype._chooseSplitIndex = function(a, d, c) {
         for (var h, m, y, M, S, T, C, X = 1 / 0, A = 1 / 0, B = d; B <= c - d; B++) {
-          var U = f(a, 0, B, this.toBBox), Y = f(a, B, c, this.toBBox), I = (m = U, y = Y, M = void 0, S = void 0, T = void 0, C = void 0, M = Math.max(m.minX, y.minX), S = Math.max(m.minY, y.minY), T = Math.min(m.maxX, y.maxX), C = Math.min(m.maxY, y.maxY), Math.max(0, T - M) * Math.max(0, C - S)), L = g(U) + g(Y);
-          I < X ? (X = I, h = B, A = L < A ? L : A) : I === X && L < A && (A = L, h = B);
+          var U = f(a, 0, B, this.toBBox), Y = f(a, B, c, this.toBBox), N = (m = U, y = Y, M = void 0, S = void 0, T = void 0, C = void 0, M = Math.max(m.minX, y.minX), S = Math.max(m.minY, y.minY), T = Math.min(m.maxX, y.maxX), C = Math.min(m.maxY, y.maxY), Math.max(0, T - M) * Math.max(0, C - S)), L = g(U) + g(Y);
+          N < X ? (X = N, h = B, A = L < A ? L : A) : N === X && L < A && (A = L, h = B);
         }
         return h || c - d;
       }, i.prototype._chooseSplitAxis = function(a, d, c) {
@@ -541,46 +541,46 @@ function sn() {
     });
   })(Pt)), Pt.exports;
 }
-const an = /* @__PURE__ */ rn(en);
+const ar = /* @__PURE__ */ ir(rr);
 var _t = { exports: {} }, Yt, Zt;
-function cn() {
-  return Zt || (Zt = 1, Yt = function(t, n, r, o) {
+function cr() {
+  return Zt || (Zt = 1, Yt = function(t, r, n, o) {
     var i = t[0], s = t[1], u = !1;
-    r === void 0 && (r = 0), o === void 0 && (o = n.length);
-    for (var f = (o - r) / 2, l = 0, x = f - 1; l < f; x = l++) {
-      var p = n[r + l * 2 + 0], g = n[r + l * 2 + 1], w = n[r + x * 2 + 0], v = n[r + x * 2 + 1], b = g > s != v > s && i < (w - p) * (s - g) / (v - g) + p;
+    n === void 0 && (n = 0), o === void 0 && (o = r.length);
+    for (var f = (o - n) / 2, l = 0, x = f - 1; l < f; x = l++) {
+      var p = r[n + l * 2 + 0], g = r[n + l * 2 + 1], w = r[n + x * 2 + 0], v = r[n + x * 2 + 1], b = g > s != v > s && i < (w - p) * (s - g) / (v - g) + p;
       b && (u = !u);
     }
     return u;
   }), Yt;
 }
 var Bt, Jt;
-function fn() {
-  return Jt || (Jt = 1, Bt = function(t, n, r, o) {
+function fr() {
+  return Jt || (Jt = 1, Bt = function(t, r, n, o) {
     var i = t[0], s = t[1], u = !1;
-    r === void 0 && (r = 0), o === void 0 && (o = n.length);
-    for (var f = o - r, l = 0, x = f - 1; l < f; x = l++) {
-      var p = n[l + r][0], g = n[l + r][1], w = n[x + r][0], v = n[x + r][1], b = g > s != v > s && i < (w - p) * (s - g) / (v - g) + p;
+    n === void 0 && (n = 0), o === void 0 && (o = r.length);
+    for (var f = o - n, l = 0, x = f - 1; l < f; x = l++) {
+      var p = r[l + n][0], g = r[l + n][1], w = r[x + n][0], v = r[x + n][1], b = g > s != v > s && i < (w - p) * (s - g) / (v - g) + p;
       b && (u = !u);
     }
     return u;
   }), Bt;
 }
 var Kt;
-function un() {
+function ur() {
   if (Kt) return _t.exports;
   Kt = 1;
-  var e = cn(), t = fn();
-  return _t.exports = function(r, o, i, s) {
-    return o.length > 0 && Array.isArray(o[0]) ? t(r, o, i, s) : e(r, o, i, s);
+  var e = cr(), t = fr();
+  return _t.exports = function(n, o, i, s) {
+    return o.length > 0 && Array.isArray(o[0]) ? t(n, o, i, s) : e(n, o, i, s);
   }, _t.exports.nested = t, _t.exports.flat = e, _t.exports;
 }
-var bt = { exports: {} }, ln = bt.exports, Qt;
-function hn() {
+var bt = { exports: {} }, lr = bt.exports, Qt;
+function hr() {
   return Qt || (Qt = 1, (function(e, t) {
-    (function(n, r) {
-      r(t);
-    })(ln, function(n) {
+    (function(r, n) {
+      n(t);
+    })(lr, function(r) {
       const o = 33306690738754706e-32;
       function i(b, E, _, a, d) {
         let c, h, m, y, M = E[0], S = a[0], T = 0, C = 0;
@@ -595,39 +595,39 @@ function hn() {
         return new Float64Array(b);
       }
       const u = 33306690738754716e-32, f = 22204460492503146e-32, l = 11093356479670487e-47, x = s(4), p = s(8), g = s(12), w = s(16), v = s(4);
-      n.orient2d = function(b, E, _, a, d, c) {
+      r.orient2d = function(b, E, _, a, d, c) {
         const h = (E - c) * (_ - d), m = (b - d) * (a - c), y = h - m;
         if (h === 0 || m === 0 || h > 0 != m > 0) return y;
         const M = Math.abs(h + m);
         return Math.abs(y) >= u * M ? y : -(function(S, T, C, X, A, B, U) {
-          let Y, I, L, D, P, R, O, V, k, F, N, j, G, W, J, K, ot, Q;
-          const tt = S - A, et = C - A, rt = T - B, it = X - B;
-          P = (J = (V = tt - (O = (R = 134217729 * tt) - (R - tt))) * (F = it - (k = (R = 134217729 * it) - (R - it))) - ((W = tt * it) - O * k - V * k - O * F)) - (N = J - (ot = (V = rt - (O = (R = 134217729 * rt) - (R - rt))) * (F = et - (k = (R = 134217729 * et) - (R - et))) - ((K = rt * et) - O * k - V * k - O * F))), x[0] = J - (N + P) + (P - ot), P = (G = W - ((j = W + N) - (P = j - W)) + (N - P)) - (N = G - K), x[1] = G - (N + P) + (P - K), P = (Q = j + N) - j, x[2] = j - (Q - P) + (N - P), x[3] = Q;
-          let ut = (function(De, Vt) {
-            let Wt = Vt[0];
-            for (let Rt = 1; Rt < De; Rt++) Wt += Vt[Rt];
-            return Wt;
+          let Y, N, L, D, P, R, O, V, k, F, I, j, W, $, J, K, ot, Q;
+          const tt = S - A, et = C - A, nt = T - B, it = X - B;
+          P = (J = (V = tt - (O = (R = 134217729 * tt) - (R - tt))) * (F = it - (k = (R = 134217729 * it) - (R - it))) - (($ = tt * it) - O * k - V * k - O * F)) - (I = J - (ot = (V = nt - (O = (R = 134217729 * nt) - (R - nt))) * (F = et - (k = (R = 134217729 * et) - (R - et))) - ((K = nt * et) - O * k - V * k - O * F))), x[0] = J - (I + P) + (P - ot), P = (W = $ - ((j = $ + I) - (P = j - $)) + (I - P)) - (I = W - K), x[1] = W - (I + P) + (P - K), P = (Q = j + I) - j, x[2] = j - (Q - P) + (I - P), x[3] = Q;
+          let ut = (function(Ve, Vt) {
+            let $t = Vt[0];
+            for (let Rt = 1; Rt < Ve; Rt++) $t += Vt[Rt];
+            return $t;
           })(4, x), Mt = f * U;
-          if (ut >= Mt || -ut >= Mt || (Y = S - (tt + (P = S - tt)) + (P - A), L = C - (et + (P = C - et)) + (P - A), I = T - (rt + (P = T - rt)) + (P - B), D = X - (it + (P = X - it)) + (P - B), Y === 0 && I === 0 && L === 0 && D === 0) || (Mt = l * U + o * Math.abs(ut), (ut += tt * D + it * Y - (rt * L + et * I)) >= Mt || -ut >= Mt)) return ut;
-          P = (J = (V = Y - (O = (R = 134217729 * Y) - (R - Y))) * (F = it - (k = (R = 134217729 * it) - (R - it))) - ((W = Y * it) - O * k - V * k - O * F)) - (N = J - (ot = (V = I - (O = (R = 134217729 * I) - (R - I))) * (F = et - (k = (R = 134217729 * et) - (R - et))) - ((K = I * et) - O * k - V * k - O * F))), v[0] = J - (N + P) + (P - ot), P = (G = W - ((j = W + N) - (P = j - W)) + (N - P)) - (N = G - K), v[1] = G - (N + P) + (P - K), P = (Q = j + N) - j, v[2] = j - (Q - P) + (N - P), v[3] = Q;
-          const Fe = i(4, x, 4, v, p);
-          P = (J = (V = tt - (O = (R = 134217729 * tt) - (R - tt))) * (F = D - (k = (R = 134217729 * D) - (R - D))) - ((W = tt * D) - O * k - V * k - O * F)) - (N = J - (ot = (V = rt - (O = (R = 134217729 * rt) - (R - rt))) * (F = L - (k = (R = 134217729 * L) - (R - L))) - ((K = rt * L) - O * k - V * k - O * F))), v[0] = J - (N + P) + (P - ot), P = (G = W - ((j = W + N) - (P = j - W)) + (N - P)) - (N = G - K), v[1] = G - (N + P) + (P - K), P = (Q = j + N) - j, v[2] = j - (Q - P) + (N - P), v[3] = Q;
-          const je = i(Fe, p, 4, v, g);
-          P = (J = (V = Y - (O = (R = 134217729 * Y) - (R - Y))) * (F = D - (k = (R = 134217729 * D) - (R - D))) - ((W = Y * D) - O * k - V * k - O * F)) - (N = J - (ot = (V = I - (O = (R = 134217729 * I) - (R - I))) * (F = L - (k = (R = 134217729 * L) - (R - L))) - ((K = I * L) - O * k - V * k - O * F))), v[0] = J - (N + P) + (P - ot), P = (G = W - ((j = W + N) - (P = j - W)) + (N - P)) - (N = G - K), v[1] = G - (N + P) + (P - K), P = (Q = j + N) - j, v[2] = j - (Q - P) + (N - P), v[3] = Q;
-          const ke = i(je, g, 4, v, w);
-          return w[ke - 1];
+          if (ut >= Mt || -ut >= Mt || (Y = S - (tt + (P = S - tt)) + (P - A), L = C - (et + (P = C - et)) + (P - A), N = T - (nt + (P = T - nt)) + (P - B), D = X - (it + (P = X - it)) + (P - B), Y === 0 && N === 0 && L === 0 && D === 0) || (Mt = l * U + o * Math.abs(ut), (ut += tt * D + it * Y - (nt * L + et * N)) >= Mt || -ut >= Mt)) return ut;
+          P = (J = (V = Y - (O = (R = 134217729 * Y) - (R - Y))) * (F = it - (k = (R = 134217729 * it) - (R - it))) - (($ = Y * it) - O * k - V * k - O * F)) - (I = J - (ot = (V = N - (O = (R = 134217729 * N) - (R - N))) * (F = et - (k = (R = 134217729 * et) - (R - et))) - ((K = N * et) - O * k - V * k - O * F))), v[0] = J - (I + P) + (P - ot), P = (W = $ - ((j = $ + I) - (P = j - $)) + (I - P)) - (I = W - K), v[1] = W - (I + P) + (P - K), P = (Q = j + I) - j, v[2] = j - (Q - P) + (I - P), v[3] = Q;
+          const je = i(4, x, 4, v, p);
+          P = (J = (V = tt - (O = (R = 134217729 * tt) - (R - tt))) * (F = D - (k = (R = 134217729 * D) - (R - D))) - (($ = tt * D) - O * k - V * k - O * F)) - (I = J - (ot = (V = nt - (O = (R = 134217729 * nt) - (R - nt))) * (F = L - (k = (R = 134217729 * L) - (R - L))) - ((K = nt * L) - O * k - V * k - O * F))), v[0] = J - (I + P) + (P - ot), P = (W = $ - ((j = $ + I) - (P = j - $)) + (I - P)) - (I = W - K), v[1] = W - (I + P) + (P - K), P = (Q = j + I) - j, v[2] = j - (Q - P) + (I - P), v[3] = Q;
+          const ke = i(je, p, 4, v, g);
+          P = (J = (V = Y - (O = (R = 134217729 * Y) - (R - Y))) * (F = D - (k = (R = 134217729 * D) - (R - D))) - (($ = Y * D) - O * k - V * k - O * F)) - (I = J - (ot = (V = N - (O = (R = 134217729 * N) - (R - N))) * (F = L - (k = (R = 134217729 * L) - (R - L))) - ((K = N * L) - O * k - V * k - O * F))), v[0] = J - (I + P) + (P - ot), P = (W = $ - ((j = $ + I) - (P = j - $)) + (I - P)) - (I = W - K), v[1] = W - (I + P) + (P - K), P = (Q = j + I) - j, v[2] = j - (Q - P) + (I - P), v[3] = Q;
+          const De = i(ke, g, 4, v, w);
+          return w[De - 1];
         })(b, E, _, a, d, c, M);
-      }, n.orient2dfast = function(b, E, _, a, d, c) {
+      }, r.orient2dfast = function(b, E, _, a, d, c) {
         return (E - c) * (_ - d) - (b - d) * (a - c);
-      }, Object.defineProperty(n, "__esModule", { value: !0 });
+      }, Object.defineProperty(r, "__esModule", { value: !0 });
     });
   })(bt, bt.exports)), bt.exports;
 }
 var te;
-function mn() {
+function mr() {
   if (te) return Ct.exports;
   te = 1;
-  var e = sn(), t = an, n = un(), r = hn().orient2d;
+  var e = sr(), t = ar, r = ur(), n = hr().orient2d;
   t.default && (t = t.default), Ct.exports = o, Ct.exports.default = o;
   function o(c, h, m) {
     h = Math.max(0, h === void 0 ? 2 : h), m = m || 0;
@@ -651,10 +651,10 @@ function mn() {
     var A = new e(16);
     for (T = 0; T < S.length; T++) A.insert(g(S[T]));
     for (var B = h * h, U = m * m; S.length; ) {
-      var Y = S.shift(), I = Y.p, L = Y.next.p, D = b(I, L);
+      var Y = S.shift(), N = Y.p, L = Y.next.p, D = b(N, L);
       if (!(D < U)) {
         var P = D / B;
-        X = i(M, Y.prev.p, I, L, Y.next.next.p, P, A), X && Math.min(b(X, I), b(X, L)) <= P && (S.push(Y), S.push(v(X, Y)), M.remove(X), A.remove(Y), A.insert(g(Y)), A.insert(g(Y.next)));
+        X = i(M, Y.prev.p, N, L, Y.next.next.p, P, A), X && Math.min(b(X, N), b(X, L)) <= P && (S.push(Y), S.push(v(X, Y)), M.remove(X), A.remove(Y), A.insert(g(Y)), A.insert(g(Y.next)));
       }
     }
     Y = C;
@@ -674,8 +674,8 @@ function mn() {
         });
       }
       for (; C.length && !C.peek().node.children; ) {
-        var Y = C.pop(), I = Y.node, L = E(I, h, m), D = E(I, y, M);
-        if (Y.dist < L && Y.dist < D && l(m, I, T) && l(y, I, T)) return I;
+        var Y = C.pop(), N = Y.node, L = E(N, h, m), D = E(N, y, M);
+        if (Y.dist < L && Y.dist < D && l(m, N, T) && l(y, N, T)) return N;
       }
       X = C.pop(), X && (X = X.node);
     }
@@ -704,7 +704,7 @@ function mn() {
     return !0;
   }
   function x(c, h, m) {
-    return r(c[0], c[1], h[0], h[1], m[0], m[1]);
+    return n(c[0], c[1], h[0], h[1], m[0], m[1]);
   }
   function p(c, h, m, y) {
     return c !== y && h !== m && x(c, h, m) > 0 != x(c, h, y) > 0 && x(m, y, c) > 0 != x(m, y, h) > 0;
@@ -720,7 +720,7 @@ function mn() {
     }
     var C = [h, m, y, M], X = C.slice();
     for (S = 0; S < c.length; S++)
-      n(c[S], C) || X.push(c[S]);
+      r(c[S], C) || X.push(c[S]);
     return d(X);
   }
   function v(c, h) {
@@ -748,9 +748,9 @@ function mn() {
     return S = c[0] - y, T = c[1] - M, S * S + T * T;
   }
   function _(c, h, m, y, M, S, T, C) {
-    var X = m - c, A = y - h, B = T - M, U = C - S, Y = c - M, I = h - S, L = X * X + A * A, D = X * B + A * U, P = B * B + U * U, R = X * Y + A * I, O = B * Y + U * I, V = L * P - D * D, k, F, N, j, G = V, W = V;
-    V === 0 ? (F = 0, G = 1, j = O, W = P) : (F = D * O - P * R, j = L * O - D * R, F < 0 ? (F = 0, j = O, W = P) : F > G && (F = G, j = O + D, W = P)), j < 0 ? (j = 0, -R < 0 ? F = 0 : -R > L ? F = G : (F = -R, G = L)) : j > W && (j = W, -R + D < 0 ? F = 0 : -R + D > L ? F = G : (F = -R + D, G = L)), k = F === 0 ? 0 : F / G, N = j === 0 ? 0 : j / W;
-    var J = (1 - k) * c + k * m, K = (1 - k) * h + k * y, ot = (1 - N) * M + N * T, Q = (1 - N) * S + N * C, tt = ot - J, et = Q - K;
+    var X = m - c, A = y - h, B = T - M, U = C - S, Y = c - M, N = h - S, L = X * X + A * A, D = X * B + A * U, P = B * B + U * U, R = X * Y + A * N, O = B * Y + U * N, V = L * P - D * D, k, F, I, j, W = V, $ = V;
+    V === 0 ? (F = 0, W = 1, j = O, $ = P) : (F = D * O - P * R, j = L * O - D * R, F < 0 ? (F = 0, j = O, $ = P) : F > W && (F = W, j = O + D, $ = P)), j < 0 ? (j = 0, -R < 0 ? F = 0 : -R > L ? F = W : (F = -R, W = L)) : j > $ && (j = $, -R + D < 0 ? F = 0 : -R + D > L ? F = W : (F = -R + D, W = L)), k = F === 0 ? 0 : F / W, I = j === 0 ? 0 : j / $;
+    var J = (1 - k) * c + k * m, K = (1 - k) * h + k * y, ot = (1 - I) * M + I * T, Q = (1 - I) * S + I * C, tt = ot - J, et = Q - K;
     return tt * tt + et * et;
   }
   function a(c, h) {
@@ -772,134 +772,134 @@ function mn() {
   }
   return Ct.exports;
 }
-var dn = mn();
-const pn = /* @__PURE__ */ nn(dn);
-function gn(e, t = {}) {
+var dr = mr();
+const pr = /* @__PURE__ */ nr(dr);
+function gr(e, t = {}) {
   t.concavity = t.concavity || 1 / 0;
-  const n = [];
-  if (pe(e, (o) => {
-    n.push([o[0], o[1]]);
-  }), !n.length)
+  const r = [];
+  if (ge(e, (o) => {
+    r.push([o[0], o[1]]);
+  }), !r.length)
     return null;
-  const r = pn(n, t.concavity);
-  return r.length > 3 ? lt([r], t.properties) : null;
+  const n = pr(r, t.concavity);
+  return n.length > 3 ? lt([n], t.properties) : null;
 }
-function At(e, t, n) {
-  if (n) {
-    const r = e.geometry.coordinates, o = z(r[0], n.xOrigin, n.xUnit, n.gridNum), i = z(r[1], n.yOrigin, n.yUnit, n.gridNum), s = n.gridCache[o]?.[i] ?? [];
+function At(e, t, r) {
+  if (r) {
+    const n = e.geometry.coordinates, o = z(n[0], r.xOrigin, r.xUnit, r.gridNum), i = z(n[1], r.yOrigin, r.yUnit, r.gridNum), s = r.gridCache[o]?.[i] ?? [];
     for (const u of s) {
       const f = t.features[u];
       if (f && at(e, f)) return f;
     }
     return;
   }
-  for (let r = 0; r < t.features.length; r++)
-    if (at(e, t.features[r]))
-      return t.features[r];
+  for (let n = 0; n < t.features.length; n++)
+    if (at(e, t.features[n]))
+      return t.features[n];
 }
-function ge(e, t) {
-  const n = t.geometry.coordinates[0][0], r = t.geometry.coordinates[0][1], o = t.geometry.coordinates[0][2], i = e.geometry.coordinates, s = t.properties.a.geom, u = t.properties.b.geom, f = t.properties.c.geom, l = [r[0] - n[0], r[1] - n[1]], x = [o[0] - n[0], o[1] - n[1]], p = [i[0] - n[0], i[1] - n[1]], g = [u[0] - s[0], u[1] - s[1]], w = [f[0] - s[0], f[1] - s[1]], v = (x[1] * p[0] - x[0] * p[1]) / (l[0] * x[1] - l[1] * x[0]), b = (l[0] * p[1] - l[1] * p[0]) / (l[0] * x[1] - l[1] * x[0]);
+function ye(e, t) {
+  const r = t.geometry.coordinates[0][0], n = t.geometry.coordinates[0][1], o = t.geometry.coordinates[0][2], i = e.geometry.coordinates, s = t.properties.a.geom, u = t.properties.b.geom, f = t.properties.c.geom, l = [n[0] - r[0], n[1] - r[1]], x = [o[0] - r[0], o[1] - r[1]], p = [i[0] - r[0], i[1] - r[1]], g = [u[0] - s[0], u[1] - s[1]], w = [f[0] - s[0], f[1] - s[1]], v = (x[1] * p[0] - x[0] * p[1]) / (l[0] * x[1] - l[1] * x[0]), b = (l[0] * p[1] - l[1] * p[0]) / (l[0] * x[1] - l[1] * x[0]);
   return [
     v * g[0] + b * w[0] + s[0],
     v * g[1] + b * w[1] + s[1]
   ];
 }
-function yn(e, t, n) {
-  const r = e.geometry.coordinates, o = n.geometry.coordinates, i = Math.atan2(r[0] - o[0], r[1] - o[1]), s = vn(i, t[0]);
+function yr(e, t, r) {
+  const n = e.geometry.coordinates, o = r.geometry.coordinates, i = Math.atan2(n[0] - o[0], n[1] - o[1]), s = vr(i, t[0]);
   if (s === void 0)
     throw new Error("Unable to determine vertex index");
   const u = t[1][s];
-  return ge(e, u.features[0]);
+  return ye(e, u.features[0]);
 }
-function xn(e, t, n, r, o, i, s, u, f) {
+function xr(e, t, r, n, o, i, s, u, f) {
   let l = f;
   if (!l && s && (l = At(e, dt([s]))), !l)
-    if (n) {
-      const x = e.geometry.coordinates, p = n.gridNum, g = n.xOrigin, w = n.yOrigin, v = n.xUnit, b = n.yUnit, E = n.gridCache, _ = z(x[0], g, v, p), a = z(x[1], w, b, p), d = E[_] ? E[_][a] ? E[_][a] : [] : [], c = dt(d.map((h) => t.features[h]));
+    if (r) {
+      const x = e.geometry.coordinates, p = r.gridNum, g = r.xOrigin, w = r.yOrigin, v = r.xUnit, b = r.yUnit, E = r.gridCache, _ = z(x[0], g, v, p), a = z(x[1], w, b, p), d = E[_] ? E[_][a] ? E[_][a] : [] : [], c = dt(d.map((h) => t.features[h]));
       l = At(e, c);
     } else
       l = At(e, t);
-  return u && u(l), l ? ge(e, l) : yn(e, r, o);
+  return u && u(l), l ? ye(e, l) : yr(e, n, o);
 }
-function z(e, t, n, r) {
-  let o = Math.floor((e - t) / n);
-  return o < 0 && (o = 0), o >= r && (o = r - 1), o;
+function z(e, t, r, n) {
+  let o = Math.floor((e - t) / r);
+  return o < 0 && (o = 0), o >= n && (o = n - 1), o;
 }
-const wn = 36;
-function ee(e, t, n) {
-  const r = (t[1][0] - t[0][0]) / n, o = (t[1][1] - t[0][1]) / n;
+const wr = 36;
+function ee(e, t, r) {
+  const n = (t[1][0] - t[0][0]) / r, o = (t[1][1] - t[0][1]) / r;
   return e.reduce((i, s) => {
-    const u = z(s[0][0], t[0][0], r, n), f = z(s[1][0], t[0][0], r, n), l = z(s[0][1], t[0][1], o, n), x = z(s[1][1], t[0][1], o, n), p = (f - u + 1) * (x - l + 1);
+    const u = z(s[0][0], t[0][0], n, r), f = z(s[1][0], t[0][0], n, r), l = z(s[0][1], t[0][1], o, r), x = z(s[1][1], t[0][1], o, r), p = (f - u + 1) * (x - l + 1);
     return p > 0 ? i + p : i;
   }, 0);
 }
-function vn(e, t) {
-  let n = ne(e - t[0]), r = Math.PI * 2, o;
+function vr(e, t) {
+  let r = re(e - t[0]), n = Math.PI * 2, o;
   for (let i = 0; i < t.length; i++) {
-    const s = (i + 1) % t.length, u = ne(e - t[s]), f = Math.min(Math.abs(n), Math.abs(u));
-    n * u <= 0 && f < r && (r = f, o = i), n = u;
+    const s = (i + 1) % t.length, u = re(e - t[s]), f = Math.min(Math.abs(r), Math.abs(u));
+    r * u <= 0 && f < n && (n = f, o = i), r = u;
   }
   return o;
 }
-function ne(e, t = !1) {
-  const n = 2 * Math.PI, r = e - Math.floor(e / n) * n;
-  return t ? r : r > Math.PI ? r - n : r;
+function re(e, t = !1) {
+  const r = 2 * Math.PI, n = e - Math.floor(e / r) * r;
+  return t ? n : n > Math.PI ? n - r : n;
 }
-function ar(e) {
+function cn(e) {
   const t = e.features;
-  for (let n = 0; n < t.length; n++) {
-    const r = t[n];
-    `${r.properties.a.index}`.substring(0, 1) === "b" && `${r.properties.b.index}`.substring(0, 1) === "b" ? t[n] = {
+  for (let r = 0; r < t.length; r++) {
+    const n = t[r];
+    `${n.properties.a.index}`.substring(0, 1) === "b" && `${n.properties.b.index}`.substring(0, 1) === "b" ? t[r] = {
       geometry: {
         type: "Polygon",
         coordinates: [
           [
-            r.geometry.coordinates[0][2],
-            r.geometry.coordinates[0][0],
-            r.geometry.coordinates[0][1],
-            r.geometry.coordinates[0][2]
+            n.geometry.coordinates[0][2],
+            n.geometry.coordinates[0][0],
+            n.geometry.coordinates[0][1],
+            n.geometry.coordinates[0][2]
           ]
         ]
       },
       properties: {
         a: {
-          geom: r.properties.c.geom,
-          index: r.properties.c.index
+          geom: n.properties.c.geom,
+          index: n.properties.c.index
         },
         b: {
-          geom: r.properties.a.geom,
-          index: r.properties.a.index
+          geom: n.properties.a.geom,
+          index: n.properties.a.index
         },
         c: {
-          geom: r.properties.b.geom,
-          index: r.properties.b.index
+          geom: n.properties.b.geom,
+          index: n.properties.b.index
         }
       },
       type: "Feature"
-    } : `${r.properties.c.index}`.substring(0, 1) === "b" && `${r.properties.a.index}`.substring(0, 1) === "b" && (t[n] = {
+    } : `${n.properties.c.index}`.substring(0, 1) === "b" && `${n.properties.a.index}`.substring(0, 1) === "b" && (t[r] = {
       geometry: {
         type: "Polygon",
         coordinates: [
           [
-            r.geometry.coordinates[0][1],
-            r.geometry.coordinates[0][2],
-            r.geometry.coordinates[0][0],
-            r.geometry.coordinates[0][1]
+            n.geometry.coordinates[0][1],
+            n.geometry.coordinates[0][2],
+            n.geometry.coordinates[0][0],
+            n.geometry.coordinates[0][1]
           ]
         ]
       },
       properties: {
         a: {
-          geom: r.properties.b.geom,
-          index: r.properties.b.index
+          geom: n.properties.b.geom,
+          index: n.properties.b.index
         },
         b: {
-          geom: r.properties.c.geom,
-          index: r.properties.c.index
+          geom: n.properties.c.geom,
+          index: n.properties.c.index
         },
         c: {
-          geom: r.properties.a.geom,
-          index: r.properties.a.index
+          geom: n.properties.a.geom,
+          index: n.properties.a.index
         }
       },
       type: "Feature"
@@ -907,65 +907,71 @@ function ar(e) {
   }
   return e;
 }
-function cr(e) {
+function fn(e) {
   const t = ["a", "b", "c", "a"].map(
     (i) => e.properties[i].geom
-  ), n = e.geometry.coordinates[0], r = e.properties, o = {
-    a: { geom: n[0], index: r.a.index },
-    b: { geom: n[1], index: r.b.index },
-    c: { geom: n[2], index: r.c.index }
+  ), r = e.geometry.coordinates[0], n = e.properties, o = {
+    a: { geom: r[0], index: n.a.index },
+    b: { geom: r[1], index: n.b.index },
+    c: { geom: r[2], index: n.c.index }
   };
   return lt([t], o);
 }
-function Mn(e) {
-  const t = [0, 1, 2, 0].map((r) => e[r][0][0]), n = {
+function Mr(e) {
+  const t = [0, 1, 2, 0].map((n) => e[n][0][0]), r = {
     a: { geom: e[0][0][1], index: e[0][1] },
     b: { geom: e[1][0][1], index: e[1][1] },
     c: { geom: e[2][0][1], index: e[2][1] }
   };
-  return lt([t], n);
+  return lt([t], r);
 }
-function Lt(e, t, n, r, o, i = !1, s) {
+function Lt(e, t, r, n, o, i = !1, s) {
   const u = e.map(
     (f) => {
-      (!s || s < 2.00703) && (f = _n(f));
-      const l = isFinite(f) ? t[f] : f === "c" ? r : (function() {
+      (!s || s < 2.00703) && (f = _r(f));
+      const l = isFinite(f) ? t[f] : f === "c" ? n : (function() {
         const x = f.match(/^b(\d+)$/);
         if (x) return o[parseInt(x[1])];
         const p = f.match(/^e(\d+)$/);
-        if (p) return n[parseInt(p[1])];
+        if (p) return r[parseInt(p[1])];
         throw new Error("Bad index value for indexesToTri");
       })();
       return i ? [[l[1], l[0]], f] : [[l[0], l[1]], f];
     }
   );
-  return Mn(u);
+  return Mr(u);
 }
-function _n(e) {
+function _r(e) {
   return typeof e == "number" ? e : e.replace(/^(c|e|b)(?:ent|dgeNode|box)(\d+)?$/, "$1$2");
 }
-function bn(e, t) {
-  return t && t >= 2.00703 || Array.isArray(e[0]) ? e : e.map((n) => [
-    n.illstNodes,
-    n.mercNodes,
-    n.startEnd
+function br(e, t) {
+  return t && t >= 2.00703 || Array.isArray(e[0]) ? e : e.map((r) => [
+    r.illstNodes,
+    r.mercNodes,
+    r.startEnd
   ]);
 }
-const ye = 2.00704;
-function En(e) {
+const G = 20037508342789244e-9, Er = [
+  [0, 0],
+  [0, 1],
+  [1, 0],
+  [0, -1],
+  [-1, 0]
+], ne = 1024, xe = 2.00704;
+function Sr(e) {
   return !!(e.version !== void 0 || !e.tins && e.points && e.tins_points);
 }
-function Sn(e) {
+function Tr(e) {
   return {
     points: e.points,
     strictStatus: yt(e),
-    verticesParams: Cn(e),
-    centroid: Xn(e),
-    edges: bn(e.edges || []),
+    verticesParams: Xr(e),
+    centroid: Pr(e),
+    edges: br(e.edges || []),
     edgeNodes: e.edgeNodes || [],
     supplementPairs: e.supplementPairs,
-    tins: Pn(e),
-    kinks: An(e.kinks_points),
+    tins: Ar(e),
+    kinks: Rr(e.kinks_points),
     yaxisMode: e.yaxisMode ?? "invert",
     strictMode: e.strictMode ?? "auto",
     vertexMode: e.vertexMode,
@@ -975,14 +981,14 @@ function Sn(e) {
     xy: e.xy ?? [0, 0]
   };
 }
-function Tn(e) {
-  const t = Rn(e), n = t.tins, r = t.vertices_params;
-  return r != null && xe(r), {
+function Cr(e) {
+  const t = Or(e), r = t.tins, n = t.vertices_params;
+  return n != null && we(n), {
     compiled: t,
-    tins: n,
-    points: On(n),
+    tins: r,
+    points: Yr(r),
     strictStatus: t.strict_status,
-    verticesParams: r,
+    verticesParams: n,
     centroid: t.centroid,
     kinks: t.kinks
   };
@@ -990,7 +996,7 @@ function Tn(e) {
 function yt(e) {
   return e.strict_status ? e.strict_status : e.kinks_points ? "strict_error" : Array.isArray(e.tins_points) && e.tins_points.length === 2 ? "loose" : "strict";
 }
-function Cn(e) {
+function Xr(e) {
   if ("outerTransform" in e && e.outerTransform === "worldFile" && !e.vertices_params)
     return { forw: [[], []], bakw: [[], []] };
   if (!Array.isArray(e.vertices_params) || !Array.isArray(e.vertices_points))
@@ -1001,52 +1007,52 @@ function Cn(e) {
     forw: [e.vertices_params[0]],
     bakw: [e.vertices_params[1]]
   };
-  return t.forw[1] = re(e, !1), t.bakw[1] = re(e, !0), xe(t), t;
+  return t.forw[1] = ie(e, !1), t.bakw[1] = ie(e, !0), we(t), t;
 }
-function xe(e) {
+function we(e) {
   if (typeof e != "object")
     throw new Error("Invalid compiled data: vertices_params has a wrong shape");
   ["forw", "bakw"].forEach((t) => {
-    const n = e[t];
-    if (n == null) return;
-    const r = `vertices_params.${t}`, o = n[0], i = n[1];
+    const r = e[t];
+    if (r == null) return;
+    const n = `vertices_params.${t}`, o = r[0], i = r[1];
     if (!Array.isArray(o) || !Array.isArray(i))
-      throw new Error(`Invalid compiled data: ${r} must hold two arrays`);
+      throw new Error(`Invalid compiled data: ${n} must hold two arrays`);
     if (o.length !== i.length)
       throw new Error(
-        `Invalid compiled data: ${r} must have one angle per vertex`
+        `Invalid compiled data: ${n} must have one angle per vertex`
       );
     for (let s = 0; s < o.length; s++)
       if (typeof o[s] != "number" || !Number.isFinite(o[s]))
         throw new Error(
-          `Invalid compiled data: ${r} must contain only finite numbers`
+          `Invalid compiled data: ${n} must contain only finite numbers`
         );
   });
 }
-function re(e, t) {
-  const n = e.vertices_points.length;
-  return Array.from({ length: n }, (r, o) => {
-    const i = (o + 1) % n, s = Lt(
+function ie(e, t) {
+  const r = e.vertices_points.length;
+  return Array.from({ length: r }, (n, o) => {
+    const i = (o + 1) % r, s = Lt(
       ["c", `b${o}`, `b${i}`],
       e.points,
       e.edgeNodes || [],
       e.centroid_point,
       e.vertices_points,
       t,
-      ye
+      xe
     );
     return dt([s]);
   });
 }
-function Xn(e) {
+function Pr(e) {
   return {
-    forw: nt(e.centroid_point[0], {
+    forw: rt(e.centroid_point[0], {
       target: {
         geom: e.centroid_point[1],
         index: "c"
       }
     }),
-    bakw: nt(e.centroid_point[1], {
+    bakw: rt(e.centroid_point[1], {
       target: {
         geom: e.centroid_point[0],
         index: "c"
@@ -1054,13 +1060,13 @@ function Xn(e) {
     })
   };
 }
-function Pn(e) {
+function Ar(e) {
   const t = e.tins_points.length === 1 ? 0 : 1;
   return {
     forw: dt(
       e.tins_points[0].map(
-        (n) => Lt(
-          n,
+        (r) => Lt(
+          r,
           e.points,
           e.edgeNodes || [],
           e.centroid_point,
@@ -1072,8 +1078,8 @@ function Pn(e) {
     ),
     bakw: dt(
       e.tins_points[t].map(
-        (n) => Lt(
-          n,
+        (r) => Lt(
+          r,
           e.points,
           e.edgeNodes || [],
           e.centroid_point,
@@ -1085,23 +1091,23 @@ function Pn(e) {
     )
   };
 }
-function An(e) {
+function Rr(e) {
   if (e)
     return {
       bakw: dt(
-        e.map((t) => nt(t))
+        e.map((t) => rt(t))
       )
     };
 }
-function Rn(e) {
+function Or(e) {
   return JSON.parse(
     JSON.stringify(e).replace('"cent"', '"c"').replace(/"bbox(\d+)"/g, '"b$1"')
   );
 }
-function On(e) {
-  const t = [], n = e.forw.features;
-  for (let r = 0; r < n.length; r++) {
-    const o = n[r];
+function Yr(e) {
+  const t = [], r = e.forw.features;
+  for (let n = 0; n < r.length; n++) {
+    const o = r[n];
     ["a", "b", "c"].forEach((i, s) => {
       const u = o.geometry.coordinates[0][s], f = o.properties[i].geom, l = o.properties[i].index;
       typeof l == "number" && (t[l] = [u, f]);
@@ -1109,7 +1115,7 @@ function On(e) {
   }
   return t;
 }
-function we(e) {
+function ve(e) {
   if (![
     e.xScale,
     e.xSkew,
@@ -1119,59 +1125,59 @@ function we(e) {
     e.yOrigin
   ].every(Number.isFinite))
     throw new Error("worldFile の係数はすべて有限の数でなければなりません");
-  const n = e.xScale * e.yScale - e.xSkew * e.ySkew;
-  if (!Number.isFinite(n) || n === 0)
+  const r = e.xScale * e.yScale - e.xSkew * e.ySkew;
+  if (!Number.isFinite(r) || r === 0)
     throw new Error("worldFile は非正則です（行列式が 0）");
-  if (n > 0)
+  if (r > 0)
     throw new Error("worldFile は鏡像です。yScale の符号を確かめてください");
 }
-function ve(e, t) {
-  const n = t[0] - 0.5, r = t[1] - 0.5;
-  return [
-    e.xScale * n + e.xSkew * r + e.xOrigin,
-    e.ySkew * n + e.yScale * r + e.yOrigin
-  ];
-}
 function Me(e, t) {
-  const n = e.xScale * e.yScale - e.xSkew * e.ySkew, r = t[0] - e.xOrigin, o = t[1] - e.yOrigin;
+  const r = t[0] - 0.5, n = t[1] - 0.5;
   return [
-    (e.yScale * r - e.xSkew * o) / n + 0.5,
-    (-e.ySkew * r + e.xScale * o) / n + 0.5
+    e.xScale * r + e.xSkew * n + e.xOrigin,
+    e.ySkew * r + e.yScale * n + e.yOrigin
   ];
 }
-const fr = ye;
-function xt(e, t, n) {
-  return (t[0] - e[0]) * (n[1] - e[1]) - (t[1] - e[1]) * (n[0] - e[0]);
+function _e(e, t) {
+  const r = e.xScale * e.yScale - e.xSkew * e.ySkew, n = t[0] - e.xOrigin, o = t[1] - e.yOrigin;
+  return [
+    (e.yScale * n - e.xSkew * o) / r + 0.5,
+    (-e.ySkew * n + e.xScale * o) / r + 0.5
+  ];
 }
-function Et(e, t, n, r = 0) {
-  return e[0] >= Math.min(t[0], n[0]) - r && e[0] <= Math.max(t[0], n[0]) + r && e[1] >= Math.min(t[1], n[1]) - r && e[1] <= Math.max(t[1], n[1]) + r;
+const un = xe;
+function xt(e, t, r) {
+  return (t[0] - e[0]) * (r[1] - e[1]) - (t[1] - e[1]) * (r[0] - e[0]);
 }
-function Yn(e, t, n, r) {
-  const o = xt(e, t, n), i = xt(e, t, r), s = xt(n, r, e), u = xt(n, r, t);
-  return o === 0 && Et(n, e, t) || i === 0 && Et(r, e, t) || s === 0 && Et(e, n, r) || u === 0 && Et(t, n, r) ? !0 : Math.sign(o) * Math.sign(i) === -1 && Math.sign(s) * Math.sign(u) === -1;
+function Et(e, t, r, n = 0) {
+  return e[0] >= Math.min(t[0], r[0]) - n && e[0] <= Math.max(t[0], r[0]) + n && e[1] >= Math.min(t[1], r[1]) - n && e[1] <= Math.max(t[1], r[1]) + n;
 }
-function ie(e) {
-  const t = e.reduce((n, r, o) => n + xt(e[0], r, e[(o + 1) % e.length]), 0);
+function Br(e, t, r, n) {
+  const o = xt(e, t, r), i = xt(e, t, n), s = xt(r, n, e), u = xt(r, n, t);
+  return o === 0 && Et(r, e, t) || i === 0 && Et(n, e, t) || s === 0 && Et(e, r, n) || u === 0 && Et(t, r, n) ? !0 : Math.sign(o) * Math.sign(i) === -1 && Math.sign(s) * Math.sign(u) === -1;
+}
+function oe(e) {
+  const t = e.reduce((r, n, o) => r + xt(e[0], n, e[(o + 1) % e.length]), 0);
   if (!Number.isFinite(t) || t === 0)
     throw new Error('compiled.outerTransform が "worldFile" のとき vertices_points の輪は面積を持つ必要があります');
-  for (let n = 0; n < e.length; n++) {
-    const r = e[n], o = e[(n + 1) % e.length];
-    if (r[0] === o[0] && r[1] === o[1])
+  for (let r = 0; r < e.length; r++) {
+    const n = e[r], o = e[(r + 1) % e.length];
+    if (n[0] === o[0] && n[1] === o[1])
       throw new Error('compiled.outerTransform が "worldFile" のとき vertices_points の輪に重複頂点は許可されません');
-    for (let i = n + 2; i < e.length; i++)
-      if (!(n === 0 && i === e.length - 1) && Yn(r, o, e[i], e[(i + 1) % e.length]))
+    for (let i = r + 2; i < e.length; i++)
+      if (!(r === 0 && i === e.length - 1) && Br(n, o, e[i], e[(i + 1) % e.length]))
         throw new Error('compiled.outerTransform が "worldFile" のとき vertices_points の輪に辺の交差は許可されません');
   }
   return Math.sign(t);
 }
-function Bn(e, t) {
-  let n = !1;
-  for (let r = 0, o = t.length - 1; r < t.length; o = r++) {
-    const i = t[o], s = t[r], [u, f] = i, [l, x] = s, p = l - u, g = x - f, w = e[0] - u, v = e[1] - f, b = Number.EPSILON * 16 * Math.max(1, Math.abs(u), Math.abs(f), Math.abs(l), Math.abs(x), Math.abs(e[0]), Math.abs(e[1])), E = Math.hypot(p, g), _ = b * E + Number.EPSILON * 16 * (Math.abs(w * g) + Math.abs(v * p));
+function Ir(e, t) {
+  let r = !1;
+  for (let n = 0, o = t.length - 1; n < t.length; o = n++) {
+    const i = t[o], s = t[n], [u, f] = i, [l, x] = s, p = l - u, g = x - f, w = e[0] - u, v = e[1] - f, b = Number.EPSILON * 16 * Math.max(1, Math.abs(u), Math.abs(f), Math.abs(l), Math.abs(x), Math.abs(e[0]), Math.abs(e[1])), E = Math.hypot(p, g), _ = b * E + Number.EPSILON * 16 * (Math.abs(w * g) + Math.abs(v * p));
     if (Math.abs(xt(i, s, e)) <= _ && Et(e, i, s, b)) return "edge";
-    f > e[1] != x > e[1] && e[0] < (l - u) * (e[1] - f) / (x - f) + u && (n = !n);
+    f > e[1] != x > e[1] && e[0] < (l - u) * (e[1] - f) / (x - f) + u && (r = !r);
   }
-  return n ? "inside" : "outside";
+  return r ? "inside" : "outside";
 }
 class q {
   /**
@@ -1242,23 +1248,27 @@ class q {
    * 4. インデックスの作成
    */
   setCompiled(t) {
-    const n = "outerTransform" in t, r = n ? t.outerTransform : void 0;
-    if (r !== void 0 && r !== "extrapolate" && r !== "worldFile")
+    const r = "outerTransform" in t, n = r ? t.outerTransform : void 0;
+    if (n !== void 0 && n !== "extrapolate" && n !== "worldFile")
       throw new Error("Invalid compiled data: outerTransform must be extrapolate or worldFile");
-    const o = n ? t.worldFile : void 0;
-    if (r === "worldFile") {
+    const o = r ? t.worldFile : void 0;
+    if (n === "worldFile") {
       if (!o) throw new Error('compiled.outerTransform が "worldFile" ですが worldFile がありません');
-      we(o);
+      ve(o);
       const l = t.vertices_points;
-      if (!Array.isArray(l) || l.length < 4 || l.some((w) => !Array.isArray(w) || w.length < 2 || w.some((v) => !Array.isArray(v) || v.length < 2 || !v.slice(0, 2).every(Number.isFinite))))
+      if (!Array.isArray(l) || l.length < 4)
         throw new Error('compiled.outerTransform が "worldFile" のとき vertices_points は有限な 4 頂点以上の輪が必要です');
-      const x = ie(l.map((w) => w[0])), p = ie(l.map((w) => w[1])), g = t.yaxisMode === q.YAXIS_FOLLOW ? -p : p;
+      if (l.length > ne)
+        throw new Error(`compiled.outerTransform が "worldFile" のとき vertices_points の頂点数は ${ne} 以下にしてください（${l.length} 点）`);
+      if (l.some((w) => !Array.isArray(w) || w.length < 2 || w.some((v) => !Array.isArray(v) || v.length < 2 || !v.slice(0, 2).every(Number.isFinite))))
+        throw new Error('compiled.outerTransform が "worldFile" のとき vertices_points は有限な 4 頂点以上の輪が必要です');
+      const x = oe(l.map((w) => w[0])), p = oe(l.map((w) => w[1])), g = t.yaxisMode === q.YAXIS_FOLLOW ? -p : p;
       if (x === g)
         throw new Error('compiled.outerTransform が "worldFile" のとき vertices_points の両面の巻き方向が整合していません');
     }
-    const i = r === "worldFile" ? { ...t, centroid_point: t.centroid_point ?? [[0, 0], [0, 0]] } : t, s = En(i) ? Sn(i) : Tn(i), f = Object.fromEntries(["points", "strict_status", "vertices_params", "centroid", "edges", "edgeNodes", "tins", "kinks", "yaxisMode", "vertexMode", "strictMode", "bounds", "boundsPolygon", "wh", "xy", "indexedTins", "outerTransform", "worldFile", "outerVertices", "outerRings"].map((l) => [l, this[l]]));
+    const i = n === "worldFile" ? { ...t, centroid_point: t.centroid_point ?? [[0, 0], [0, 0]] } : t, s = Sr(i) ? Tr(i) : Cr(i), f = Object.fromEntries(["points", "strict_status", "vertices_params", "centroid", "edges", "edgeNodes", "tins", "kinks", "yaxisMode", "vertexMode", "strictMode", "bounds", "boundsPolygon", "wh", "xy", "indexedTins", "outerTransform", "worldFile", "outerVertices", "outerRings"].map((l) => [l, this[l]]));
     try {
-      "compiled" in s ? this.applyLegacyState(s) : this.applyModernState(s), this.outerTransform = r ?? "extrapolate", this.worldFile = o, this.outerVertices = r === "worldFile" ? t.vertices_points : void 0, this.outerRings = this.outerVertices ? { forw: this.outerVertices.map((l) => l[0]), bakw: this.outerVertices.map((l) => l[1]) } : void 0, this.validateCompiledProjection();
+      "compiled" in s ? this.applyLegacyState(s) : this.applyModernState(s), this.outerTransform = n ?? "extrapolate", this.worldFile = o, this.outerVertices = n === "worldFile" ? t.vertices_points : void 0, this.outerRings = this.outerVertices ? { forw: this.outerVertices.map((l) => l[0]), bakw: this.outerVertices.map((l) => l[1]) } : void 0, this.validateCompiledProjection();
     } catch (l) {
       throw Object.assign(this, f), l;
     }
@@ -1282,27 +1292,27 @@ class q {
    * 索引を作らず、変換時に全三角形を線形に探します。
    */
   addIndexedTin() {
-    const t = this.tins, n = t.forw, r = t.bakw, o = Math.ceil(Math.sqrt(n.features.length));
+    const t = this.tins, r = t.forw, n = t.bakw, o = Math.ceil(Math.sqrt(r.features.length));
     if (o < 3) {
       this.indexedTins = void 0;
       return;
     }
     let i = [], s = [];
-    const u = n.features.map((E) => {
+    const u = r.features.map((E) => {
       let _ = [];
-      return $t(E)[0].map((a) => {
+      return Gt(E)[0].map((a) => {
         i.length === 0 ? i = [Array.from(a), Array.from(a)] : (a[0] < i[0][0] && (i[0][0] = a[0]), a[0] > i[1][0] && (i[1][0] = a[0]), a[1] < i[0][1] && (i[0][1] = a[1]), a[1] > i[1][1] && (i[1][1] = a[1])), _.length === 0 ? _ = [Array.from(a), Array.from(a)] : (a[0] < _[0][0] && (_[0][0] = a[0]), a[0] > _[1][0] && (_[1][0] = a[0]), a[1] < _[0][1] && (_[0][1] = a[1]), a[1] > _[1][1] && (_[1][1] = a[1]));
       }), _;
-    }), f = r.features.map((E) => {
+    }), f = n.features.map((E) => {
       let _ = [];
-      return $t(E)[0].map((a) => {
+      return Gt(E)[0].map((a) => {
         s.length === 0 ? s = [Array.from(a), Array.from(a)] : (a[0] < s[0][0] && (s[0][0] = a[0]), a[0] > s[1][0] && (s[1][0] = a[0]), a[1] < s[0][1] && (s[0][1] = a[1]), a[1] > s[1][1] && (s[1][1] = a[1])), _.length === 0 ? _ = [Array.from(a), Array.from(a)] : (a[0] < _[0][0] && (_[0][0] = a[0]), a[0] > _[1][0] && (_[1][0] = a[0]), a[1] < _[0][1] && (_[0][1] = a[1]), a[1] > _[1][1] && (_[1][1] = a[1]));
       }), _;
     });
     if (Math.max(
       ee(u, i, o),
       ee(f, s, o)
-    ) > wn * n.features.length) {
+    ) > wr * r.features.length) {
       this.indexedTins = void 0;
       return;
     }
@@ -1358,33 +1368,33 @@ class q {
    *
    * @throws {Error} 逆方向変換が許可されていない状態での逆変換時
    */
-  transform(t, n, r) {
+  transform(t, r, n) {
     if (!this.tins)
       throw new Error("setCompiled() must be called before transform()");
-    if (n && this.strict_status == q.STATUS_ERROR && this.outerTransform !== "worldFile")
+    if (r && this.strict_status == q.STATUS_ERROR && this.outerTransform !== "worldFile")
       throw new Error('Backward transform is not allowed if strict_status == "strict_error"');
     const o = t;
-    this.yaxisMode == q.YAXIS_FOLLOW && n && (t = [t[0], -1 * t[1]]);
-    const i = nt(t);
-    if (this.bounds && !n && !r && !at(i, this.boundsPolygon))
+    this.yaxisMode == q.YAXIS_FOLLOW && r && (t = [t[0], -1 * t[1]]);
+    const i = rt(t);
+    if (this.bounds && !r && !n && !at(i, this.boundsPolygon))
       return !1;
-    const s = n ? this.tins.bakw : this.tins.forw, u = n ? this.indexedTins?.bakw : this.indexedTins?.forw;
+    const s = r ? this.tins.bakw : this.tins.forw, u = r ? this.indexedTins?.bakw : this.indexedTins?.forw;
     let f;
     if (this.outerTransform === "worldFile") {
-      const v = n ? this.outerRings?.bakw : this.outerRings?.forw, b = v ? Bn(i.geometry.coordinates, v) : "outside";
-      if (n && this.strict_status == q.STATUS_ERROR && b !== "outside")
+      const v = r ? this.outerRings?.bakw : this.outerRings?.forw, b = v ? Ir(i.geometry.coordinates, v) : "outside";
+      if (r && this.strict_status == q.STATUS_ERROR && b !== "outside")
         throw new Error('Backward transform is not allowed if strict_status == "strict_error"');
       if (b === "inside" && s && (f = At(i, s, u)), !f) {
-        const E = n ? Me(this.worldFile, o) : ve(this.worldFile, o);
-        return !E.every(Number.isFinite) || n && this.bounds && !r && !at(nt(E), this.boundsPolygon) ? !1 : E;
+        const E = r ? _e(this.worldFile, o) : Me(this.worldFile, o);
+        return !E.every(Number.isFinite) || r && this.bounds && !n && !at(rt(E), this.boundsPolygon) ? !1 : E;
       }
     }
-    const l = n ? this.vertices_params.bakw : this.vertices_params.forw, x = n ? this.centroid.bakw : this.centroid.forw;
+    const l = r ? this.vertices_params.bakw : this.vertices_params.forw, x = r ? this.centroid.bakw : this.centroid.forw;
     let p, g;
-    this.stateFull && (this.stateBackward == n ? p = this.stateTriangle : (this.stateBackward = n, this.stateTriangle = void 0), g = (v) => {
+    this.stateFull && (this.stateBackward == r ? p = this.stateTriangle : (this.stateBackward = r, this.stateTriangle = void 0), g = (v) => {
       this.stateTriangle = v;
     });
-    let w = xn(
+    let w = xr(
       i,
       s,
       u,
@@ -1395,25 +1405,19 @@ class q {
       g,
       f
     );
-    if (this.bounds && n && !r) {
-      const v = nt(w);
+    if (this.bounds && r && !n) {
+      const v = rt(w);
       if (!at(v, this.boundsPolygon)) return !1;
-    } else this.yaxisMode == q.YAXIS_FOLLOW && !n && (w = [w[0], -1 * w[1]]);
+    } else this.yaxisMode == q.YAXIS_FOLLOW && !r && (w = [w[0], -1 * w[1]]);
     return w;
   }
 }
-const $ = 20037508342789244e-9, Nn = [
-  [0, 0],
-  [0, 1],
-  [1, 0],
-  [0, -1],
-  [-1, 0]
-], Xt = 6378137, Nt = 180 / Math.PI * Math.atan(Math.sinh(Math.PI));
+const Xt = 6378137, It = 180 / Math.PI * Math.atan(Math.sinh(Math.PI));
 function ft(e) {
   return e.length >= 2 && Number.isFinite(e[0]) && Number.isFinite(e[1]);
 }
-function In(e, t) {
-  const n = t.trim().split(/\s+/).map((i) => {
+function Nr(e, t) {
+  const r = t.trim().split(/\s+/).map((i) => {
     const [s, ...u] = i.replace(/^\+/, "").split("="), f = s.toLowerCase(), l = u.join("="), x = u.length > 0;
     if (f === "axis" && (!x || l !== "enu"))
       throw new Error("worldFile は東・北の順で書き、+axis を外してください");
@@ -1436,10 +1440,10 @@ function In(e, t) {
       return g.trim() !== "" && Number.isFinite(w) ? Object.is(w, -0) ? "0" : String(w) : g.toLowerCase();
     }).join(",") : "";
     return `+${f}${l ? `=${p}` : ""}`;
-  }).filter(Boolean), r = [...new Set(n)].sort().join(" ");
+  }).filter(Boolean), n = [...new Set(r)].sort().join(" ");
   if (!(e === 4326 ? ["+datum=wgs84 +proj=longlat", "+ellps=wgs84 +proj=longlat"] : [
     "+a=6378137 +b=6378137 +k=1 +lat_ts=0 +lon_0=0 +nadgrids=@null +proj=merc +units=m +x_0=0 +y_0=0"
-  ]).includes(r))
+  ]).includes(n))
     throw new Error(
       `epsg と proj4 が一致しないか、proj4js なしでは判定できない CRS です（EPSG:${e}）`
     );
@@ -1449,92 +1453,92 @@ const st = {
     if (!ft(e)) return !1;
     if (t.epsg === 4326)
       return Math.abs(e[0]) <= 180 && Math.abs(e[1]) <= 90 ? [e[0], e[1]] : !1;
-    if (t.epsg !== 3857 || Math.abs(e[0]) > $ || Math.abs(e[1]) > $)
+    if (t.epsg !== 3857 || Math.abs(e[0]) > G || Math.abs(e[1]) > G)
       return !1;
-    const n = e[0], r = e[1];
+    const r = e[0], n = e[1];
     return [
-      Math.abs(n) === $ ? Math.sign(n) * 180 : n / Xt * (180 / Math.PI),
-      Math.abs(r) === $ ? Math.sign(r) * Nt : (2 * Math.atan(Math.exp(r / Xt)) - Math.PI / 2) * (180 / Math.PI)
+      Math.abs(r) === G ? Math.sign(r) * 180 : r / Xt * (180 / Math.PI),
+      Math.abs(n) === G ? Math.sign(n) * It : (2 * Math.atan(Math.exp(n / Xt)) - Math.PI / 2) * (180 / Math.PI)
     ];
   },
   fromLonLat(e, t) {
     if (!ft(e) || Math.abs(e[0]) > 180) return !1;
-    const [n, r] = e;
-    if (t.epsg === 4326) return Math.abs(r) <= 90 ? [n, r] : !1;
-    if (t.epsg !== 3857 || Math.abs(r) > Nt) return !1;
-    const o = n * Math.PI / 180, i = r * Math.PI / 180, s = [
-      Math.abs(n) === 180 ? Math.sign(n) * $ : Xt * o,
-      Math.abs(r) === Nt ? Math.sign(r) * $ : Xt * Math.log(Math.tan(Math.PI / 4 + i / 2))
+    const [r, n] = e;
+    if (t.epsg === 4326) return Math.abs(n) <= 90 ? [r, n] : !1;
+    if (t.epsg !== 3857 || Math.abs(n) > It) return !1;
+    const o = r * Math.PI / 180, i = n * Math.PI / 180, s = [
+      Math.abs(r) === 180 ? Math.sign(r) * G : Xt * o,
+      Math.abs(n) === It ? Math.sign(n) * G : Xt * Math.log(Math.tan(Math.PI / 4 + i / 2))
     ];
     return s.every(Number.isFinite) ? s : !1;
   }
-}, _e = { epsg: 3857 }, oe = { epsg: 4326 }, Ln = "+proj=longlat +datum=WGS84";
+}, be = { epsg: 3857 }, se = { epsg: 4326 }, Lr = "+proj=longlat +datum=WGS84";
 function Ft(e) {
   return e.epsg === 3857 || e.epsg === 4326;
 }
-function Fn(e) {
+function Fr(e) {
   if (e === null || typeof e != "object" || Array.isArray(e))
     throw new Error("CRS はオブジェクトで指定してください");
   if (e.epsg !== void 0 && (!Number.isSafeInteger(e.epsg) || e.epsg <= 0))
     throw new Error("CRS の epsg は正の整数で指定してください");
   if (e.proj4 !== void 0 && (typeof e.proj4 != "string" || !e.proj4.trim()))
     throw new Error("CRS の proj4 は空でない文字列で指定してください");
-  const t = typeof e.authority == "string" && !!e.authority.trim(), n = typeof e.code == "string" ? !!e.code.trim() : Number.isFinite(e.code);
-  if (e.epsg === void 0 && !(t && n) && e.proj4 === void 0)
+  const t = typeof e.authority == "string" && !!e.authority.trim(), r = typeof e.code == "string" ? !!e.code.trim() : Number.isFinite(e.code);
+  if (e.epsg === void 0 && !(t && r) && e.proj4 === void 0)
     throw new Error(
       "CRS には epsg、authority と code の組、または proj4 が必要です。WKT のみの定義には対応していません"
     );
 }
-function be(e) {
+function Ee(e) {
   let t = !1;
-  for (const n of e.split("+")) {
-    const [r, o] = n.trim().split("="), i = r.toLowerCase();
+  for (const r of e.split("+")) {
+    const [n, o] = r.trim().split("="), i = n.toLowerCase();
     if (i === "axis" && o !== "enu")
       throw new Error("CRS の座標は東・北の順で書き、+axis を外すか +axis=enu を指定してください");
     if (i === "nadgrids" && o !== "@null" || i === "geoidgrids" || i === "hgridshift" || i === "vgridshift" || i === "proj" && ["pipeline", "hgridshift", "vgridshift"].includes(o?.toLowerCase()))
-      throw new Error(`proj4 の +${n.trim()} は読み込めません`);
+      throw new Error(`proj4 の +${r.trim()} は読み込めません`);
     i === "proj" && o && (t = !0);
   }
   if (!e.startsWith("+") || !t)
     throw new Error("CRS の proj4 は +proj= を含む定義で指定してください");
 }
-function Ee(e, t, n) {
-  Fn(e);
-  const r = Ft(e);
+function Se(e, t, r) {
+  Fr(e);
+  const n = Ft(e);
   if (e.proj4 === void 0) {
     if (e.wkt) throw new Error("WKT だけの CRS 定義に対応していません");
-    if (!r) throw new Error("EPSG:3857・4326 以外の CRS には proj4 定義が必要です");
+    if (!n) throw new Error("EPSG:3857・4326 以外の CRS には proj4 定義が必要です");
     return;
   }
   const o = e.proj4.trim();
-  if (be(o), t.validateDefinition)
-    t.validateDefinition(e, r ? n() : void 0);
-  else if (r)
-    In(e.epsg, o);
+  if (Ee(o), t.validateDefinition)
+    t.validateDefinition(e, n ? r() : void 0);
+  else if (n)
+    Nr(e.epsg, o);
   else if (t === st)
     throw new Error("この CRS には proj4 に対応する投影エンジンが必要です");
 }
-function ur(e) {
+function ln(e) {
   const t = /* @__PURE__ */ new Map();
-  function n(i) {
+  function r(i) {
     const s = t.get(i);
     if (s) return s;
-    be(i);
+    Ee(i);
     try {
-      const u = e(i, Ln);
+      const u = e(i, Lr);
       return t.set(i, u), u;
     } catch (u) {
       throw new Error(`proj4 定義を読み込めません（${String(u)}）`, { cause: u });
     }
   }
-  function r(i, [s, u]) {
+  function n(i, [s, u]) {
     const f = i.inverse([s, u, 0], !0), l = f[2];
     return Number.isFinite(l) && Math.abs(l) > 1e-6 ? i.inverse([s, u, -l], !0) : f;
   }
   function o(i, s, u) {
     if (!ft(i)) return !1;
     try {
-      const f = u(n(s), [i[0], i[1]]);
+      const f = u(r(s), [i[0], i[1]]);
       return ft(f) ? [f[0], f[1]] : !1;
     } catch {
       return !1;
@@ -1549,15 +1553,15 @@ function ur(e) {
         s.proj4.trim(),
         (f, l) => f.forward(l)
       );
-      return u === !1 ? !1 : st.toLonLat(u, oe);
+      return u === !1 ? !1 : st.toLonLat(u, se);
     },
     fromLonLat(i, s) {
-      return Ft(s) ? st.fromLonLat(i, s) : !s.proj4 || st.fromLonLat(i, oe) === !1 ? !1 : o(i, s.proj4.trim(), r);
+      return Ft(s) ? st.fromLonLat(i, s) : !s.proj4 || st.fromLonLat(i, se) === !1 ? !1 : o(i, s.proj4.trim(), n);
     },
     validateDefinition(i, s) {
       if (i.proj4 === void 0) return;
       const u = i.proj4.trim();
-      if (n(u), !s) return;
+      if (r(u), !s) return;
       const f = i.epsg === 3857 ? 1e-3 : 1e-8;
       for (const l of s) {
         const x = st.toLonLat(l, i), p = x === !1 ? !1 : o(x, u, (g, w) => g.inverse(w));
@@ -1569,38 +1573,38 @@ function ur(e) {
     }
   };
 }
-function Se(e, t, n) {
+function Te(e, t, r) {
   if (!ft(e)) return !1;
-  const r = n.toLonLat(e, t);
-  return r === !1 ? !1 : st.fromLonLat(r, _e);
+  const n = r.toLonLat(e, t);
+  return n === !1 ? !1 : st.fromLonLat(n, be);
 }
-function Te(e, t, n) {
-  const r = st.toLonLat(e, _e);
-  if (r === !1) return !1;
-  const o = n.fromLonLat(r, t);
+function Ce(e, t, r) {
+  const n = st.toLonLat(e, be);
+  if (n === !1) return !1;
+  const o = r.fromLonLat(n, t);
   return o !== !1 && ft(o) ? o : !1;
 }
-function Ce(e, t, n) {
-  let r, o, i, s;
-  if (n?.length) {
-    r = o = 1 / 0, i = s = -1 / 0;
-    for (const [u, f] of n)
-      r = Math.min(r, u), o = Math.min(o, f), i = Math.max(i, u), s = Math.max(s, f);
+function Xe(e, t, r) {
+  let n, o, i, s;
+  if (r?.length) {
+    n = o = 1 / 0, i = s = -1 / 0;
+    for (const [u, f] of r)
+      n = Math.min(n, u), o = Math.min(o, f), i = Math.max(i, u), s = Math.max(s, f);
   } else if (e)
-    [r, o] = t ?? [0, 0], i = r + e[0], s = o + e[1];
+    [n, o] = t ?? [0, 0], i = n + e[0], s = o + e[1];
   else
     throw new Error("epsg と proj4 の照合には地図の範囲が必要です");
-  if (![r, o, i, s].every(Number.isFinite))
+  if (![n, o, i, s].every(Number.isFinite))
     throw new Error("epsg と proj4 の照合には有限な地図の範囲が必要です");
   return [
-    [r, o],
+    [n, o],
     [i, o],
     [i, s],
-    [r, s],
-    [r / 2 + i / 2, o / 2 + s / 2]
+    [n, s],
+    [n / 2 + i / 2, o / 2 + s / 2]
   ];
 }
-class jn {
+class jr {
   crs;
   worldFile;
   projectionEngine;
@@ -1612,73 +1616,73 @@ class jn {
   points = [];
   edges = [];
   constructor(t) {
-    if (we(t.worldFile), !t.wh && !t.bounds) throw new Error("WorldFileSurface には wh または bounds が必要です");
+    if (ve(t.worldFile), !t.wh && !t.bounds) throw new Error("WorldFileSurface には wh または bounds が必要です");
     if (t.wh && (!Array.isArray(t.wh) || t.wh.length < 2 || !t.wh.slice(0, 2).every(Number.isFinite)))
       throw new Error("WorldFileSurface の wh は有限な 2 要素以上の配列でなければなりません");
-    if (t.bounds && (t.bounds.length < 3 || t.bounds.some((r) => !Array.isArray(r) || r.length < 2 || !r.slice(0, 2).every(Number.isFinite)))) throw new Error("WorldFileSurface の bounds は有限な頂点を3つ以上必要とします");
+    if (t.bounds && (t.bounds.length < 3 || t.bounds.some((n) => !Array.isArray(n) || n.length < 2 || !n.slice(0, 2).every(Number.isFinite)))) throw new Error("WorldFileSurface の bounds は有限な頂点を3つ以上必要とします");
     this.crs = t.crs, this.worldFile = t.worldFile, this.projectionEngine = t.projectionEngine ?? st;
-    const n = t.bounds;
+    const r = t.bounds;
     if (t.wh)
       this.wh = t.wh, this.xy = t.xy;
     else {
-      const r = n.map((u) => u[0]), o = n.map((u) => u[1]), i = Math.min(...r), s = Math.min(...o);
-      if (this.wh = [Math.max(...r) - i, Math.max(...o) - s], !this.wh.every(Number.isFinite)) throw new Error("WorldFileSurface の bounds から算出した寸法は有限でなければなりません");
+      const n = r.map((u) => u[0]), o = r.map((u) => u[1]), i = Math.min(...n), s = Math.min(...o);
+      if (this.wh = [Math.max(...n) - i, Math.max(...o) - s], !this.wh.every(Number.isFinite)) throw new Error("WorldFileSurface の bounds から算出した寸法は有限でなければなりません");
       this.xy = t.xy ?? [i, s];
     }
-    this.bounds = t.bounds, this.priority = t.priority, this.importance = t.importance, Ee(
+    this.bounds = t.bounds, this.priority = t.priority, this.importance = t.importance, Se(
       this.crs,
       this.projectionEngine,
-      () => Ce(t.wh, this.xy, t.wh ? void 0 : this.bounds).map((r) => this.xyToCrs(r))
+      () => Xe(t.wh, this.xy, t.wh ? void 0 : this.bounds).map((n) => this.xyToCrs(n))
     );
   }
   /** 画素座標を指定 CRS に変換する */
   xyToCrs(t) {
-    return ve(this.worldFile, t);
+    return Me(this.worldFile, t);
   }
   /** 指定 CRS 座標を画素座標に変換する */
   crsToXy(t) {
-    return Me(this.worldFile, t);
+    return _e(this.worldFile, t);
   }
   /** 地図画素と EPSG:3857 の間を変換する */
-  transform(t, n = !1, r = !1) {
+  transform(t, r = !1, n = !1) {
     if (!ft(t)) return !1;
-    if (!n) {
+    if (!r) {
       const s = this.xyToCrs(t);
-      return this.crs.epsg === 3857 ? s.every((u) => Math.abs(u) <= $) ? s : !1 : Se(s, this.crs, this.projectionEngine);
+      return this.crs.epsg === 3857 ? s.every((u) => Math.abs(u) <= G) ? s : !1 : Te(s, this.crs, this.projectionEngine);
     }
     if (this.crs.epsg === 3857) {
-      if (Math.abs(t[0]) > $ || Math.abs(t[1]) > $) return !1;
+      if (Math.abs(t[0]) > G || Math.abs(t[1]) > G) return !1;
       const s = this.crsToXy(t);
       return ft(s) ? s : !1;
     }
-    const o = Te(t, this.crs, this.projectionEngine);
+    const o = Ce(t, this.crs, this.projectionEngine);
     if (o === !1) return !1;
     const i = this.crsToXy(o);
     return ft(i) ? i : !1;
   }
 }
-function Xe(e, t) {
-  return Math.floor(Math.min(e[0], e[1]) / 4) * $ / 128 / Math.pow(2, t);
+function Pe(e, t) {
+  return Math.floor(Math.min(e[0], e[1]) / 4) * G / 128 / Math.pow(2, t);
 }
-function kn(e, t) {
-  const n = [];
-  for (let r = 0; r < e.length; r++) {
-    const o = e[r], i = o[0] * Math.cos(t) - o[1] * Math.sin(t), s = o[0] * Math.sin(t) + o[1] * Math.cos(t);
-    n.push([i, s]);
+function kr(e, t) {
+  const r = [];
+  for (let n = 0; n < e.length; n++) {
+    const o = e[n], i = o[0] * Math.cos(t) - o[1] * Math.sin(t), s = o[0] * Math.sin(t) + o[1] * Math.cos(t);
+    r.push([i, s]);
   }
-  return n;
+  return r;
 }
-function se(e, t, n, r) {
-  const o = Xe(r, t);
-  return kn(Nn, n).map((u) => [
+function ae(e, t, r, n) {
+  const o = Pe(n, t);
+  return kr(Er, r).map((u) => [
     u[0] * o + e[0],
     u[1] * o + e[1]
   ]);
 }
-function ae(e, t) {
-  const n = e[0], o = e.slice(1, 5).map((w) => [
-    w[0] - n[0],
-    w[1] - n[1]
+function ce(e, t) {
+  const r = e[0], o = e.slice(1, 5).map((w) => [
+    w[0] - r[0],
+    w[1] - r[1]
   ]), i = [
     [0, 1],
     [1, 0],
@@ -1692,41 +1696,41 @@ function ae(e, t) {
     const _ = v[0] * b[1] - v[1] * b[0], a = v[0] * b[0] + v[1] * b[1], d = -Math.atan2(_, a);
     u += Math.cos(d), f += Math.sin(d);
   }
-  const l = s / 4, x = Math.atan2(f, u), p = Math.floor(Math.min(t[0], t[1]) / 4), g = Math.log(p * $ / 128 / l) / Math.log(2);
-  return { center: n, zoom: g, rotation: x };
+  const l = s / 4, x = Math.atan2(f, u), p = Math.floor(Math.min(t[0], t[1]) / 4), g = Math.log(p * G / 128 / l) / Math.log(2);
+  return { center: r, zoom: g, rotation: x };
 }
-function Pe(e) {
+function Ae(e) {
   const t = e - 2 * Math.PI * Math.round(e / (2 * Math.PI));
   return t === -Math.PI ? Math.PI : t;
 }
-function It(e, t) {
-  const n = e[0] * (2 * $) / t - $, r = -1 * (e[1] * (2 * $) / t - $);
-  return [n, r];
+function Nt(e, t) {
+  const r = e[0] * (2 * G) / t - G, n = -1 * (e[1] * (2 * G) / t - G);
+  return [r, n];
 }
-function ce(e, t) {
-  const n = (e[0] + $) * t / (2 * $), r = (-e[1] + $) * t / (2 * $);
-  return [n, r];
+function fe(e, t) {
+  const r = (e[0] + G) * t / (2 * G), n = (-e[1] + G) * t / (2 * G);
+  return [r, n];
 }
-const Dn = 16, Vn = 8, Wn = 16, wt = 2, Gn = 1, $n = 1, Un = 0.03, qn = 1e-24;
-function Hn(e) {
+const Dr = 16, Vr = 8, $r = 16, wt = 2, Wr = 1, Gr = 1, Ur = 0.03, qr = 1e-24;
+function Hr(e) {
   return Array.isArray(e) && e.length >= 2 && Number.isFinite(e[0]) && Number.isFinite(e[1]);
 }
-function Tt(e, t, n, r = !0) {
+function Tt(e, t, r, n = !0) {
   try {
-    const o = e.transform(t, n, r);
-    return Hn(o) ? o : null;
+    const o = e.transform(t, r, n);
+    return Hr(o) ? o : null;
   } catch {
     return null;
   }
 }
 function mt(e) {
-  let t = 1 / 0, n = 1 / 0, r = -1 / 0, o = -1 / 0;
+  let t = 1 / 0, r = 1 / 0, n = -1 / 0, o = -1 / 0;
   for (const [i, s] of e)
-    !Number.isFinite(i) || !Number.isFinite(s) || (t = Math.min(t, i), n = Math.min(n, s), r = Math.max(r, i), o = Math.max(o, s));
+    !Number.isFinite(i) || !Number.isFinite(s) || (t = Math.min(t, i), r = Math.min(r, s), n = Math.max(n, i), o = Math.max(o, s));
   if (!Number.isFinite(t)) throw new Error("視点グリッドの範囲を有限な座標から決められません");
-  return { minX: t, minY: n, maxX: r, maxY: o };
+  return { minX: t, minY: r, maxX: n, maxY: o };
 }
-function Ae(e, t) {
+function Re(e, t) {
   if (t?.length) return mt(t);
   if (e.xy && e.wh)
     return {
@@ -1737,21 +1741,21 @@ function Ae(e, t) {
     };
   if (e.wh) return { minX: 0, minY: 0, maxX: e.wh[0], maxY: e.wh[1] };
   if (e.bounds?.length) return mt(e.bounds);
-  const n = e.points;
-  if (n?.length) return mt(n.map((r) => r[0]));
+  const r = e.points;
+  if (r?.length) return mt(r.map((n) => n[0]));
   throw new Error("視点グリッドの紙側基準矩形を決められません（wh / bounds / GCP がありません）");
 }
 function vt(e, t) {
   return e instanceof q ? e.strict_status ?? t ?? "strict" : "strict";
 }
-function Re(e, t = Dn) {
-  const n = e.maxX - e.minX, r = e.maxY - e.minY;
-  if (!(n > 0) || !(r > 0))
+function Oe(e, t = Dr) {
+  const r = e.maxX - e.minX, n = e.maxY - e.minY;
+  if (!(r > 0) || !(n > 0))
     throw new Error("視点グリッドの基準矩形に面積がありません");
-  const o = Math.max(n, r), i = Math.min(n, r), s = Math.min(
-    Wn,
-    Math.max(Vn, Math.round(t * i / o))
-  ), u = n >= r ? t : s, f = n >= r ? s : t, l = n / u, x = r / f;
+  const o = Math.max(r, n), i = Math.min(r, n), s = Math.min(
+    $r,
+    Math.max(Vr, Math.round(t * i / o))
+  ), u = r >= n ? t : s, f = r >= n ? s : t, l = r / u, x = n / f;
   return {
     x0: e.minX - wt * l,
     y0: e.minY - wt * x,
@@ -1763,10 +1767,10 @@ function Re(e, t = Dn) {
     nyInner: f
   };
 }
-function zn(e, t, n, r) {
-  const o = !r, i = [[n, 0], [-n, 0], [0, n], [0, -n]], s = [];
+function zr(e, t, r, n) {
+  const o = !n, i = [[r, 0], [-r, 0], [0, r], [0, -r]], s = [];
   for (const u of i) {
-    const f = o ? [t[0] + u[0], t[1] - u[1]] : [t[0] + u[0], t[1] + u[1]], l = Tt(e, f, r, !0);
+    const f = o ? [t[0] + u[0], t[1] - u[1]] : [t[0] + u[0], t[1] + u[1]], l = Tt(e, f, n, !0);
     l && s.push({ d: u, out: l });
   }
   return s;
@@ -1774,66 +1778,66 @@ function zn(e, t, n, r) {
 function jt(e, t) {
   return t ? [e[0], -e[1]] : [e[0], e[1]];
 }
-function fe(e, t, n, r) {
-  const o = e * r - t * n;
+function ue(e, t, r, n) {
+  const o = e * n - t * r;
   if (!(o > 0) || !Number.isFinite(o)) return null;
-  const i = Math.sqrt(o), s = Math.atan2(n - t, e + r);
+  const i = Math.sqrt(o), s = Math.atan2(r - t, e + n);
   return Number.isFinite(i) && Number.isFinite(s) ? { s: i, theta: s } : null;
 }
-function Zn(e, t, n) {
-  let r = 0, o = 0, i = 0;
+function Zr(e, t, r) {
+  let n = 0, o = 0, i = 0;
   for (const { d: l, out: x } of e) {
-    const [p, g] = jt(x, n), w = l[0], v = l[1], b = p - t[0], E = g - t[1];
-    r += w * b + v * E, o += w * E - v * b, i += w * w + v * v;
+    const [p, g] = jt(x, r), w = l[0], v = l[1], b = p - t[0], E = g - t[1];
+    n += w * b + v * E, o += w * E - v * b, i += w * w + v * v;
   }
   if (!(i > 0)) return null;
-  const s = r / i, u = o / i, f = Math.hypot(s, u);
-  return !(f > 0) || !Number.isFinite(f) ? null : n ? { s: 1 / f, theta: -Math.atan2(u, s) } : { s: f, theta: Math.atan2(u, s) };
+  const s = n / i, u = o / i, f = Math.hypot(s, u);
+  return !(f > 0) || !Number.isFinite(f) ? null : r ? { s: 1 / f, theta: -Math.atan2(u, s) } : { s: f, theta: Math.atan2(u, s) };
 }
-function ue(e) {
+function le(e) {
   return e ? { s: 1 / e.s, theta: -e.theta } : null;
 }
-function Oe(e, t, n, r) {
-  const o = zn(e, t, n, r), i = (g, w) => {
+function Ye(e, t, r, n) {
+  const o = zr(e, t, r, n), i = (g, w) => {
     const v = o.find((b) => b.d[0] === g && b.d[1] === w);
-    return v ? jt(v.out, r) : void 0;
+    return v ? jt(v.out, n) : void 0;
   };
   if (o.length >= 4) {
-    const g = i(n, 0), w = i(-n, 0), v = i(0, n), b = i(0, -n), E = fe(
-      (g[0] - w[0]) / (2 * n),
-      (v[0] - b[0]) / (2 * n),
-      (g[1] - w[1]) / (2 * n),
-      (v[1] - b[1]) / (2 * n)
+    const g = i(r, 0), w = i(-r, 0), v = i(0, r), b = i(0, -r), E = ue(
+      (g[0] - w[0]) / (2 * r),
+      (v[0] - b[0]) / (2 * r),
+      (g[1] - w[1]) / (2 * r),
+      (v[1] - b[1]) / (2 * r)
     );
-    return r ? ue(E) : E;
+    return n ? le(E) : E;
   }
-  const s = Tt(e, t, r, !0), u = s ? jt(s, r) : null;
+  const s = Tt(e, t, n, !0), u = s ? jt(s, n) : null;
   if (!u) return null;
   const f = (g) => g[1] === 0, l = o.filter((g) => f(g.d)), x = o.filter((g) => !f(g.d)), p = l.length >= 1 && x.length >= 1;
   if (o.length >= 3 || o.length === 2 && p) {
-    const g = (E, _) => E && _ ? [(E[0] - _[0]) / (2 * n), (E[1] - _[1]) / (2 * n)] : E ? [(E[0] - u[0]) / n, (E[1] - u[1]) / n] : _ ? [(u[0] - _[0]) / n, (u[1] - _[1]) / n] : null, w = g(i(n, 0), i(-n, 0)), v = g(i(0, n), i(0, -n));
+    const g = (E, _) => E && _ ? [(E[0] - _[0]) / (2 * r), (E[1] - _[1]) / (2 * r)] : E ? [(E[0] - u[0]) / r, (E[1] - u[1]) / r] : _ ? [(u[0] - _[0]) / r, (u[1] - _[1]) / r] : null, w = g(i(r, 0), i(-r, 0)), v = g(i(0, r), i(0, -r));
     if (!w || !v) return null;
-    const b = fe(w[0], v[0], w[1], v[1]);
-    return r ? ue(b) : b;
+    const b = ue(w[0], v[0], w[1], v[1]);
+    return n ? le(b) : b;
   }
-  return o.length === 2 ? Zn(o, u, r) : null;
+  return o.length === 2 ? Zr(o, u, n) : null;
 }
-function ht(e, t, n) {
-  const r = Math.min(Math.max((t - e.x0) / e.dx, 0), e.nx - 1), o = Math.min(Math.max((n - e.y0) / e.dy, 0), e.ny - 1), i = Math.min(Math.floor(r), e.nx - 2), s = Math.min(Math.floor(o), e.ny - 2), u = r - i, f = o - s, l = (1 - u) * (1 - f), x = u * (1 - f), p = (1 - u) * f, g = u * f, w = e.nx, v = e.ls, b = e.cs, E = e.sn, _ = s * w + i, a = _ + 1, d = _ + w, c = d + 1;
+function ht(e, t, r) {
+  const n = Math.min(Math.max((t - e.x0) / e.dx, 0), e.nx - 1), o = Math.min(Math.max((r - e.y0) / e.dy, 0), e.ny - 1), i = Math.min(Math.floor(n), e.nx - 2), s = Math.min(Math.floor(o), e.ny - 2), u = n - i, f = o - s, l = (1 - u) * (1 - f), x = u * (1 - f), p = (1 - u) * f, g = u * f, w = e.nx, v = e.ls, b = e.cs, E = e.sn, _ = s * w + i, a = _ + 1, d = _ + w, c = d + 1;
   let h = l * v[_];
   h += x * v[a], h += p * v[d], h += g * v[c];
   let m = l * b[_];
   m += x * b[a], m += p * b[d], m += g * b[c];
   let y = l * E[_];
   y += x * E[a], y += p * E[d], y += g * E[c];
-  const M = Math.exp(h), S = m * m + y * y > qn ? Math.atan2(y, m) : Math.atan2(E[_], b[_]);
+  const M = Math.exp(h), S = m * m + y * y > qr ? Math.atan2(y, m) : Math.atan2(E[_], b[_]);
   return { s: M, theta: S };
 }
-function le(e, t, n, r = Gn, o) {
-  const i = Re(t, o), s = i.mx + 1, u = i.my + 1, f = new Float64Array(s * u), l = new Float64Array(s * u), x = new Float64Array(s * u), p = new Uint8Array(s * u), g = r * Math.min(i.dx, i.dy);
+function he(e, t, r, n = Wr, o) {
+  const i = Oe(t, o), s = i.mx + 1, u = i.my + 1, f = new Float64Array(s * u), l = new Float64Array(s * u), x = new Float64Array(s * u), p = new Uint8Array(s * u), g = n * Math.min(i.dx, i.dy);
   for (let v = 0; v < u; v++)
     for (let b = 0; b < s; b++) {
-      const E = [i.x0 + b * i.dx, i.y0 + v * i.dy], _ = Oe(e, E, g, n), a = v * s + b;
+      const E = [i.x0 + b * i.dx, i.y0 + v * i.dy], _ = Ye(e, E, g, r), a = v * s + b;
       _ && _.s > 0 && Number.isFinite(_.s) && (f[a] = Math.log(_.s), l[a] = Math.cos(_.theta), x[a] = Math.sin(_.theta), p[a] = 1);
     }
   const w = [];
@@ -1854,76 +1858,76 @@ function le(e, t, n, r = Gn, o) {
       }
   return { nx: s, ny: u, x0: i.x0, y0: i.y0, dx: i.dx, dy: i.dy, ls: f, cs: l, sn: x };
 }
-function Jn(e, t) {
-  const n = [];
+function Jr(e, t) {
+  const r = [];
   for (let o = 0; o <= 8; o++) {
     const i = o / 8;
-    n.push([t.minX + (t.maxX - t.minX) * i, t.minY]), n.push([t.minX + (t.maxX - t.minX) * i, t.maxY]), n.push([t.minX, t.minY + (t.maxY - t.minY) * i]), n.push([t.maxX, t.minY + (t.maxY - t.minY) * i]);
+    r.push([t.minX + (t.maxX - t.minX) * i, t.minY]), r.push([t.minX + (t.maxX - t.minX) * i, t.maxY]), r.push([t.minX, t.minY + (t.maxY - t.minY) * i]), r.push([t.maxX, t.minY + (t.maxY - t.minY) * i]);
   }
   for (let o = 1; o <= 3; o++)
     for (let i = 1; i <= 3; i++)
-      n.push([
+      r.push([
         t.minX + (t.maxX - t.minX) * o / 4,
         t.minY + (t.maxY - t.minY) * i / 4
       ]);
-  const r = [];
-  for (const o of n) {
+  const n = [];
+  for (const o of r) {
     const i = Tt(e, o, !1, !0);
-    i && r.push(i);
+    i && n.push(i);
   }
-  if (!r.length)
+  if (!n.length)
     throw new Error("視点グリッドの地理側範囲を決められません（有効な標本点がありません）");
-  return mt(r);
+  return mt(n);
 }
-function Kn(e, t, n) {
-  const r = n * e.nx + t;
-  return { s: Math.exp(e.ls[r]), theta: Math.atan2(e.sn[r], e.cs[r]) };
+function Kr(e, t, r) {
+  const n = r * e.nx + t;
+  return { s: Math.exp(e.ls[n]), theta: Math.atan2(e.sn[n], e.cs[n]) };
 }
-function Qn(e) {
-  return e.gcps?.length ? e.gcps.map((n) => n[0].slice(0, 2)) : e.surface.points?.map((n) => n[0].slice(0, 2)) ?? [];
+function Qr(e) {
+  return e.gcps?.length ? e.gcps.map((r) => r[0].slice(0, 2)) : e.surface.points?.map((r) => r[0].slice(0, 2)) ?? [];
 }
-function tr(e) {
-  return e.length < 3 ? null : gn(dt(e.map((t) => nt([t[0], t[1]]))));
+function tn(e) {
+  return e.length < 3 ? null : gr(dt(e.map((t) => rt([t[0], t[1]]))));
 }
-function he(e, t) {
-  return at(nt([e[0], e[1]]), t, { ignoreBoundary: !1 });
+function me(e, t) {
+  return at(rt([e[0], e[1]]), t, { ignoreBoundary: !1 });
 }
-function Ye(e) {
-  const t = e.paperRect ?? Ae(e.surface), n = Re(t, e.nLong), r = e.strictness === "strict" ? void 0 : le(e.surface, t, !1, e.probeRadiusCells, e.nLong), o = e.strictness === "strict_error" ? void 0 : le(
+function Be(e) {
+  const t = e.paperRect ?? Re(e.surface), r = Oe(t, e.nLong), n = e.strictness === "strict" ? void 0 : he(e.surface, t, !1, e.probeRadiusCells, e.nLong), o = e.strictness === "strict_error" ? void 0 : he(
     e.surface,
-    Jn(e.surface, t),
+    Jr(e.surface, t),
     !0,
     e.probeRadiusCells,
     e.nLong
   );
-  return { rect: t, spec: n, paper: r, merc: o };
+  return { rect: t, spec: r, paper: n, merc: o };
 }
-function er(e, t, n) {
+function en(e, t, r) {
   if (t.strictness === "loose" || t.strictness === "strict_error")
-    return e.paper ? ht(e.paper, n[0], n[1]) : null;
-  const r = Tt(t.surface, n, !1, !0);
-  return !r || !e.merc ? null : ht(e.merc, r[0], r[1]);
+    return e.paper ? ht(e.paper, r[0], r[1]) : null;
+  const n = Tt(t.surface, r, !1, !0);
+  return !n || !e.merc ? null : ht(e.merc, n[0], n[1]);
 }
-function Be(e, t) {
-  const n = [];
-  for (let r = 0; r <= t.spec.nyInner; r++)
+function Ie(e, t) {
+  const r = [];
+  for (let n = 0; n <= t.spec.nyInner; n++)
     for (let o = 0; o <= t.spec.nxInner; o++) {
-      const i = wt + o, s = wt + r, u = [t.spec.x0 + i * t.spec.dx, t.spec.y0 + s * t.spec.dy];
+      const i = wt + o, s = wt + n, u = [t.spec.x0 + i * t.spec.dx, t.spec.y0 + s * t.spec.dy];
       if (e.strictness === "loose" || e.strictness === "strict_error") {
-        t.paper && n.push({ paper: u, ...Kn(t.paper, i, s) });
+        t.paper && r.push({ paper: u, ...Kr(t.paper, i, s) });
         continue;
       }
       const f = Tt(e.surface, u, !1, !0);
       if (!f || !t.merc) continue;
       const l = ht(t.merc, f[0], f[1]);
-      l.s > 0 && Number.isFinite(l.s) && Number.isFinite(l.theta) && n.push({ paper: u, s: l.s, theta: l.theta });
+      l.s > 0 && Number.isFinite(l.s) && Number.isFinite(l.theta) && r.push({ paper: u, s: l.s, theta: l.theta });
     }
-  return n;
+  return r;
 }
-function Ne(e, t, n) {
-  const r = tr(Qn(e)), o = e.regionPolygon, i = (l) => !(r && !he(l, r) || o && !he(l, o)), s = n.filter((l) => i(l.paper));
+function Ne(e, t, r) {
+  const n = tn(Qr(e)), o = e.regionPolygon, i = (l) => !(n && !me(l, n) || o && !me(l, o)), s = r.filter((l) => i(l.paper));
   if (s.length >= 9) return s;
-  const u = mt(r ? r.geometry.coordinates[0] : o ? o.geometry.coordinates[0] : n.map((l) => l.paper)), f = [];
+  const u = mt(n ? n.geometry.coordinates[0] : o ? o.geometry.coordinates[0] : r.map((l) => l.paper)), f = [];
   for (let l = 0; l < 9; l++)
     for (let x = 0; x < 9; x++) {
       const p = [
@@ -1931,41 +1935,41 @@ function Ne(e, t, n) {
         u.minY + (u.maxY - u.minY) * (x + 0.5) / 9
       ];
       if (!i(p)) continue;
-      const g = er(t, e, p);
+      const g = en(t, e, p);
       g && g.s > 0 && Number.isFinite(g.s) && f.push({ paper: p, ...g });
     }
-  return f.length ? f : s.length ? s : n;
+  return f.length ? f : s.length ? s : r;
 }
-function Ie(e) {
+function Le(e) {
   if (!e.length) throw new Error("視点係数の標本がありません");
-  let t = 0, n = 0, r = 0;
+  let t = 0, r = 0, n = 0;
   for (const i of e)
-    t += Math.log(i.s), n += Math.cos(i.theta), r += Math.sin(i.theta);
+    t += Math.log(i.s), r += Math.cos(i.theta), n += Math.sin(i.theta);
   const o = e.length;
-  return { s: Math.exp(t / o), theta: Math.atan2(r / o, n / o) };
+  return { s: Math.exp(t / o), theta: Math.atan2(n / o, r / o) };
 }
-function me(e) {
+function de(e) {
   return e.length ? e[Math.min(e.length - 1, Math.max(0, Math.ceil(0.95 * e.length) - 1))] : 0;
 }
-function nr(e, t) {
-  const n = [], r = [];
+function rn(e, t) {
+  const r = [], n = [];
   for (const o of e)
-    n.push(Math.abs(Pe(o.theta - t.theta))), r.push(Math.abs(o.s / t.s - 1));
-  return n.sort((o, i) => o - i), r.sort((o, i) => o - i), {
-    maxRotationDiffRad: n[n.length - 1] ?? 0,
-    p95RotationDiffRad: me(n),
-    maxScaleRatioDiff: r[r.length - 1] ?? 0,
-    p95ScaleRatioDiff: me(r),
+    r.push(Math.abs(Ae(o.theta - t.theta))), n.push(Math.abs(o.s / t.s - 1));
+  return r.sort((o, i) => o - i), n.sort((o, i) => o - i), {
+    maxRotationDiffRad: r[r.length - 1] ?? 0,
+    p95RotationDiffRad: de(r),
+    maxScaleRatioDiff: n[n.length - 1] ?? 0,
+    p95ScaleRatioDiff: de(n),
     sampleCount: e.length
   };
 }
-function rr(e) {
-  const t = e.p95RotationDiffRad, n = e.p95ScaleRatioDiff;
-  return t <= $n * Math.PI / 180 && n <= Un ? "constant" : "grid";
+function nn(e) {
+  const t = e.p95RotationDiffRad, r = e.p95ScaleRatioDiff;
+  return t <= Gr * Math.PI / 180 && r <= Ur ? "constant" : "grid";
 }
-function ir(e) {
-  const t = Ye(e);
-  return Ne(e, t, Be(e, t));
+function on(e) {
+  const t = Be(e);
+  return Ne(e, t, Ie(e, t));
 }
 class Dt {
   mode;
@@ -1973,17 +1977,17 @@ class Dt {
   paperGrid;
   mercGrid;
   constant;
-  constructor(t, n) {
-    this.mode = t, this.strictness = n;
+  constructor(t, r) {
+    this.mode = t, this.strictness = r;
   }
   static build(t) {
-    const n = new Dt(t.mode, t.strictness), r = Ye(t);
+    const r = new Dt(t.mode, t.strictness), n = Be(t);
     if (t.mode === "constant") {
-      const o = Ne(t, r, Be(t, r));
-      n.constant = Ie(o);
+      const o = Ne(t, n, Ie(t, n));
+      r.constant = Le(o);
     } else
-      n.paperGrid = r.paper, n.mercGrid = r.merc;
-    return n;
+      r.paperGrid = n.paper, r.mercGrid = n.merc;
+    return r;
   }
   /**
    * 中心 1 点の (s, θ) を引く。
@@ -1992,16 +1996,16 @@ class Dt {
    * - loose: 順方向は紙側グリッド、逆方向は地理側グリッド
    * - strict_error: 紙側グリッドのみ（逆方向の例外は呼び出し側の逆変換が担う）
    */
-  eval(t, n, r) {
-    return this.mode === "constant" ? this.constant : this.strictness === "strict" ? ht(this.mercGrid, n[0], n[1]) : this.strictness === "loose" ? r ? ht(this.mercGrid, n[0], n[1]) : ht(this.paperGrid, t[0], t[1]) : ht(this.paperGrid, t[0], t[1]);
+  eval(t, r, n) {
+    return this.mode === "constant" ? this.constant : this.strictness === "strict" ? ht(this.mercGrid, r[0], r[1]) : this.strictness === "loose" ? n ? ht(this.mercGrid, r[0], r[1]) : ht(this.paperGrid, t[0], t[1]) : ht(this.paperGrid, t[0], t[1]);
   }
 }
-function Le(e, t, n, r, o) {
-  Ee(t, n, () => {
-    const i = r ?? e.bounds ?? (e.wh ? void 0 : e.points.map(([u]) => u)), s = e.stateFull;
+function Fe(e, t, r, n, o) {
+  Se(t, r, () => {
+    const i = n ?? e.bounds ?? (e.wh ? void 0 : e.points.map(([u]) => u)), s = e.stateFull;
     e.stateFull = !1;
     try {
-      return Ce(e.wh, e.xy, i).map((u) => {
+      return Xe(e.wh, e.xy, i).map((u) => {
         const f = o(u);
         if (f === !1) throw new Error("epsg と proj4 の照合点を三角網で変換できません");
         return f;
@@ -2011,15 +2015,15 @@ function Le(e, t, n, r, o) {
     }
   });
 }
-class or extends q {
-  constructor(t, n, r) {
-    super(), this.crs = n, this.projectionEngine = r, this.layerBounds = t.bounds, this.setCompiled(t.compiled);
+class sn extends q {
+  constructor(t, r, n) {
+    super(), this.crs = r, this.projectionEngine = n, this.layerBounds = t.bounds, this.setCompiled(t.compiled);
   }
   crs;
   projectionEngine;
   layerBounds;
   validateCompiledProjection() {
-    Le(
+    Fe(
       this,
       this.crs,
       this.projectionEngine,
@@ -2027,25 +2031,25 @@ class or extends q {
       (t) => super.transform(t, !1, !0)
     ), this.stateTriangle = void 0;
   }
-  transform(t, n, r) {
-    if (n) {
-      const i = Te(t, this.crs, this.projectionEngine);
-      return i === !1 ? !1 : super.transform(i, n, r);
+  transform(t, r, n) {
+    if (r) {
+      const i = Ce(t, this.crs, this.projectionEngine);
+      return i === !1 ? !1 : super.transform(i, r, n);
     }
-    const o = super.transform(t, n, r);
-    return o === !1 ? !1 : Se(o, this.crs, this.projectionEngine);
+    const o = super.transform(t, r, n);
+    return o === !1 ? !1 : Te(o, this.crs, this.projectionEngine);
   }
 }
 const gt = 256;
 function kt(e) {
-  if (e.kind === "worldFile") return new jn(e);
+  if (e.kind === "worldFile") return new jr(e);
   if ("crs" in e && e.crs === null) throw new Error("三角網の層の CRS は null にできません");
-  const t = e.crs, n = e.projectionEngine ?? st;
-  if (t !== void 0 && t.epsg !== 3857) return new or(e, t, n);
-  const r = new q();
-  return r.setCompiled(e.compiled), t !== void 0 && Le(r, t, n, e.bounds, (o) => r.transform(o, !1, !0)), r;
+  const t = e.crs, r = e.projectionEngine ?? st;
+  if (t !== void 0 && t.epsg !== 3857) return new sn(e, t, r);
+  const n = new q();
+  return n.setCompiled(e.compiled), t !== void 0 && Fe(n, t, r, e.bounds, (o) => n.transform(o, !1, !0)), n;
 }
-class lr {
+class hn {
   mainTin = null;
   subTins = [];
   _maxxy = 0;
@@ -2061,17 +2065,17 @@ class lr {
    * @param mapData - メイン TIN と sub_maps の情報
    */
   setMapData(t) {
-    const n = new q();
-    n.setCompiled(t.compiled);
-    let r = this._maxxy;
+    const r = new q();
+    r.setCompiled(t.compiled);
+    let n = this._maxxy;
     if (t.maxZoom !== void 0)
-      r = Math.pow(2, t.maxZoom) * gt;
+      n = Math.pow(2, t.maxZoom) * gt;
     else if (t.compiled.wh) {
       const s = Math.max(t.compiled.wh[0], t.compiled.wh[1]), u = Math.ceil(Math.log2(s / gt));
-      r = Math.pow(2, u) * gt;
+      n = Math.pow(2, u) * gt;
     }
     const o = [], i = [
-      { strictness: vt(n, yt(t.compiled)) }
+      { strictness: vt(r, yt(t.compiled)) }
     ];
     if (t.sub_maps)
       for (const s of t.sub_maps) {
@@ -2096,24 +2100,24 @@ class lr {
           regionPolygon: p
         });
       }
-    this.mainTin = n, this.subTins = o, this._maxxy = r, this._layerMetas = i, this._viewpointMode = t.viewpointMode ?? "grid", this._fields = [];
+    this.mainTin = r, this.subTins = o, this._maxxy = n, this._layerMetas = i, this._viewpointMode = t.viewpointMode ?? "grid", this._fields = [];
   }
   /** TIN と world file の変換面を混在させて読み込む */
   setLayeredMapData(t) {
-    const n = kt(t.main);
-    t.main.priority !== void 0 && (n.priority = t.main.priority), t.main.importance !== void 0 && (n.importance = t.main.importance);
-    const r = t.main.kind === "tin" ? t.main.compiled.wh : n.wh;
+    const r = kt(t.main);
+    t.main.priority !== void 0 && (r.priority = t.main.priority), t.main.importance !== void 0 && (r.importance = t.main.importance);
+    const n = t.main.kind === "tin" ? t.main.compiled.wh : r.wh;
     let o = this._maxxy;
     if (t.maxZoom !== void 0)
       o = Math.pow(2, t.maxZoom) * gt;
-    else if (r) {
-      const u = Math.max(r[0], r[1]), f = Math.ceil(Math.log2(u / gt));
+    else if (n) {
+      const u = Math.max(n[0], n[1]), f = Math.ceil(Math.log2(u / gt));
       o = Math.pow(2, f) * gt;
     }
     const i = [], s = [
       {
         strictness: vt(
-          n,
+          r,
           t.main.kind === "tin" ? yt(t.main.compiled) : void 0
         )
       }
@@ -2141,7 +2145,7 @@ class lr {
         regionPolygon: g
       });
     }
-    this.mainTin = n, this.subTins = i, this._maxxy = o, this._layerMetas = s, this._viewpointMode = t.viewpointMode ?? "grid", this._fields = [];
+    this.mainTin = r, this.subTins = i, this._maxxy = o, this._layerMetas = s, this._viewpointMode = t.viewpointMode ?? "grid", this._fields = [];
   }
   /** 読み込み時の地図全体の視点変換モード（未指定は "grid"） */
   get viewpointMode() {
@@ -2155,8 +2159,8 @@ class lr {
    * @returns メルカトル座標、または範囲外の場合は false
    */
   xy2Merc(t) {
-    const n = this.xy2MercWithLayer(t);
-    return n ? n[1] : !1;
+    const r = this.xy2MercWithLayer(t);
+    return r ? r[1] : !1;
   }
   /**
    * メルカトル座標 → ピクセル座標（最適レイヤー選択）
@@ -2165,8 +2169,8 @@ class lr {
    * @returns ピクセル座標、または範囲外の場合は false
    */
   merc2Xy(t) {
-    const n = this.merc2XyWithLayer(t), r = n[0] || n[1];
-    return r ? r[1] : !1;
+    const r = this.merc2XyWithLayer(t), n = r[0] || r[1];
+    return n ? n[1] : !1;
   }
   /**
    * ピクセル座標 → メルカトル座標（レイヤーID付き）
@@ -2177,10 +2181,10 @@ class lr {
    */
   xy2MercWithLayer(t) {
     this._assertMapData();
-    const n = this._getTinsSortedByPriority();
-    for (let r = 0; r < n.length; r++) {
-      const { index: o, isMain: i } = n[r];
-      if (i || at(nt(t), this.subTins[o - 1].xyBounds)) {
+    const r = this._getTinsSortedByPriority();
+    for (let n = 0; n < r.length; n++) {
+      const { index: o, isMain: i } = r[n];
+      if (i || at(rt(t), this.subTins[o - 1].xyBounds)) {
         const s = this._transformByIndex(t, o, !1);
         if (s === !1) continue;
         return [o, s];
@@ -2202,7 +2206,7 @@ class lr {
   merc2XyWithLayer(t) {
     return this._assertMapData(), this._getAllTinsWithIndex().map(({ index: s, tin: u, isMain: f }) => {
       const l = this._transformByIndex(t, s, !0);
-      return l === !1 ? [u, s] : f || at(nt(l), this.subTins[s - 1].xyBounds) ? [u, s, l] : [u, s];
+      return l === !1 ? [u, s] : f || at(rt(l), this.subTins[s - 1].xyBounds) ? [u, s, l] : [u, s];
     }).sort((s, u) => {
       const f = s[0].priority ?? 0, l = u[0].priority ?? 0;
       return f < l ? 1 : -1;
@@ -2212,7 +2216,7 @@ class lr {
         if (!g) return s;
         for (let w = 0; w < f; w++) {
           const v = l[w][1], b = v === 0;
-          if (l[w][2] && (b || at(nt(g), this.subTins[v - 1].xyBounds)))
+          if (l[w][2] && (b || at(rt(g), this.subTins[v - 1].xyBounds)))
             if (s.length) {
               const E = !s[0], _ = E ? s[1][2] : s[0][2], a = x.importance ?? 0, d = _.importance ?? 0;
               return E ? a < d ? s : [void 0, [p, g, x]] : [...s.filter(
@@ -2254,15 +2258,15 @@ class lr {
    */
   merc2XyVisibleLayers(t) {
     this._assertMapData();
-    const n = this._getAllTinsWithIndex(), r = (f) => (f === 0 ? this.mainTin?.priority : this.subTins[f - 1].priority) ?? 0, o = (f) => (f === 0 ? this.mainTin?.importance : this.subTins[f - 1].importance) ?? 0, i = (f, l) => f === 0 || at(nt(l), this.subTins[f - 1].xyBounds), s = [];
-    for (const { index: f } of n) {
+    const r = this._getAllTinsWithIndex(), n = (f) => (f === 0 ? this.mainTin?.priority : this.subTins[f - 1].priority) ?? 0, o = (f) => (f === 0 ? this.mainTin?.importance : this.subTins[f - 1].importance) ?? 0, i = (f, l) => f === 0 || at(rt(l), this.subTins[f - 1].xyBounds), s = [];
+    for (const { index: f } of r) {
       const l = this._transformByIndex(t, f, !0);
       l !== !1 && i(f, l) && s.push({ index: f, xy: l });
     }
-    const u = (f) => n.some(
-      ({ index: l }) => l !== 0 && l !== f.index && (r(l) > r(f.index) || f.index === 0 && r(0) === 0 && r(l) === 0) && i(l, f.xy)
+    const u = (f) => r.some(
+      ({ index: l }) => l !== 0 && l !== f.index && (n(l) > n(f.index) || f.index === 0 && n(0) === 0 && n(l) === 0) && i(l, f.xy)
     );
-    return s.filter((f) => !u(f)).sort((f, l) => o(l.index) - o(f.index) || r(l.index) - r(f.index) || f.index - l.index).map((f) => [f.index, f.xy]);
+    return s.filter((f) => !u(f)).sort((f, l) => o(l.index) - o(f.index) || n(l.index) - n(f.index) || f.index - l.index).map((f) => [f.index, f.xy]);
   }
   /**
    * メルカトル5点 → システム座標（複数レイヤー）
@@ -2273,15 +2277,15 @@ class lr {
    */
   mercs2SysCoords(t) {
     this._assertMapData();
-    const n = this.merc2XyWithLayer(t[0]);
-    let r = !1;
-    return n.map((o, i) => {
+    const r = this.merc2XyWithLayer(t[0]);
+    let n = !1;
+    return r.map((o, i) => {
       if (!o) {
-        r = !0;
+        n = !0;
         return;
       }
       const s = o[0], u = o[1];
-      return i !== 0 && !r ? [this.xy2SysCoordInternal(u)] : t.map((l, x) => x === 0 ? u : this._transformByIndex(l, s, !0)).map((l) => this.xy2SysCoordInternal(l));
+      return i !== 0 && !n ? [this.xy2SysCoordInternal(u)] : t.map((l, x) => x === 0 ? u : this._transformByIndex(l, s, !0)).map((l) => this.xy2SysCoordInternal(l));
     });
   }
   // ─── 処理3: ビューポート変換 ───────────────────────────────────────────────
@@ -2297,23 +2301,23 @@ class lr {
    * @param layerIndex - 層番号（省略時は従来の層選択。指定時は範囲判定なしでその層を使い、範囲外は格子端へ clamp）
    * @returns TIN 変換後のメルカトル5点
    */
-  viewpoint2Mercs(t, n, r) {
+  viewpoint2Mercs(t, r, n) {
     this._assertMapData(), this._assertMaxxy();
-    const o = ce(t.center, this._maxxy);
+    const o = fe(t.center, this._maxxy);
     let i, s;
-    if (r !== void 0) {
-      this._assertLayerIndex(r, "viewpoint2Mercs");
-      const w = this.getSurfaceTransform(r).transform(o, !1, !0);
+    if (n !== void 0) {
+      this._assertLayerIndex(n, "viewpoint2Mercs");
+      const w = this.getSurfaceTransform(n).transform(o, !1, !0);
       if (!w)
-        throw new Error(`viewpoint2Mercs: layer ${r} transform failed`);
-      i = r, s = w;
+        throw new Error(`viewpoint2Mercs: layer ${n} transform failed`);
+      i = n, s = w;
     } else {
       const g = this.xy2MercWithLayer(o);
       if (!g) throw new Error("viewpoint2Mercs: center point is out of bounds");
       [i, s] = g;
     }
-    const { s: u, theta: f } = this._evalViewpointCoefficients(i, o, s, !1), l = 2 * $ / this._maxxy, x = t.zoom + Math.log2(l / u), p = t.rotation + f;
-    return se(s, x, p, n);
+    const { s: u, theta: f } = this._evalViewpointCoefficients(i, o, s, !1), l = 2 * G / this._maxxy, x = t.zoom + Math.log2(l / u), p = t.rotation + f;
+    return ae(s, x, p, r);
   }
   /**
    * TIN 適用後メルカトル5点 → ビューポート
@@ -2326,26 +2330,26 @@ class lr {
    * @param layerIndex - 層番号（省略時は従来の層選択。指定時は範囲判定なしでその層を使い、範囲外は格子端へ clamp）
    * @returns ビューポート（center, zoom, rotation）
    */
-  mercs2Viewpoint(t, n, r) {
+  mercs2Viewpoint(t, r, n) {
     this._assertMapData(), this._assertMaxxy();
-    const o = ae(t, n);
+    const o = ce(t, r);
     let i, s;
-    if (r !== void 0) {
-      this._assertLayerIndex(r, "mercs2Viewpoint");
-      const p = this.getSurfaceTransform(r).transform(o.center, !0, !0);
+    if (n !== void 0) {
+      this._assertLayerIndex(n, "mercs2Viewpoint");
+      const p = this.getSurfaceTransform(n).transform(o.center, !0, !0);
       if (!p)
-        throw new Error(`mercs2Viewpoint: layer ${r} transform failed`);
-      i = r, s = p;
+        throw new Error(`mercs2Viewpoint: layer ${n} transform failed`);
+      i = n, s = p;
     } else {
       const x = this.merc2XyWithLayer(o.center), p = x[0] || x[1];
       if (!p) throw new Error("mercs2Viewpoint: center point is out of bounds");
       [i, s] = p;
     }
-    const { s: u, theta: f } = this._evalViewpointCoefficients(i, s, o.center, !0), l = 2 * $ / this._maxxy;
+    const { s: u, theta: f } = this._evalViewpointCoefficients(i, s, o.center, !0), l = 2 * G / this._maxxy;
     return {
-      center: It(s, this._maxxy),
+      center: Nt(s, this._maxxy),
       zoom: o.zoom - Math.log2(l / u),
-      rotation: Pe(o.rotation - f)
+      rotation: Ae(o.rotation - f)
     };
   }
   /**
@@ -2358,17 +2362,17 @@ class lr {
    * @param direction - "xy2Merc"（既定）= 紙 → 地理の係数参照、"merc2Xy" = 地理 → 紙
    * @returns 視点係数（s: 縮尺比 [3857 単位 / 地図画素]、theta: 局所回転角 [rad]）
    */
-  getViewpointCoefficients(t, n, r = "xy2Merc") {
+  getViewpointCoefficients(t, r, n = "xy2Merc") {
     this._assertMapData(), this._assertLayerIndex(t, "getViewpointCoefficients");
     const o = this.getSurfaceTransform(t);
-    if (r === "xy2Merc") {
-      const s = o.transform(n, !1, !0);
+    if (n === "xy2Merc") {
+      const s = o.transform(r, !1, !0);
       if (!s) throw new Error("getViewpointCoefficients: transform failed");
-      return this._evalViewpointCoefficients(t, n, s, !1);
+      return this._evalViewpointCoefficients(t, r, s, !1);
     }
-    const i = o.transform(n, !0, !0);
+    const i = o.transform(r, !0, !0);
     if (!i) throw new Error("getViewpointCoefficients: transform failed");
-    return this._evalViewpointCoefficients(t, i, n, !0);
+    return this._evalViewpointCoefficients(t, i, r, !0);
   }
   /**
    * Core の既定ズーム（mercZoom が無い地図）のための口。
@@ -2381,35 +2385,35 @@ class lr {
    * @param radiusPx - 十字 4 点の半径（紙の画素単位。Core の既定値は 150）
    * @returns 視点係数（s: 縮尺比 [3857 単位 / 地図画素]、theta: 局所回転角 [rad]）
    */
-  probeViewpointCoefficients(t, n, r) {
+  probeViewpointCoefficients(t, r, n) {
     this._assertMapData(), this._assertLayerIndex(t, "probeViewpointCoefficients");
-    const o = this.getSurfaceTransform(t), i = Oe(o, n, r, !1);
+    const o = this.getSurfaceTransform(t), i = Ye(o, r, n, !1);
     if (!i)
       throw new Error(
-        `probeViewpointCoefficients: layer ${t} probe failed at [${n[0]}, ${n[1]}]`
+        `probeViewpointCoefficients: layer ${t} probe failed at [${r[0]}, ${r[1]}]`
       );
     return i;
   }
   // ─── ユーティリティ（静的メソッド）────────────────────────────────────────
   /** zoom2Radius の静的ラッパー */
-  static zoom2Radius(t, n) {
-    return Xe(t, n);
+  static zoom2Radius(t, r) {
+    return Pe(t, r);
   }
   /** mercViewpoint2Mercs の静的ラッパー */
-  static mercViewpoint2Mercs(t, n, r, o) {
-    return se(t, n, r, o);
+  static mercViewpoint2Mercs(t, r, n, o) {
+    return ae(t, r, n, o);
   }
   /** mercs2MercViewpoint の静的ラッパー */
-  static mercs2MercViewpoint(t, n) {
-    return ae(t, n);
+  static mercs2MercViewpoint(t, r) {
+    return ce(t, r);
   }
   /** xy2SysCoord の静的ラッパー */
-  static xy2SysCoord(t, n) {
-    return It(t, n);
+  static xy2SysCoord(t, r) {
+    return Nt(t, r);
   }
   /** sysCoord2Xy の静的ラッパー */
-  static sysCoord2Xy(t, n) {
-    return ce(t, n);
+  static sysCoord2Xy(t, r) {
+    return fe(t, r);
   }
   // ─── 内部ヘルパー ──────────────────────────────────────────────────────────
   _assertMapData() {
@@ -2423,28 +2427,28 @@ class lr {
       );
   }
   /** 層番号の明示指定の検査（範囲外番号・負数・非整数は例外） */
-  _assertLayerIndex(t, n) {
+  _assertLayerIndex(t, r) {
     if (!Number.isInteger(t) || t < 0 || t >= this.layerCount)
-      throw new Error(`${n}: invalid layerIndex ${t}`);
+      throw new Error(`${r}: invalid layerIndex ${t}`);
   }
   /** 層の ViewpointField を遅延構築して返す（読み込み時には作らない） */
   _fieldFor(t) {
-    const n = this._fields[t];
-    if (n) return n;
-    const r = this.getSurfaceTransform(t);
-    if (!r) throw new Error(`invalid layerIndex ${t}`);
+    const r = this._fields[t];
+    if (r) return r;
+    const n = this.getSurfaceTransform(t);
+    if (!n) throw new Error(`invalid layerIndex ${t}`);
     const o = this._layerMetas[t], i = Dt.build({
-      surface: r,
+      surface: n,
       mode: this._viewpointMode === "constant" ? "constant" : "grid",
       strictness: o.strictness,
-      paperRect: o.rectOverride ? Ae(r, o.rectOverride) : void 0,
+      paperRect: o.rectOverride ? Re(n, o.rectOverride) : void 0,
       regionPolygon: o.regionPolygon
     });
     return this._fields[t] = i, i;
   }
   /** 中心 1 点の視点係数を層の ViewpointField から引く */
-  _evalViewpointCoefficients(t, n, r, o) {
-    return this._fieldFor(t).eval(n, r, o);
+  _evalViewpointCoefficients(t, r, n, o) {
+    return this._fieldFor(t).eval(r, n, o);
   }
   /**
    * レイヤーインデックスに対応する Transform インスタンスを返す（三角網描画などの用途）
@@ -2454,8 +2458,8 @@ class lr {
    */
   getLayerTransform(t) {
     if (t === 0) return this.mainTin instanceof q ? this.mainTin : null;
-    const n = this.subTins[t - 1];
-    return n?.tin instanceof q ? n.tin : null;
+    const r = this.subTins[t - 1];
+    return r?.tin instanceof q ? r.tin : null;
   }
   /**
    * レイヤーインデックスに対応する変換面を返す。
@@ -2478,8 +2482,8 @@ class lr {
   }
   /** priority 降順でソートした [index, tin, isMain] の配列を返す */
   _getTinsSortedByPriority() {
-    return this._getAllTinsWithIndex().sort((n, r) => {
-      const o = n.tin.priority ?? 0, i = r.tin.priority ?? 0;
+    return this._getAllTinsWithIndex().sort((r, n) => {
+      const o = r.tin.priority ?? 0, i = n.tin.priority ?? 0;
       return o < i ? 1 : -1;
     });
   }
@@ -2488,47 +2492,47 @@ class lr {
     const t = [
       { index: 0, tin: this.mainTin, isMain: !0 }
     ];
-    return this.subTins.forEach((n, r) => {
-      n.tin.priority = n.priority, n.tin.importance = n.importance, t.push({ index: r + 1, tin: n.tin, isMain: !1 });
+    return this.subTins.forEach((r, n) => {
+      r.tin.priority = r.priority, r.tin.importance = r.importance, t.push({ index: n + 1, tin: r.tin, isMain: !1 });
     }), t;
   }
   /**
    * 指定レイヤーインデックスで TIN 変換を実行する
    * index 0 → mainTin, index 1..n → subTins[index-1]
    */
-  _transformByIndex(t, n, r) {
-    if (n === 0)
-      return this.mainTin.transform(t, r);
-    const o = this.subTins[n - 1];
-    return o ? o.tin.transform(t, r, !0) : !1;
+  _transformByIndex(t, r, n) {
+    if (r === 0)
+      return this.mainTin.transform(t, n);
+    const o = this.subTins[r - 1];
+    return o ? o.tin.transform(t, n, !0) : !1;
   }
   /** 内部用 xy2SysCoord（_maxxy を使用） */
   xy2SysCoordInternal(t) {
-    return It(t, this._maxxy);
+    return Nt(t, this._maxxy);
   }
 }
-function sr(e) {
+function an(e) {
   if (!e || e.length < 3) return;
-  const t = e.map((o) => [o[0], o[1]]), n = t[0], r = t[t.length - 1];
-  (n[0] !== r[0] || n[1] !== r[1]) && t.push([n[0], n[1]]);
+  const t = e.map((o) => [o[0], o[1]]), r = t[0], n = t[t.length - 1];
+  (r[0] !== n[0] || r[1] !== n[1]) && t.push([r[0], r[1]]);
   try {
     return lt([t]);
   } catch {
     return;
   }
 }
-function hr(e, t) {
-  const n = kt({
+function mn(e, t) {
+  const r = kt({
     ...e,
     projectionEngine: t?.projectionEngine ?? e.projectionEngine
-  }), r = e.kind === "tin" ? vt(n, yt(e.compiled)) : vt(n), o = e.bounds ?? (e.kind === "tin" ? e.compiled.bounds : void 0), i = {
-    surface: n,
-    strictness: r,
-    regionPolygon: sr(o),
+  }), n = e.kind === "tin" ? vt(r, yt(e.compiled)) : vt(r), o = e.bounds ?? (e.kind === "tin" ? e.compiled.bounds : void 0), i = {
+    surface: r,
+    strictness: n,
+    regionPolygon: an(o),
     gcps: t?.gcps
-  }, s = ir(i), u = Ie(s), f = nr(s, u);
+  }, s = on(i), u = Le(s), f = rn(s, u);
   return {
-    recommended: rr(f),
+    recommended: nn(f),
     maxRotationDiffDeg: f.maxRotationDiffRad * 180 / Math.PI,
     p95RotationDiffDeg: f.p95RotationDiffRad * 180 / Math.PI,
     maxScaleRatioDiff: f.maxScaleRatioDiff,
@@ -2537,28 +2541,29 @@ function hr(e, t) {
   };
 }
 export {
-  Nn as MERC_CROSSMATRIX,
-  $ as MERC_MAX,
-  lr as MapTransform,
+  ne as MAX_OUTER_VERTICES,
+  Er as MERC_CROSSMATRIX,
+  G as MERC_MAX,
+  hn as MapTransform,
   q as Transform,
-  $n as VIEWPOINT_ROTATION_THRESHOLD_DEG,
-  Un as VIEWPOINT_SCALE_RATIO_THRESHOLD,
-  jn as WorldFileSurface,
+  Gr as VIEWPOINT_ROTATION_THRESHOLD_DEG,
+  Ur as VIEWPOINT_SCALE_RATIO_THRESHOLD,
+  jr as WorldFileSurface,
   st as builtinProjectionEngine,
-  cr as counterTri,
-  ur as createProj4ProjectionEngine,
-  Me as crsToWorldFilePixel,
-  fr as format_version,
-  se as mercViewpoint2Mercs,
-  ae as mercs2MercViewpoint,
-  bn as normalizeEdges,
-  hr as recommendViewpointMode,
-  kn as rotateMatrix,
-  ar as rotateVerticesTriangle,
-  ce as sysCoord2Xy,
-  xn as transformArr,
-  we as validateWorldFile,
-  ve as worldFileToCrs,
-  It as xy2SysCoord,
-  Xe as zoom2Radius
+  fn as counterTri,
+  ln as createProj4ProjectionEngine,
+  _e as crsToWorldFilePixel,
+  un as format_version,
+  ae as mercViewpoint2Mercs,
+  ce as mercs2MercViewpoint,
+  br as normalizeEdges,
+  mn as recommendViewpointMode,
+  kr as rotateMatrix,
+  cn as rotateVerticesTriangle,
+  fe as sysCoord2Xy,
+  xr as transformArr,
+  ve as validateWorldFile,
+  Me as worldFileToCrs,
+  Nt as xy2SysCoord,
+  Pe as zoom2Radius
 };
