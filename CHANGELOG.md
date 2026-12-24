@@ -3,7 +3,7 @@
 このプロジェクトの主な変更を記録します。版数は [Semantic Versioning](https://semver.org/) に従います。
 Notable changes to this project are recorded here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.2.0-rc.1] - 2026-12-24
 
 ### Added
 - compiled に省略可能な `supplementPairs?: SupplementPairRecord[]`（MaplatTin が書く補完点の記録 `{ node, kind: "hullEdge", edge, anchor? }`）を足し、型 `SupplementPairRecord` を export した。Transform は値を読み戻すだけで、変換には使わない（補完点の座標は `edgeNodes` にある）。
